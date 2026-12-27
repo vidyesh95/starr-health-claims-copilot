@@ -40,3 +40,6 @@ Thumbs.db
 
 # Cloudflare CLI local cache
 /.cloudflare/
+
+skills-lock.json
+.agents
