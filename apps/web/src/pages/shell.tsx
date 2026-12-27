@@ -1,7 +1,8 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Link, Outlet } from "@tanstack/react-router";
 import { LogOut } from "lucide-react";
-import { Button, inputClass, Loading, Notice } from "../components/ui.tsx";
+import type { ReactNode } from "react";
+import { Button, Disc, inputClass, Loading, Mark, Notice, type Tone } from "../components/ui.tsx";
 import { api, type Me, meQuery, queryClient } from "../lib/api.ts";
 
 export function Shell() {
@@ -16,11 +17,9 @@ export function Shell() {
   if (me.isPending) return <Loading label="Loading" />;
   if (me.isError) {
     return (
-      <div className="mx-auto max-w-md p-8">
-        <Notice tone="bad">
-          The server cannot be reached: {me.error.message}{" "}
-          <Button onClick={() => void me.refetch()}>Retry</Button>
-        </Notice>
+      <div className="mx-auto max-w-lg space-y-4 p-8">
+        <Notice tone="bad">We can't reach the server: {me.error.message}</Notice>
+        <Button onClick={() => void me.refetch()}>Try again</Button>
       </div>
     );
   }
@@ -28,12 +27,14 @@ export function Shell() {
 
   return (
     <div className="flex min-h-dvh flex-col lg:h-dvh">
-      <header className="flex h-11 shrink-0 items-center gap-3 border-b border-line px-4">
-        <Link to="/" className="font-semibold">Claims workbench</Link>
-        <span className="rounded border border-line px-1.5 py-0.5 text-xs text-muted">Synthetic demo data</span>
-        <span className="ml-auto truncate text-muted">{me.data.officer}</span>
-        <Button variant="ghost" busy={logout.isPending} onClick={() => logout.mutate()}>
-          <LogOut aria-hidden className="size-4" /> <span className="max-sm:sr-only">Sign out</span>
+      <header className="flex h-16 shrink-0 items-center gap-3 px-4 sm:px-6">
+        <Link to="/" className="flex items-center gap-3 rounded-full text-xl font-semibold">
+          <Mark /> Starr Claims
+        </Link>
+        <span className="text-sm text-muted max-sm:hidden">Demo data only</span>
+        <span className="ml-auto truncate text-muted max-sm:hidden">{me.data.officer}</span>
+        <Button variant="ghost" className="max-sm:ml-auto" busy={logout.isPending} onClick={() => logout.mutate()}>
+          <LogOut aria-hidden className="size-5" /> <span className="max-sm:sr-only">Sign out</span>
         </Button>
       </header>
       <main className="min-h-0 flex-1">
@@ -43,40 +44,70 @@ export function Shell() {
   );
 }
 
+const steps: [Tone, string, ReactNode][] = [
+  ["info", "Add the papers", "Bills, discharge summary, prescription and ID card. Photos are fine."],
+  ["warn", "We read them", "You get a suggested amount, the reasons, and a warning if something looks wrong."],
+  ["ok", "You decide", "Approve it, change it, or ask for more information. Nothing is paid without you."],
+];
+
 function Login({ demoLogin }: { demoLogin: boolean }) {
   const login = useMutation({
     mutationFn: ({ path, body }: { path: string; body: unknown }) => api<{ officer: string }>(path, body),
     onSuccess: ({ officer }) => queryClient.setQueryData<Me>(meQuery.queryKey, { officer, demoLogin }),
   });
+  const form = (
+    <form
+      className="flex flex-col gap-4"
+      onSubmit={(event) => {
+        event.preventDefault();
+        login.mutate({ path: "/auth/login", body: Object.fromEntries(new FormData(event.currentTarget)) });
+      }}
+    >
+      <label className="flex flex-col gap-1.5 font-medium">
+        Username
+        <input name="username" autoComplete="username" required className={inputClass} />
+      </label>
+      <label className="flex flex-col gap-1.5 font-medium">
+        Password
+        <input name="password" type="password" autoComplete="current-password" required className={inputClass} />
+      </label>
+      <Button type="submit" variant={demoLogin ? "outline" : "primary"} className="h-12" busy={login.isPending}>Sign in</Button>
+    </form>
+  );
   return (
-    <main className="mx-auto flex max-w-sm flex-col gap-4 px-4 pt-24">
+    <main className="mx-auto grid min-h-dvh max-w-5xl content-center items-center gap-x-20 gap-y-12 px-6 py-12 lg:grid-cols-[1fr_22rem]">
       <div>
-        <h1 className="text-xl font-semibold">Claims workbench</h1>
-        <p className="text-muted">Officer sign in. All data here is synthetic demo data.</p>
+        <Mark className="size-12" />
+        <h1 className="mt-6 text-4xl font-semibold tracking-tight text-balance">Health claims, made simple</h1>
+        <ol className="mt-10 space-y-7">
+          {steps.map(([tone, title, text], i) => (
+            <li key={title} className="flex gap-5">
+              <Disc tone={tone} className="text-xl">{i + 1}</Disc>
+              <div>
+                <h2 className="text-lg font-semibold">{title}</h2>
+                <p className="max-w-[46ch] text-muted">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
-      {demoLogin && (
-        <Button variant="primary" className="h-10" busy={login.isPending} onClick={() => login.mutate({ path: "/auth/demo", body: {} })}>
-          Sign in as demo officer
-        </Button>
-      )}
-      <form
-        className="flex flex-col gap-3 border-t border-line pt-4"
-        onSubmit={(event) => {
-          event.preventDefault();
-          login.mutate({ path: "/auth/login", body: Object.fromEntries(new FormData(event.currentTarget)) });
-        }}
-      >
-        <label className="flex flex-col gap-1">
-          Username
-          <input name="username" autoComplete="username" required className={inputClass} />
-        </label>
-        <label className="flex flex-col gap-1">
-          Password
-          <input name="password" type="password" autoComplete="current-password" required className={inputClass} />
-        </label>
-        <Button type="submit" variant={demoLogin ? "outline" : "primary"} busy={login.isPending}>Sign in</Button>
-      </form>
-      {login.isError && <Notice tone="bad">{login.error.message}</Notice>}
+      <div className="flex flex-col gap-4">
+        {demoLogin ? (
+          <>
+            <Button variant="primary" className="h-14 text-lg" busy={login.isPending} onClick={() => login.mutate({ path: "/auth/demo", body: {} })}>
+              Sign in as demo officer
+            </Button>
+            <p className="text-center text-sm text-muted">No password needed. All patients here are made up.</p>
+            <details className="mt-2">
+              <summary className="rounded-lg text-center font-medium text-accent-strong">Sign in with a username instead</summary>
+              <div className="pt-5">{form}</div>
+            </details>
+          </>
+        ) : (
+          form
+        )}
+        {login.isError && <Notice tone="bad">{login.error.message}</Notice>}
+      </div>
     </main>
   );
 }

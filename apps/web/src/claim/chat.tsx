@@ -1,12 +1,14 @@
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
-import { Button, inputClass, Notice, Spinner } from "../components/ui.tsx";
+import { Button, cn, inputClass, Notice, Spinner } from "../components/ui.tsx";
 import { type ChatAnswer, type ChatCitation, type ClaimDetail, sendChat } from "../lib/api.ts";
 
 export interface ChatEntry {
   question: string;
   reply: ChatAnswer;
 }
+
+const examples = ["Why is the amount lower than the bill?", "What treatment was given?", "How long was the patient in hospital?"];
 
 interface Props {
   detail: ClaimDetail;
@@ -33,7 +35,7 @@ export function Chat({ detail, history, onAnswer, onPage }: Props) {
     answer.split(/(\[(?:Page|Clause) [\d.]+\])/).map((part, i) => {
       const citation = citations.find((c) => c.marker === part);
       return citation ? (
-        <button key={i} type="button" onClick={() => open(citation)} className="mx-0.5 rounded bg-accent-soft px-1 text-xs font-semibold text-accent-strong underline">
+        <button key={i} type="button" onClick={() => open(citation)} className="mx-0.5 rounded-full bg-accent-soft px-2 py-0.5 text-sm font-semibold text-accent-strong underline underline-offset-2">
           {part}
         </button>
       ) : (
@@ -42,11 +44,21 @@ export function Chat({ detail, history, onAnswer, onPage }: Props) {
     });
 
   return (
-    <div className="space-y-3 p-4">
-      <p className="text-muted">Answers come only from this claim's pages and its policy wording. Chat cannot change a decision.</p>
+    <div className="space-y-5 px-4 py-6 sm:px-6">
+      <div>
+        <h2 className="text-lg font-semibold">Ask about this claim</h2>
+        <p className="text-muted">Answers come only from these papers and the policy. Asking never changes the claim.</p>
+      </div>
+      {history.length === 0 && !ask.isPending && (
+        <div className="flex flex-wrap gap-2">
+          {examples.map((text) => (
+            <Button key={text} className="h-auto min-h-11 py-2 whitespace-normal" disabled={detail.claim.status !== "ready"} onClick={() => ask.mutate(text)}>{text}</Button>
+          ))}
+        </div>
+      )}
       <ol className="space-y-3" aria-live="polite">
         {history.map((entry, i) => (
-          <li key={i} className="border-b border-line pb-3">
+          <li key={i} className="border-b border-line pb-4">
             <p className="font-semibold">{entry.question}</p>
             <p className={entry.reply.found ? "whitespace-pre-wrap" : "text-muted"}>{render(entry.reply)}</p>
           </li>
@@ -69,13 +81,13 @@ export function Chat({ detail, history, onAnswer, onPage }: Props) {
       >
         <input
           aria-label="Question about this claim"
-          placeholder="Ask about this claim"
+          placeholder="Type your question"
           value={question}
           maxLength={1000}
           onChange={(e) => setQuestion(e.target.value)}
-          className={`${inputClass} flex-1`}
+          className={cn(inputClass, "min-w-0 flex-1 rounded-full placeholder:text-muted")}
         />
-        <Button type="submit" variant="primary" busy={ask.isPending} disabled={detail.claim.status !== "ready" || question.trim().length < 2}>
+        <Button type="submit" variant="primary" className="h-12" busy={ask.isPending} disabled={detail.claim.status !== "ready" || question.trim().length < 2}>
           Ask
         </Button>
       </form>

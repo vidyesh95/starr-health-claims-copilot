@@ -1,7 +1,7 @@
 import type { Provenance } from "@starr/contracts";
 import { ChevronLeft, ChevronRight, RotateCw, ZoomIn, ZoomOut } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Badge, Button, cn } from "../components/ui.tsx";
+import { Badge, Button, cn, iconButton } from "../components/ui.tsx";
 import { type PageInfo, pageImage } from "../lib/api.ts";
 import { humanise } from "../lib/format.ts";
 
@@ -36,43 +36,43 @@ export function Viewer({ pages, current, source, onSelect }: Props) {
   }, [shown, current?.id, width, zoom, rotation]);
 
   if (!current) {
-    return <p className="p-8 text-center text-muted">No page images are available for this claim yet.</p>;
+    return <p className="p-8 text-center text-muted">The papers will appear here once they are opened.</p>;
   }
   const index = pages.indexOf(current);
   const turned = rotation % 180 !== 0;
   const outerWidth = width * zoom;
   const outerHeight = outerWidth * (turned ? current.width / current.height : current.height / current.width);
-  const pageName = (page: PageInfo) => (page.pageType ? humanise(page.pageType) : "Unclassified");
+  const pageName = (page: PageInfo) => (page.pageType === "id_card" ? "ID card" : page.pageType ? humanise(page.pageType) : "Other page");
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex items-center gap-1 border-b border-line px-2 py-1">
-        <Button variant="ghost" aria-label="Previous page" disabled={index <= 0} onClick={() => onSelect(pages[index - 1]!)}>
-          <ChevronLeft aria-hidden className="size-4" />
+      <div className="flex items-center gap-1 px-2 py-1.5">
+        <Button variant="ghost" className={iconButton} aria-label="Previous page" disabled={index <= 0} onClick={() => onSelect(pages[index - 1]!)}>
+          <ChevronLeft aria-hidden className="size-5" />
         </Button>
-        <span className="whitespace-nowrap">Page {index + 1} of {pages.length}</span>
-        <Button variant="ghost" aria-label="Next page" disabled={index >= pages.length - 1} onClick={() => onSelect(pages[index + 1]!)}>
-          <ChevronRight aria-hidden className="size-4" />
+        <span className="font-medium whitespace-nowrap">Page {index + 1} of {pages.length}</span>
+        <Button variant="ghost" className={iconButton} aria-label="Next page" disabled={index >= pages.length - 1} onClick={() => onSelect(pages[index + 1]!)}>
+          <ChevronRight aria-hidden className="size-5" />
         </Button>
-        <span className="min-w-0 truncate text-xs text-muted" title={current.fileName}>{current.fileName}</span>
+        <span className="min-w-0 truncate pl-2 text-muted max-sm:hidden" title={current.fileName}>{pageName(current)}</span>
         <div className="ml-auto flex items-center">
-          <Button variant="ghost" aria-label="Zoom out" disabled={zoom <= 0.5} onClick={() => setZoom(zoom - 0.25)}>
-            <ZoomOut aria-hidden className="size-4" />
+          <Button variant="ghost" className={iconButton} aria-label="Zoom out" disabled={zoom <= 0.5} onClick={() => setZoom(zoom - 0.25)}>
+            <ZoomOut aria-hidden className="size-5" />
           </Button>
-          <button type="button" className="w-12 text-xs" title="Fit to width" onClick={() => setZoom(1)}>{Math.round(zoom * 100)}%</button>
-          <Button variant="ghost" aria-label="Zoom in" disabled={zoom >= 3} onClick={() => setZoom(zoom + 0.25)}>
-            <ZoomIn aria-hidden className="size-4" />
+          <button type="button" className="h-11 w-14 rounded-full text-sm hover:bg-accent-soft" title="Fit to width" onClick={() => setZoom(1)}>{Math.round(zoom * 100)}%</button>
+          <Button variant="ghost" className={iconButton} aria-label="Zoom in" disabled={zoom >= 3} onClick={() => setZoom(zoom + 0.25)}>
+            <ZoomIn aria-hidden className="size-5" />
           </Button>
-          <Button variant="ghost" aria-label="Rotate page" onClick={() => setRotation((rotation + 90) % 360)}>
-            <RotateCw aria-hidden className="size-4" />
+          <Button variant="ghost" className={iconButton} aria-label="Rotate page" onClick={() => setRotation((rotation + 90) % 360)}>
+            <RotateCw aria-hidden className="size-5" />
           </Button>
         </div>
       </div>
 
       {shown && (
-        <div role="status" className="border-b border-line bg-warn-soft px-3 py-1.5">
+        <div role="status" className="bg-warn-soft px-4 py-2">
           <p>
-            <span className="text-xs font-semibold text-warn">{shown.bbox ? "Highlighted text" : "Quote from this page (position not located)"}: </span>
+            <span className="font-semibold text-warn">{shown.bbox ? "Marked on the page" : "Written on this page"}: </span>
             <q lang={shown.translation ? "hi" : undefined}>{shown.verbatimQuote}</q>
           </p>
           {shown.translation && <p className="text-muted">English: {shown.translation}</p>}
@@ -80,7 +80,7 @@ export function Viewer({ pages, current, source, onSelect }: Props) {
       )}
 
       <div className="flex min-h-0 flex-1">
-        <ul className="w-20 shrink-0 space-y-2 overflow-auto border-r border-line p-1.5">
+        <ul className="w-28 shrink-0 space-y-2 overflow-auto p-2">
           {pages.map((page, i) => (
             <li key={page.id}>
               <button
@@ -88,16 +88,16 @@ export function Viewer({ pages, current, source, onSelect }: Props) {
                 onClick={() => onSelect(page)}
                 aria-current={page.id === current.id ? "page" : undefined}
                 aria-label={`Page ${i + 1}, ${pageName(page)}`}
-                className={cn("w-full rounded border p-0.5 text-center", page.id === current.id ? "border-accent bg-accent-soft ring-1 ring-accent" : "border-line")}
+                className={cn("w-full rounded-xl border p-1 text-center transition-colors duration-150", page.id === current.id ? "border-accent bg-accent-soft ring-1 ring-accent" : "border-line hover:border-accent")}
               >
                 <img src={pageImage(page.id)} alt="" loading="lazy" className="h-20 w-full object-contain" />
-                <span className="block text-[11px] leading-tight">{i + 1}. {pageName(page)}</span>
+                <span className="block pt-1 text-xs leading-tight font-medium">{pageName(page)}</span>
                 {page.duplicate && <Badge tone="warn">Repeat</Badge>}
               </button>
             </li>
           ))}
         </ul>
-        <div className="min-w-0 flex-1 overflow-auto bg-surface p-3 [scrollbar-gutter:stable]" tabIndex={0} role="region" aria-label="Page image">
+        <div className="min-w-0 flex-1 overflow-auto rounded-tl-2xl bg-surface p-3 [scrollbar-gutter:stable]" tabIndex={0} role="region" aria-label="Page image">
           <div ref={frame}>
             {failed === current.id ? (
               <p role="alert" className="p-4 text-bad">This page image could not be loaded.</p>
@@ -121,7 +121,7 @@ export function Viewer({ pages, current, source, onSelect }: Props) {
                     <div
                       ref={mark}
                       data-testid="highlight"
-                      className="absolute rounded-sm border-2 border-[#b45309] bg-[#facc15]/35"
+                      className="absolute rounded-sm border-2 border-bad-solid bg-warn-solid/35"
                       style={{
                         left: `${shown.bbox.x * 100}%`,
                         top: `${shown.bbox.y * 100}%`,

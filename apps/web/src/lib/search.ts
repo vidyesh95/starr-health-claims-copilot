@@ -12,7 +12,12 @@ export const queueFilters = {
   fraud: ["yes", "no"],
 } as const;
 
+/** Plain-language groups of the queue, worked out from the loaded claims. */
+export const views = ["check", "ready", "reading", "done"] as const;
+export type View = (typeof views)[number];
+
 export interface QueueSearch {
+  view?: View;
   q?: string;
   status?: (typeof queueFilters.status)[number];
   decision?: (typeof queueFilters.decision)[number];
@@ -23,6 +28,7 @@ export interface QueueSearch {
 }
 
 export const queueSearch = (search: Record<string, unknown>): QueueSearch => ({
+  view: oneOf(search.view, views),
   q: text(search.q) || undefined,
   status: oneOf(search.status, queueFilters.status),
   decision: oneOf(search.decision, queueFilters.decision),
@@ -32,7 +38,7 @@ export const queueSearch = (search: Record<string, unknown>): QueueSearch => ({
   fraud: oneOf(search.fraud, queueFilters.fraud),
 });
 
-export const tabs = ["adjudication", "fraud", "chat", "audit"] as const;
+export const tabs = ["adjudication", "bill", "fraud", "chat", "audit"] as const;
 export type Tab = (typeof tabs)[number];
 
 export interface ClaimSearch {

@@ -1,12 +1,13 @@
 import type { Decision } from "@starr/contracts";
 import { useMutation } from "@tanstack/react-query";
-import { Check, CircleHelp, PenLine, Send } from "lucide-react";
+import { Check, CircleCheck, Send } from "lucide-react";
 import { useState } from "react";
-import { Button, DecisionBadge, Dialog, inputClass, Notice } from "../components/ui.tsx";
+import { Button, Choices, cn, decisions, Dialog, inputClass, Notice } from "../components/ui.tsx";
 import { api, type ClaimDetail, queryClient } from "../lib/api.ts";
 import { inr } from "../lib/format.ts";
 import { useCoreAction } from "./audit.tsx";
 
+/** One step at a time: first decide, then send the decision to the core system. */
 export function ActionBar({ detail, onPushed }: { detail: ClaimDetail; onPushed: () => void }) {
   const { claim, adjudication, coreBusy } = detail;
   const [dialog, setDialog] = useState<"override" | "query">();
@@ -20,61 +21,74 @@ export function ActionBar({ detail, onPushed }: { detail: ClaimDetail; onPushed:
     },
   });
   const push = useCoreAction(claim.id, "push");
-  const ready = claim.status === "ready" && adjudication !== null && coreBusy === null;
+  if (claim.status !== "ready" || !adjudication) return null;
+
+  const locked = coreBusy !== null;
   const pushed = detail.submissions[0];
   const alreadyPushed =
     pushed?.referenceNumber != null && pushed.decision === claim.officerDecision && pushed.payableAmount === claim.officerPayable;
-  const approveLabel = adjudication?.decision === "reject" ? "Approve rejection" : "Approve";
-
+  const suggested = adjudication.decision;
   const open = (kind: "override" | "query") => {
     decide.reset();
     setDialog(kind);
   };
 
   return (
-    <div className="border-t border-line bg-white px-3 py-2 max-lg:sticky max-lg:bottom-0">
-      {!dialog && (decide.isError || push.isError) && <Notice tone="bad">{decide.error?.message ?? push.error?.message}</Notice>}
+    <div className="border-t border-line bg-white px-4 py-3 max-lg:sticky max-lg:bottom-0 sm:px-6">
+      {!dialog && (decide.isError || push.isError) && (
+        <div className="mb-3"><Notice tone="bad">{decide.error?.message ?? push.error?.message}</Notice></div>
+      )}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="mr-auto flex items-center gap-2" role="status">
+        <div className="mr-auto pr-4" role="status">
           {claim.officerDecision ? (
             <>
-              <span className="text-muted">Officer decision</span>
-              <DecisionBadge decision={claim.officerDecision} />
-              <strong>{inr(claim.officerPayable)}</strong>
+              <p className="flex items-center gap-2 text-lg font-semibold">
+                <CircleCheck aria-hidden className="size-6 text-ok-solid" />
+                {decisions[claim.officerDecision].done}
+                {(claim.officerPayable ?? 0) > 0 && `, ${inr(claim.officerPayable)}`}
+              </p>
+              <p className="text-sm text-muted">
+                {coreBusy === "push" ? "Sending to Starr's system" : alreadyPushed ? `Sent to Starr's system, reference ${pushed.referenceNumber}` : "Last step: send this to Starr's system"}
+              </p>
             </>
           ) : (
-            <span className="text-muted">
-              {claim.status !== "ready" ? "Decisions open when processing finishes" : adjudication?.decision === "query" ? "Recommendation is a query, so approve is off" : "Not decided yet"}
-            </span>
+            <>
+              <p className="text-lg font-semibold">What would you like to do?</p>
+              <p className="text-sm text-muted max-sm:hidden">{suggested === "query" ? "Look at the reasons, then choose." : claim.network === null ? "Answer the hospital network question first, if you can." : "You can change this later."}</p>
+            </>
           )}
         </div>
-        <Button
-          variant={claim.officerDecision ? "outline" : "primary"}
-          busy={decide.isPending && !dialog}
-          disabled={!ready || adjudication?.decision === "query"}
-          onClick={() => decide.mutate({ action: "approve", expectedPayable: adjudication!.payableAmount })}
-        >
-          <Check aria-hidden className="size-4" /> {approveLabel}
-        </Button>
-        <Button disabled={!ready} onClick={() => open("override")}>
-          <PenLine aria-hidden className="size-4" /> Override
-        </Button>
-        <Button disabled={!ready} onClick={() => open("query")}>
-          <CircleHelp aria-hidden className="size-4" /> Query
-        </Button>
-        <Button
-          variant={claim.officerDecision && !alreadyPushed ? "primary" : "outline"}
-          busy={push.isPending || coreBusy === "push"}
-          disabled={!ready || !claim.officerDecision || alreadyPushed}
-          title={claim.officerDecision ? undefined : "Decide the claim first"}
-          onClick={() => push.mutate(undefined, { onSuccess: onPushed })}
-        >
-          <Send aria-hidden className="size-4" /> {coreBusy === "push" ? "Pushing" : alreadyPushed ? "Pushed to core" : "Push to core"}
-        </Button>
+
+        {claim.officerDecision ? (
+          <>
+            <Button variant="ghost" disabled={locked} onClick={() => open("override")}>Change decision</Button>
+            {!alreadyPushed && (
+              <Button variant="primary" className="h-12 px-6" busy={push.isPending || coreBusy === "push"} disabled={locked} onClick={() => push.mutate(undefined, { onSuccess: onPushed })}>
+                <Send aria-hidden className="size-5" /> Send to Starr
+              </Button>
+            )}
+          </>
+        ) : (
+          <>
+            <Button disabled={locked} className="h-12" variant={suggested === "query" ? "primary" : "outline"} onClick={() => open("query")}>Ask for more information</Button>
+            <Button disabled={locked} className="h-12" onClick={() => open("override")}>{suggested === "query" ? "Decide anyway" : "Change it"}</Button>
+            {suggested !== "query" && (
+              <Button
+                variant="primary"
+                className="h-12 px-6"
+                busy={decide.isPending && !dialog}
+                disabled={locked}
+                onClick={() => decide.mutate({ action: "approve", expectedPayable: adjudication.payableAmount })}
+              >
+                <Check aria-hidden className="size-5" /> {suggested === "reject" ? "Agree, don't pay" : `Approve ${inr(adjudication.payableAmount)}`}
+              </Button>
+            )}
+          </>
+        )}
       </div>
 
-      {dialog && adjudication && (
-        <Dialog title={dialog === "override" ? "Override the recommendation" : "Send back as query"} onClose={() => setDialog(undefined)}>
+      {dialog && (
+        <Dialog title={dialog === "override" ? "Your decision" : "Ask for more information"} onClose={() => setDialog(undefined)}>
           <DecisionForm
             kind={dialog}
             suggested={adjudication}
@@ -88,6 +102,8 @@ export function ActionBar({ detail, onPushed }: { detail: ClaimDetail; onPushed:
   );
 }
 
+const choices = [["approve", "Approve"], ["partial", "Pay part"], ["reject", "Don't pay"], ["query", "Ask for more"]] as const satisfies readonly (readonly [Decision, string])[];
+
 function DecisionForm({
   kind, suggested, busy, error, onSubmit,
 }: {
@@ -97,13 +113,13 @@ function DecisionForm({
   error?: string;
   onSubmit: (body: object) => void;
 }) {
-  const [decision, setDecision] = useState<Decision>(suggested.decision);
+  const [decision, setDecision] = useState<Decision>(suggested.decision !== "query" ? suggested.decision : suggested.payableAmount > 0 ? "partial" : "reject");
   const [amount, setAmount] = useState(String(suggested.payableAmount));
   const [reason, setReason] = useState("");
   const pays = decision === "approve" || decision === "partial";
   return (
     <form
-      className="flex flex-col gap-3"
+      className="flex flex-col gap-6"
       onSubmit={(event) => {
         event.preventDefault();
         onSubmit(kind === "query" ? { action: "query", reason } : { action: "override", decision, payableAmount: pays ? Number(amount) : 0, reason });
@@ -111,30 +127,35 @@ function DecisionForm({
     >
       {kind === "override" && (
         <>
-          <p className="text-muted">System recommends {suggested.decision} at {inr(suggested.payableAmount)} of {inr(suggested.totalBilled)} billed.</p>
-          <label className="flex flex-col gap-1">
-            New decision
-            <select value={decision} onChange={(e) => setDecision(e.target.value as Decision)} className={inputClass}>
-              <option value="approve">Approve</option>
-              <option value="partial">Partial</option>
-              <option value="reject">Reject</option>
-              <option value="query">Query</option>
-            </select>
-          </label>
-          <label className="flex flex-col gap-1">
-            Payable amount (whole rupees)
-            <input type="number" min={pays ? 1 : 0} max={suggested.totalBilled} step={1} required disabled={!pays} value={pays ? amount : "0"} onChange={(e) => setAmount(e.target.value)} className={inputClass} />
-            {pays && <span className="text-xs text-muted">{inr(Number(amount))}</span>}
-          </label>
+          <p className="text-muted">
+            We suggested: {decisions[suggested.decision].label.toLowerCase()}, {inr(suggested.payableAmount)} of {inr(suggested.totalBilled)}.
+          </p>
+          <Choices name="decision" legend="What should happen?" options={choices} value={decision} onChange={setDecision} />
+          {pays && (
+            <label className="flex flex-col gap-1.5 font-semibold">
+              Amount to pay, in rupees
+              <input type="number" min={1} max={suggested.totalBilled} step={1} required value={amount} onChange={(e) => setAmount(e.target.value)} className={`${inputClass} text-lg font-normal`} />
+            </label>
+          )}
         </>
       )}
-      <label className="flex flex-col gap-1">
-        {kind === "query" ? "What is needed from the hospital or member (required)" : "Reason (required, recorded in the audit trail)"}
-        <textarea required minLength={5} maxLength={2000} rows={4} value={reason} onChange={(e) => setReason(e.target.value)} className="rounded-md border border-line p-2" />
+      <label className="flex flex-col gap-1.5 font-semibold">
+        {kind === "query" ? "What do you need from the hospital or patient?" : "Why?"}
+        <textarea
+          required
+          minLength={5}
+          maxLength={2000}
+          rows={3}
+          value={reason}
+          placeholder={kind === "query" ? "For example: a clearer copy of the final bill" : "A short reason, so others can understand"}
+          onChange={(e) => setReason(e.target.value)}
+          className={cn(inputClass, "h-auto py-3 font-normal placeholder:text-muted")}
+        />
+        <span className="text-sm font-normal text-muted">Saved in the claim's history with your name.</span>
       </label>
       {error && <Notice tone="bad">{error}</Notice>}
-      <Button type="submit" variant="primary" busy={busy} disabled={reason.trim().length < 5}>
-        {kind === "query" ? "Send query" : "Record override"}
+      <Button type="submit" variant="primary" className="h-12" busy={busy} disabled={reason.trim().length < 5}>
+        {kind === "query" ? "Save request" : "Save decision"}
       </Button>
     </form>
   );

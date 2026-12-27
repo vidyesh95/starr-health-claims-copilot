@@ -1,16 +1,18 @@
 import type { Decision, ClaimStatus } from "@starr/contracts";
 import { clsx } from "clsx";
-import { AlertTriangle, Check, CircleHelp, Clock, Loader2, Minus, X } from "lucide-react";
+import { AlertTriangle, Check, CircleHelp, Clock, IndianRupee, Info, Loader2, X } from "lucide-react";
 import { type ButtonHTMLAttributes, type ReactNode, useEffect, useRef } from "react";
 import { twMerge } from "tailwind-merge";
 
 export const cn = (...classes: Parameters<typeof clsx>) => twMerge(clsx(...classes));
 
 const variants = {
-  primary: "bg-accent text-white border-accent hover:bg-accent-strong",
-  outline: "bg-white border-line hover:bg-surface",
-  ghost: "border-transparent hover:bg-surface",
+  primary: "border-accent bg-accent text-white hover:border-accent-strong hover:bg-accent-strong active:bg-ink",
+  outline: "border-line bg-white text-accent-strong hover:border-accent hover:bg-accent-soft",
+  ghost: "border-transparent text-accent-strong hover:bg-accent-soft",
 };
+const buttonClass =
+  "inline-flex h-11 items-center justify-center gap-2 rounded-full border px-5 font-semibold whitespace-nowrap transition-colors duration-150";
 
 export function Button({
   variant = "outline",
@@ -20,16 +22,12 @@ export function Button({
   disabled,
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: keyof typeof variants; busy?: boolean }) {
+  const off = disabled || busy;
   return (
     <button
       type="button"
-      className={cn(
-        "inline-flex h-8 items-center justify-center gap-1.5 rounded-md border px-3 text-sm font-medium whitespace-nowrap",
-        "disabled:border-line disabled:bg-surface disabled:text-muted",
-        !disabled && !busy && variants[variant],
-        className,
-      )}
-      disabled={disabled || busy}
+      className={cn(buttonClass, off ? cn("text-muted", variant === "ghost" ? "border-transparent" : "border-line bg-surface") : variants[variant], className)}
+      disabled={off}
       {...props}
     >
       {busy && <Spinner />}
@@ -38,9 +36,13 @@ export function Button({
   );
 }
 
-export const inputClass = "h-8 rounded-md border border-line bg-white px-2 text-sm";
+/** A square-ish button that only holds an icon. Needs an aria-label. */
+export const iconButton = "size-11 px-0";
 
-export const Spinner = () => <Loader2 aria-hidden className="size-4 animate-spin" />;
+export const inputClass =
+  "h-12 rounded-xl border border-line bg-white px-4 text-base transition-colors duration-150 hover:border-muted disabled:bg-surface disabled:text-muted";
+
+export const Spinner = () => <Loader2 aria-hidden className="size-5 animate-spin" />;
 
 const tones = {
   ok: "bg-ok-soft text-ok",
@@ -50,62 +52,116 @@ const tones = {
   plain: "bg-surface text-muted",
 };
 export type Tone = keyof typeof tones;
+export const toneClass = (tone: Tone) => tones[tone];
+
+const discs: Record<Tone, string> = {
+  ok: "bg-ok-solid text-white",
+  warn: "bg-warn-solid text-ink",
+  bad: "bg-bad-solid text-white",
+  info: "bg-accent text-white",
+  plain: "bg-line text-ink",
+};
+
+export function Disc({ tone, className, children }: { tone: Tone; className?: string; children: ReactNode }) {
+  return (
+    <span className={cn("inline-flex size-12 shrink-0 items-center justify-center rounded-full font-semibold [&_svg]:size-6", discs[tone], className)}>
+      {children}
+    </span>
+  );
+}
 
 export function Badge({ tone = "plain", icon, children }: { tone?: Tone; icon?: ReactNode; children: ReactNode }) {
   return (
-    <span className={cn("inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium whitespace-nowrap", tones[tone])}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold whitespace-nowrap [&_svg]:size-4", tones[tone])}>
       {icon}
       {children}
     </span>
   );
 }
 
-const icon = "size-3";
-const decisions: Record<Decision, { tone: Tone; label: string; icon: ReactNode }> = {
-  approve: { tone: "ok", label: "Approve", icon: <Check aria-hidden className={icon} /> },
-  partial: { tone: "warn", label: "Partial", icon: <Minus aria-hidden className={icon} /> },
-  reject: { tone: "bad", label: "Reject", icon: <X aria-hidden className={icon} /> },
-  query: { tone: "info", label: "Query", icon: <CircleHelp aria-hidden className={icon} /> },
+/** One vocabulary for decisions everywhere: what we suggest, and what the officer did. */
+export const decisions: Record<Decision, { tone: Tone; label: string; done: string; icon: ReactNode }> = {
+  approve: { tone: "ok", label: "Approve", done: "Approved", icon: <Check aria-hidden /> },
+  partial: { tone: "ok", label: "Pay part", done: "Approved in part", icon: <IndianRupee aria-hidden /> },
+  reject: { tone: "bad", label: "Don't pay", done: "Not paid", icon: <X aria-hidden /> },
+  query: { tone: "warn", label: "Check first", done: "Sent back", icon: <CircleHelp aria-hidden /> },
 };
 
-export function DecisionBadge({ decision }: { decision: Decision | null }) {
+export function DecisionBadge({ decision, done }: { decision: Decision | null; done?: boolean }) {
   if (!decision) return <span className="text-muted">-</span>;
-  const { label, ...rest } = decisions[decision];
-  return <Badge {...rest}>{label}</Badge>;
+  const item = decisions[decision];
+  return <Badge tone={item.tone} icon={item.icon}>{done ? item.done : item.label}</Badge>;
 }
 
 export function StatusBadge({ status, percent }: { status: ClaimStatus; percent?: number }) {
-  if (status === "ready") return <Badge tone="ok" icon={<Check aria-hidden className={icon} />}>Ready</Badge>;
-  if (status === "failed") return <Badge tone="bad" icon={<AlertTriangle aria-hidden className={icon} />}>Failed</Badge>;
+  if (status === "ready") return <Badge tone="ok" icon={<Check aria-hidden />}>Ready to review</Badge>;
+  if (status === "failed") return <Badge tone="bad" icon={<AlertTriangle aria-hidden />}>Could not be read</Badge>;
   return (
-    <Badge tone="info" icon={<Clock aria-hidden className={icon} />}>
-      {status === "queued" ? "Queued" : `Processing ${percent ?? 0}%`}
+    <Badge tone="info" icon={<Clock aria-hidden />}>
+      {status === "queued" ? "Waiting to be read" : `Reading, ${percent ?? 0}%`}
     </Badge>
   );
 }
 
 export function Progress({ value, label }: { value: number; label: string }) {
   return (
-    <div role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100} className="h-1.5 w-full rounded bg-line">
-      <div className="h-full rounded bg-accent transition-[width]" style={{ width: `${value}%` }} />
+    <div role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100} className="h-3 w-full overflow-hidden rounded-full bg-line">
+      <div className="h-full origin-left rounded-full bg-accent transition-transform duration-200" style={{ transform: `scaleX(${value / 100})` }} />
     </div>
   );
 }
 
 export function Notice({ tone = "plain", children }: { tone?: Tone; children: ReactNode }) {
+  const Icon = tone === "bad" || tone === "warn" ? AlertTriangle : Info;
   return (
-    <div role={tone === "bad" ? "alert" : "status"} className={cn("flex items-start gap-2 rounded-md px-3 py-2", tones[tone])}>
-      {(tone === "bad" || tone === "warn") && <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0" />}
-      <div>{children}</div>
+    <div role={tone === "bad" ? "alert" : "status"} className={cn("flex items-start gap-3 rounded-2xl px-4 py-3", tones[tone])}>
+      <Icon aria-hidden className="mt-0.5 size-5 shrink-0" />
+      <div className="min-w-0 flex-1">{children}</div>
     </div>
   );
 }
 
 export const Loading = ({ label }: { label: string }) => (
-  <div role="status" className="flex items-center justify-center gap-2 p-8 text-muted">
+  <div role="status" className="flex items-center justify-center gap-3 p-12 text-muted">
     <Spinner /> {label}
   </div>
 );
+
+/** Big, always-visible choices for short lists, instead of a dropdown. */
+export function Choices<T extends string>({
+  name, legend, options, value, defaultValue, disabled, onChange,
+}: {
+  name: string;
+  legend: ReactNode;
+  options: readonly (readonly [T, string])[];
+  value?: T;
+  defaultValue?: T;
+  disabled?: boolean;
+  onChange?: (value: T) => void;
+}) {
+  return (
+    <fieldset disabled={disabled} className="min-w-0">
+      <legend className="mb-2 font-semibold">{legend}</legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map(([option, label]) => (
+          <label
+            key={option}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-4 font-medium transition-colors duration-150 hover:border-accent has-checked:border-accent has-checked:bg-accent-soft has-checked:text-accent-strong has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent has-disabled:text-muted has-disabled:hover:border-line"
+          >
+            <input
+              type="radio"
+              name={name}
+              value={option}
+              className="size-4 accent-accent focus-visible:outline-none"
+              {...(onChange ? { checked: value === option, onChange: () => onChange(option) } : { defaultChecked: defaultValue === option })}
+            />
+            {label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
 
 /** A native dialog, which traps focus and closes on Escape by itself. */
 export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
@@ -114,14 +170,26 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
     ref.current?.showModal();
   }, []);
   return (
-    <dialog ref={ref} onClose={onClose} aria-label={title} className="m-auto w-[min(34rem,95vw)] rounded-lg border border-line p-0 text-ink">
-      <div className="flex items-center justify-between border-b border-line px-4 py-2">
-        <h2 className="font-semibold">{title}</h2>
-        <Button variant="ghost" aria-label="Close" onClick={onClose}>
-          <X aria-hidden className="size-4" />
+    <dialog ref={ref} onClose={onClose} aria-label={title} className="m-auto w-[min(36rem,95vw)] rounded-3xl bg-white p-0 text-ink shadow-2xl">
+      <div className="flex items-center justify-between gap-4 pt-5 pr-4 pl-7">
+        <h2 className="text-xl font-semibold">{title}</h2>
+        <Button variant="ghost" className={iconButton} aria-label="Close" onClick={onClose}>
+          <X aria-hidden className="size-5" />
         </Button>
       </div>
-      <div className="max-h-[75vh] overflow-auto p-4">{children}</div>
+      <div className="max-h-[78vh] overflow-auto px-7 pt-3 pb-7">{children}</div>
     </dialog>
   );
 }
+
+/** Four lines of a bill, one in each colour. */
+export const Mark = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 32 32" aria-hidden className={cn("size-8", className)}>
+    <g strokeWidth="5" strokeLinecap="round">
+      <path d="M5 5h22" className="stroke-accent" />
+      <path d="M5 12.3h13" className="stroke-bad-solid" />
+      <path d="M5 19.6h18" className="stroke-warn-solid" />
+      <path d="M5 27h9" className="stroke-ok-solid" />
+    </g>
+  </svg>
+);

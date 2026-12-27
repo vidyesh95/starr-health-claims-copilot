@@ -2,6 +2,12 @@
 
 Dates are the day the change was running on https://claims.qatoto.com.
 
+## 2026-12-27: Simpler screens
+
+- Redesigned for people who are not software specialists: plain words, larger text and buttons, a white background, and four colours that each keep one meaning.
+- The claim list went from eleven columns to five, with filters behind one button. A claim opens on the suggested amount and the reasons, with the papers beside it.
+- Decisions are offered one step at a time: decide, then send to the core system. The rules, API and test hook did not change.
+
 ## 2026-12-27: M7 change request (rules `v2_post_2027`)
 
 **Why.** Starr Health approved two changes for its new policy year. They apply to claims with an admission date on or after 1 January 2027. Claims admitted earlier keep the existing rules.

@@ -1,92 +1,69 @@
-# Workbench design
+# Design
 
-The workbench is for an officer who checks and decides claims all day. It aims to answer, in order: what does the system recommend, why, and where on the page does that come from.
+The screens are for people who handle claims between other work: claims officers, hospital desk staff and nurses. They sit at a bright desk, are often interrupted, and are not software specialists. Every screen should answer one question: what do I do next?
 
 ## Principles
 
-- The system recommends; the officer decides. System and officer decisions are labelled apart.
-- Every number can be traced to a line, a clause and, where extraction recorded one, a source page.
-- Uncertainty is shown: unknown network, low-confidence fields, repeated pages, quotes that could not be located.
-- Dense, plain and table-first. Colour carries status and is paired with text.
+1. **Answer first, evidence beside it.** A claim opens on "Pay ₹33,733", then the reasons. The papers sit next to it.
+2. **One main action per screen.** It is a solid blue button. Everything else is quieter.
+3. **Everyday words.** "Check first", not "Query". "Papers", not "Documents". Policy terms appear only where the exact term matters, such as clause numbers.
+4. **Show less, hide nothing.** Filters, extra fields and technical records are one press away.
+5. **Colour never works alone.** Each colour comes with an icon and words.
+
+## Colour
+
+White background, dark text, and four colours with one meaning each.
+
+| Colour | Meaning | Used for |
+|---|---|---|
+| Blue | Press here | Buttons, links, the selected item, reading progress |
+| Green | Good to pay | Approve and pay-part suggestions, finished steps |
+| Yellow | Needs attention | Check first, unknown network, the marked text on a page |
+| Red | Problem | Warnings, don't pay, money taken off, errors |
+
+Tokens are in `apps/web/src/styles.css`, in OKLCH. Each of green, yellow and red has a solid shade for icons, a pale shade for backgrounds and a dark shade for text.
+
+## Type and controls
+
+- System font, 16px body text, tabular numbers.
+- Buttons are at least 44px high and fully rounded. Inputs are 48px high.
+- Short lists are visible choices (Yes, No, Not sure) instead of a dropdown.
+- The product mark is four lines of a bill, one in each colour.
 
 ## Screens
 
-**Sign in.** "Sign in as demo officer" when enabled, then username and password. States that all data is synthetic.
+**Sign in.** Three numbered steps explain the product, next to one large demo sign-in button.
 
-**Queue.**
+**Claims.** The heading says how many claims need a decision. Groups (Check first, Ready to decide, Being read, Finished) show counts. Each row has the patient, the suggestion, the amount, anything to watch out for, and a Review button. The whole row can be pressed. Five filters are behind a Filters button. Turnaround, reading time, warnings and cost are in one line at the bottom.
 
-- Metrics strip: median received-to-decision time against the 4-day baseline, claims awaiting decision (with median processing time), claims with fraud flags, average model cost per claim.
-- Search (claim, policy, patient, hospital) and filters for status, decision, claim type, network, rules version and fraud flags. Filters live in the URL.
-- Sortable table: claim, patient and hospital, status, decision (system or officer), type, network, rules, fraud, billed, payable, received. Up to 500 rows.
-- Upload dialog: policy number, network status, files. It then shows live progress and a link to the claim.
+**Add a claim.** One area to choose or drop papers, the policy number, and the network question. Progress is described in words.
 
-**Claim view.** A header with claim id, patient, hospital, policy and plan, status, claim type, network and rules version. Below it, documents on the left (45%) and the workspace on the right (55%), stacked on narrow screens. A decision bar sits at the bottom.
+**Claim.** The result is on the left and the papers are on the right. On small screens the papers move below. Tabs:
 
-## Information hierarchy
+- **Result:** suggestion, reasons, the network question, the steps from bill to amount, and what the papers say.
+- **Bill items:** every item with its billed amount, covered amount, reason and clause.
+- **Warnings:** each fraud or quality signal with the pages that disagree.
+- **Ask:** questions answered only from this claim's papers and policy, with example questions.
+- **History:** what was sent to the core system, and the full audit trail.
 
-The workspace has four tabs.
+Pressing a detail or a bill item opens its page and marks the text in yellow.
 
-1. **Adjudication:** recommendation and amount first, with the network selector; reasons; extracted fields; billed-to-payable waterfall; line items with billed, payable, deduction reason and clause.
-2. **Fraud:** one block per signal with its message, evidence side by side (quote, translation, page thumbnail) and a link to the related claim. The tab shows a count.
-3. **Chat:** questions about this claim only, with clickable page and clause citations. History lasts while the claim view is open.
-4. **Audit & core:** core submissions with state, reference, attempts and redacted XML, the reconcile button, then the audit timeline, newest first.
+**Decision bar.** Always at the bottom, one step at a time. First: approve, change it, or ask for more information. After a decision, those are replaced by Send to Starr. When the system suggests checking first, there is no one-press approval.
 
-A clause link opens the policy wording, with the model's explanation below it under a "model wording" label.
+## Names on screen and in the system
 
-**Decision bar:** Approve, Override, Query, Push to core. Approve is off when the recommendation is a query. Override and query require a reason of at least 5 characters. Push needs an officer decision and is off once that decision has been pushed. Changing network status recalculates the claim and clears the officer decision.
-
-## Evidence highlighting
-
-- Clicking a field, line item or fraud "Show on page" selects the page and records the selection in the URL, so a link reopens the same evidence.
-- The viewer shows a banner with the quoted text and any English translation.
-- When OCR located the quote, a yellow box with an amber border marks it and scrolls into view. Otherwise the banner says the position was not located. No box is guessed.
-- The viewer has page thumbnails with page type and a "Repeat" badge, previous and next, zoom from 50% to 300%, fit to width and rotate.
-
-## States
-
-| State | What the officer sees |
-|---|---|
-| Loading | Spinner with a label |
-| Queued or processing | Status badge, step name and progress bar; the view refreshes itself |
-| Failed | The recorded error |
-| Empty queue, or no filter matches | Separate messages |
-| No pages, no lines, no audit events | A short explanation in place |
-| Core call running | Status text; the officer can keep working |
-| Stale amount on approve | The server refuses and asks for a review |
-| Server unreachable or session expired | Retry, or return to sign in |
-| Live updates failing | Warning above the claim |
-
-Extraction warnings appear only in the audit timeline today. Surfacing them next to the affected fields is the most useful next change.
-
-## Accessibility intentions
-
-The workbench has not been audited for accessibility, and no conformance is claimed. The intentions built in are:
-
-- Visible focus outline on keyboard focus.
-- Native `dialog` for modals, with focus handling and Escape.
-- Tabs with tab roles and arrow-key movement.
-- Labels on inputs and icon buttons; decorative icons hidden from assistive technology.
-- Status and error messages announced through live regions.
-- Badges carry words and, for decisions and status, icons, not colour alone.
-- Sortable headers expose their sort direction.
-
-Still to do: a screen reader and keyboard pass, contrast measurement, reduced-motion handling, and checks at high zoom.
-
-## Tokens
-
-As defined in `apps/web/src/styles.css`:
-
-| Token | Value | Use |
+| System | On screen | After the officer decides |
 |---|---|---|
-| `accent` | `#1f4fbf` | Links, primary buttons, focus |
-| `accent-strong` | `#173c93` | Hover, selected tab text |
-| `accent-soft` | `#eaf0fc` | Selected and info backgrounds |
-| `ok` / `ok-soft` | `#14603a` / `#e7f4ec` | Approve, ready, reconciled |
-| `warn` / `warn-soft` | `#8a4b08` / `#fdf1df` | Partial, unknown, check this |
-| `bad` / `bad-soft` | `#a81c1c` / `#fcebeb` | Reject, fraud, errors |
-| `ink` | `#18181b` | Body text |
-| `muted` | `#55555e` | Secondary text |
-| `line` | `#dcdce0` | Borders |
-| `surface` | `#f6f6f7` | Panels and hover |
+| `approve` | Approve | Approved |
+| `partial` | Pay part | Approved in part |
+| `reject` | Don't pay | Not paid |
+| `query` | Check first | Sent back |
+| push to core | Send to Starr | Sent to Starr's system |
+| reconcile | Check it arrived | Arrived, amounts match |
 
-The page background is white. Body text is 14px with tabular numerals in the default Tailwind sans stack. The highlight box uses two values outside the tokens: border `#b45309` and fill `#facc15` at 35%. Amounts and dates are formatted for `en-IN`.
+## States and accessibility
+
+- Loading, empty, failed and in-progress states each say what is happening and what to do next.
+- Native dialogs, radio buttons, file input and disclosure elements keep keyboard and screen reader behaviour.
+- Keyboard focus has a 3px blue outline. Tabs move with the arrow keys. Reduced-motion settings are respected.
+- No formal accessibility audit or user testing has been done.
