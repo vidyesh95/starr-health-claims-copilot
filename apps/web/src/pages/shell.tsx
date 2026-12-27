@@ -107,6 +107,7 @@ function Login({ demoLogin }: { demoLogin: boolean }) {
           form
         )}
         {login.isError && <Notice tone="bad">{login.error.message}</Notice>}
+        <p className="text-center text-sm text-muted">No sign-up needed. Your claims lead gives you a login.</p>
       </div>
     </main>
   );

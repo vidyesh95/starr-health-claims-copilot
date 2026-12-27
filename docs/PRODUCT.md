@@ -46,11 +46,11 @@ The lead wants the queue and turnaround in one place. Audit wants a history that
 - Member or hospital portals, pre-authorisation, payments and query correspondence.
 - Policy administration. Member and policy data stay in the core system.
 - A rule editor. Rule changes are code changes with tests.
-- Processing real patient data in the current deployment (see [data residency](ARCHITECTURE.md#13-data-residency)).
+- Processing real patient data in the current deployment (see [data residency](../ARCHITECTURE.md#13-data-residency)).
 
 ## Success metrics
 
-All values below are targets for a pilot, not results. The pilot plan and stop criteria are in [ARCHITECTURE.md](ARCHITECTURE.md#15-pilot-with-5-claims-officers).
+All values below are targets for a pilot, not results. The pilot plan and stop criteria are in [ARCHITECTURE.md](../ARCHITECTURE.md#15-pilot-with-5-claims-officers).
 
 | Metric | Target | Baseline |
 |---|---|---|

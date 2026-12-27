@@ -2,7 +2,33 @@
 
 Reads a health claim's documents, works out the payable amount with a reason on every line, raises fraud signals, and hands the claim to an officer who decides. Built for the **AccioJob India AI Open, Round 2 (Forward Deployed Engineer, Scale)**.
 
-**Live:** https://claims.qatoto.com. Choose the demo officer login. Synthetic data only.
+**Live:** https://claims.qatoto.com. Synthetic data only.
+
+## Test logins
+
+| How | Details |
+|---|---|
+| Demo button | "Sign in as demo officer" on the sign-in page. No password. |
+| Username and password | `officer` / `starr-demo-1fba59` |
+
+Both have the same access. The password is public on purpose and is used only for this demo. There is no sign-up, because officers approve payments: accounts are given out, not self-made.
+
+## Feature status
+
+| Requirement | Status | Where to look |
+|---|---|---|
+| M1 Discovery, architecture, rollout | Done | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| M2 Ingestion and extraction | Done | "Add a claim", then the claim's Result tab |
+| M3 Adjudication with citations | Done | Result and Bill items tabs |
+| M4 Fraud and quality signals | Done | Warnings tab |
+| M5 Officer workbench | Done | Claim list, page highlights, decisions, turnaround line |
+| M6 SOAP core integration | Done | "Send to Starr", then "Check it arrived" in History |
+| M7 Change request | Done | [Before and after](#change-request-m7-before-and-after), [changelog](CHANGELOG.md) |
+| G1 Reproducible evals | Done | `pnpm eval`, [results](evals/results) |
+| G2 Audit trail | Done | History tab |
+| Bonus: Hindi documents | Tested on one synthetic claim in a handwriting-style font, not real handwriting | [Report](evals/results/hindi.md) |
+| Bonus: claim chat | Done | Ask tab |
+| Bonus: Docker Compose install | Done | [Instructions](#run-it-with-docker-compose). Still needs internet access for Gemini and the core system |
 
 ## How it works
 
@@ -18,10 +44,10 @@ Upload or test hook
 
 The model reads and explains. It never calculates an amount or chooses a decision.
 
-- [Architecture, 5-officer pilot, risks and data residency](docs/ARCHITECTURE.md)
+- [Architecture, 5-officer pilot, risks and data residency](ARCHITECTURE.md)
 - [Product](docs/PRODUCT.md), [design](docs/DESIGN.md), [AI usage](docs/AI_USAGE.md), [changelog](CHANGELOG.md), [brief](docs/PROBLEM_STATEMENT.md)
 
-**Data residency:** the server, database and files are in AWS Mumbai. Page images are sent to the Gemini Developer API, which does not guarantee processing in India, so this deployment is for synthetic data only. The path to an India-only setup is in the [architecture document](docs/ARCHITECTURE.md#13-data-residency).
+**Data residency:** the server, database and files are in AWS Mumbai. Page images are sent to the Gemini Developer API, which does not guarantee processing in India, so this deployment is for synthetic data only. The path to an India-only setup is in the [architecture document](ARCHITECTURE.md#13-data-residency).
 
 ## Run it with Docker Compose
 
@@ -94,6 +120,17 @@ pnpm eval --set m7                    # or gold, hindi, all60
 `pnpm eval` needs a running API and worker with `ENABLE_EVAL_HOOK=true` and `ALLOW_PRIVATE_DOWNLOADS=true`, and a fresh database each time, because bills seen earlier are flagged as duplicates. Reading pages needs `pdftoppm` (poppler) and Tesseract, which the Docker image includes. Tests that need Postgres run only when `TEST_DATABASE_URL` is set.
 
 A Gemini free-tier key allows 15 requests a minute and 500 a day, roughly five requests a claim. Use a billed key for the larger sets.
+
+## AI usage log
+
+| Where | Tool | Used for | How it was checked |
+|---|---|---|---|
+| Building | Claude Code | Most of the code, tests and documents, from a plan the author approved | Unit tests, gold set, live runs |
+| Test data | Claude Code | Synthetic M7 and Hindi documents | Marked as synthetic on every page |
+| In the product | Gemini | Reading pages, wording explanations, answering questions | Tesseract cross-check, schema checks, number checks, officer review |
+| Never AI | None | Amounts, decisions and fraud flags | Plain TypeScript with unit tests |
+
+More detail is in [docs/AI_USAGE.md](docs/AI_USAGE.md).
 
 ## Known limits
 

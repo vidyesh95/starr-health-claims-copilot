@@ -79,7 +79,7 @@ Data model: `claims` (status, policy snapshot, extraction, adjudication, citatio
 | G2 Audit | Append-only `audit_events` | See section 10 |
 | Bonus | Hindi (prompt, OCR language, translation kept with the quote), claim chat, Docker Compose install | The install still needs outbound access to Gemini and the core |
 
-Measured results and how to reproduce them are in the [README](../README.md#gold-set).
+Measured results and how to reproduce them are in the [README](README.md#gold-set).
 
 ## 5. Where the model is used, and where it is not
 
@@ -257,3 +257,17 @@ Rollback is procedural: officers return to the current process. Audit and submis
 | Core system slow or down | Medium | Medium | Retries, idempotent replay, officer-visible errors |
 | Fraud rules miss altered documents | Medium | High | Treat flags as aids; add forensics and hospital-level checks |
 | Model cost grows with page count | Medium | Low | Cheap model first, capped re-reads, cost logged per call |
+
+## 17. Trade-offs
+
+| Choice | Why | What it costs |
+|---|---|---|
+| Rules in code, not in the model | Same input always gives the same rupee amount, and every rule has a test | A policy change needs a developer and a release |
+| Small model first, stronger model only on doubtful pages | Under INR 1 a claim on the gold set, and faster | A confident misreading can pass unless OCR or the arithmetic disagrees |
+| One server running everything | Simple to install, including on the client's own hardware | One failure stops the service |
+| Queue inside Postgres (pg-boss) | A claim and its job are saved together, with no extra service | Lower ceiling than a dedicated queue |
+| Every fraud signal goes to a person | A wrong flag never refuses a genuine claim | Officers handle more queries |
+| Gemini Developer API | Fast to start and cheap for synthetic data | Not acceptable for real patient data (section 13) |
+| One test account and a demo button, no public sign-up | Officers approve payments, so accounts must be given out, not self-made. Nothing extra to break | No individual accounts or roles yet |
+
+In production, officers would sign in with Starr Health's own staff accounts (single sign-on over OIDC), with separate roles for officers, leads and auditors. Only the sign-in routes in `apps/api/src/auth.ts` and the session contents would change, because the rest of the API only asks who the officer is.
