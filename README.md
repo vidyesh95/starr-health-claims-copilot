@@ -63,17 +63,24 @@ After the change, 8 of 8 match the expected claim type, decision and amount. Und
 
 ## Gold set
 
-A run on 27 December 2026 finished 16 of the 20 gold claims before the API key's free daily quota ran out. The other four were not processed, so this is a partial result.
+Runs on 27 December 2026 with a billed Gemini key.
 
-| Metric | 16 finished claims |
+| Metric | Gold set, 20 claims |
 |---|---|
-| Decision correct | 16 |
-| Payable within ₹1 | 16 (all exact) |
-| False fraud flags on clean claims | 0 of 14 |
-| Model cost | ₹0.76 per claim |
-| Time per claim, limited by the free tier's rate | median 54 s, p95 64 s |
+| Decision correct | 20 of 20 |
+| Payable within ₹1 | 20 of 20 (mean error ₹0) |
+| Field F1: name, both dates, diagnosis, total | 1.000 each |
+| False fraud flags on clean claims | 0 of 18 |
+| Model cost | ₹0.82 per claim |
+| Time per claim, 4 at once on a laptop | median 9 s, p95 14 s |
 
-The prompts were tuned on these claims, so accuracy on unseen claims may be lower.
+The prompts were tuned on these 20 claims, so expect lower accuracy on unseen ones.
+
+**All 60 sample claims on the live server:** every claim finished, and the 20 gold claims again matched exactly. Median time was 26 s with four claims submitted at once. The other 40 have no published answers. On those, five claims were flagged: two repeated bills, two identity mismatches and one altered total. We checked each flag against the extracted facts.
+
+**Hindi sample:** one synthetic claim in a handwriting-style font, exact at ₹30,900.
+
+Full reports: [gold](evals/results/gold.md), [all 60](evals/results/all60.md), [Hindi](evals/results/hindi.md).
 
 ## Reproduce
 

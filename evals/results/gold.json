@@ -1,0 +1,531 @@
+{
+  "set": "gold",
+  "runId": "evmy5q7rhb",
+  "baseUrl": "http://localhost:8093",
+  "startedAt": "2026-12-27T10:49:32.642Z",
+  "notes": [],
+  "staleDatabase": [],
+  "gates": [
+    {
+      "name": "gold decisions",
+      "passed": true,
+      "detail": "20/20 (need all)"
+    },
+    {
+      "name": "gold payables within INR 1",
+      "passed": true,
+      "detail": "20/20 (need 19)"
+    }
+  ],
+  "fields": {
+    "patient_name": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "admission_date": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "discharge_date": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "diagnosis": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "total_billed": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    }
+  },
+  "amounts": {
+    "total": 20,
+    "answered": 20,
+    "payableMae": 0,
+    "payableWithin1": 20,
+    "decisionsCorrect": 20,
+    "decisionAccuracy": 1
+  },
+  "fraudFalseAlarms": {
+    "claims": 18,
+    "flagged": []
+  },
+  "misses": [],
+  "latencyMs": {
+    "claims": 20,
+    "p50": 9056,
+    "p95": 14107
+  },
+  "cost": {
+    "claims": 20,
+    "totalInr": 16.304225999999996,
+    "meanInr": 0.8152112999999999,
+    "maxInr": 1.3511749999999998
+  },
+  "steps": [
+    {
+      "step": "llm: page_extract",
+      "count": 92,
+      "p50Ms": 1676,
+      "p95Ms": 3189
+    },
+    {
+      "step": "llm: clause_explanation",
+      "count": 20,
+      "p50Ms": 743,
+      "p95Ms": 907
+    },
+    {
+      "step": "llm: page_escalate",
+      "count": 4,
+      "p50Ms": 5476,
+      "p95Ms": 6062
+    },
+    {
+      "step": "claim.extracted",
+      "count": 20,
+      "p50Ms": 6345,
+      "p95Ms": 11704
+    },
+    {
+      "step": "policy.fetched",
+      "count": 20,
+      "p50Ms": 3860,
+      "p95Ms": 9670
+    },
+    {
+      "step": "claim.ready",
+      "count": 20,
+      "p50Ms": 7978,
+      "p95Ms": 12940
+    }
+  ],
+  "beforeAfter": [],
+  "claims": [
+    {
+      "id": "CLM001",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM001",
+      "latencyMs": 10111,
+      "result": {
+        "decision": "approve",
+        "payable_amount": 51300,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Geeta Menon",
+          "admission_date": "2026-11-21",
+          "discharge_date": "2026-11-27",
+          "diagnosis": "Dengue fever",
+          "total_billed": 51950
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "CLM002",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM002",
+      "latencyMs": 11091,
+      "result": {
+        "decision": "partial",
+        "payable_amount": 29900,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Dinesh Naidu",
+          "admission_date": "2026-10-02",
+          "discharge_date": "2026-10-04",
+          "diagnosis": "Pneumonia",
+          "total_billed": 32900
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "CLM003",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM003",
+      "latencyMs": 12069,
+      "result": {
+        "decision": "partial",
+        "payable_amount": 83767,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Venkat Pillai",
+          "admission_date": "2026-11-21",
+          "discharge_date": "2026-11-27",
+          "diagnosis": "Dengue fever",
+          "total_billed": 139300
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "CLM004",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM004",
+      "latencyMs": 11061,
+      "result": {
+        "decision": "approve",
+        "payable_amount": 35700,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Lalitha Bhatt",
+          "admission_date": "2026-10-04",
+          "discharge_date": "2026-10-07",
+          "diagnosis": "Typhoid fever",
+          "total_billed": 35950
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "CLM005",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM005",
+      "latencyMs": 6128,
+      "result": {
+        "decision": "partial",
+        "payable_amount": 33733,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Mohan Joshi",
+          "admission_date": "2026-10-04",
+          "discharge_date": "2026-10-07",
+          "diagnosis": "Pneumonia",
+          "total_billed": 53200
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "CLM006",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM006",
+      "latencyMs": 8090,
+      "result": {
+        "decision": "approve",
+        "payable_amount": 84400,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Anita Iyer",
+          "admission_date": "2026-11-05",
+          "discharge_date": "2026-11-07",
+          "diagnosis": "Acute appendicitis",
+          "total_billed": 85600
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "CLM007",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM007",
+      "latencyMs": 9120,
+      "result": {
+        "decision": "approve",
+        "payable_amount": 83900,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Naveen Iyer",
+          "admission_date": "2026-10-14",
+          "discharge_date": "2026-10-20",
+          "diagnosis": "Pneumonia",
+          "total_billed": 84900
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "CLM008",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM008",
+      "latencyMs": 14107,
+      "result": {
+        "decision": "query",
+        "payable_amount": 43743,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Arvind Rao",
+          "admission_date": "2026-11-17",
+          "discharge_date": "2026-11-22",
+          "diagnosis": "Dengue fever",
+          "total_billed": 57250
+        },
+        "fraud_flags": [
+          "total_mismatch"
+        ]
+      },
+      "error": null
+    },
+    {
+      "id": "CLM009",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM009",
+      "latencyMs": 9056,
+      "result": {
+        "decision": "partial",
+        "payable_amount": 100080,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Arvind Chauhan",
+          "admission_date": "2026-10-22",
+          "discharge_date": "2026-10-28",
+          "diagnosis": "Fracture of radius",
+          "total_billed": 125700
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "CLM010",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM010",
+      "latencyMs": 7038,
+      "result": {
+        "decision": "partial",
+        "payable_amount": 44145,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Anita Das",
+          "admission_date": "2026-10-14",
+          "discharge_date": "2026-10-18",
+          "diagnosis": "Typhoid fever",
+          "total_billed": 68100
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "CLM011",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM011",
+      "latencyMs": 8041,
+      "result": {
+        "decision": "approve",
+        "payable_amount": 114500,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Shobha Kulkarni",
+          "admission_date": "2026-10-25",
+          "discharge_date": "2026-10-28",
+          "diagnosis": "Acute appendicitis",
+          "total_billed": 114750
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "CLM012",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM012",
+      "latencyMs": 8054,
+      "result": {
+        "decision": "partial",
+        "payable_amount": 40000,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Prakash Bhatt",
+          "admission_date": "2026-10-08",
+          "discharge_date": "2026-10-09",
+          "diagnosis": "Cataract",
+          "total_billed": 107800
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "CLM013",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM013",
+      "latencyMs": 10053,
+      "result": {
+        "decision": "partial",
+        "payable_amount": 24000,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Naveen Joshi",
+          "admission_date": "2026-11-15",
+          "discharge_date": "2026-11-16",
+          "diagnosis": "Cataract",
+          "total_billed": 84500
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "CLM014",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM014",
+      "latencyMs": 16070,
+      "result": {
+        "decision": "partial",
+        "payable_amount": 56080,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Geeta Saxena",
+          "admission_date": "2026-11-21",
+          "discharge_date": "2026-11-27",
+          "diagnosis": "Pneumonia",
+          "total_billed": 70500
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "CLM015",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM015",
+      "latencyMs": 8070,
+      "result": {
+        "decision": "partial",
+        "payable_amount": 59845,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Kavita Saxena",
+          "admission_date": "2026-11-24",
+          "discharge_date": "2026-11-28",
+          "diagnosis": "Dengue fever",
+          "total_billed": 97000
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "CLM016",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM016",
+      "latencyMs": 13064,
+      "result": {
+        "decision": "query",
+        "payable_amount": 40000,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Anita Bhatt",
+          "admission_date": "2026-10-16",
+          "discharge_date": "2026-10-17",
+          "diagnosis": "Cataract",
+          "total_billed": 139250
+        },
+        "fraud_flags": [
+          "impossible_dates"
+        ]
+      },
+      "error": null
+    },
+    {
+      "id": "CLM017",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM017",
+      "latencyMs": 6034,
+      "result": {
+        "decision": "approve",
+        "payable_amount": 131400,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Prakash Saxena",
+          "admission_date": "2026-10-31",
+          "discharge_date": "2026-11-03",
+          "diagnosis": "Fracture of radius",
+          "total_billed": 133450
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "CLM018",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM018",
+      "latencyMs": 7027,
+      "result": {
+        "decision": "partial",
+        "payable_amount": 24000,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Lalitha Joshi",
+          "admission_date": "2026-11-19",
+          "discharge_date": "2026-11-20",
+          "diagnosis": "Cataract",
+          "total_billed": 110300
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "CLM019",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM019",
+      "latencyMs": 9100,
+      "result": {
+        "decision": "partial",
+        "payable_amount": 33522,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Anita Joshi",
+          "admission_date": "2026-11-15",
+          "discharge_date": "2026-11-17",
+          "diagnosis": "Pneumonia",
+          "total_billed": 45150
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "CLM020",
+      "group": "gold",
+      "claimId": "evmy5q7rhb-CLM020",
+      "latencyMs": 8085,
+      "result": {
+        "decision": "partial",
+        "payable_amount": 35000,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Naveen Das",
+          "admission_date": "2026-11-02",
+          "discharge_date": "2026-11-03",
+          "diagnosis": "Cataract",
+          "total_billed": 97000
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    }
+  ]
+}

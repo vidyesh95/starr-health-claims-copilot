@@ -1,0 +1,143 @@
+{
+  "set": "hindi",
+  "runId": "evmy5q7riu",
+  "baseUrl": "http://localhost:8092",
+  "startedAt": "2026-12-27T10:49:32.696Z",
+  "notes": [],
+  "staleDatabase": [],
+  "gates": [],
+  "fields": {
+    "patient_name": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0
+    },
+    "admission_date": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "discharge_date": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "diagnosis": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "total_billed": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    }
+  },
+  "amounts": {
+    "total": 1,
+    "answered": 1,
+    "payableMae": 0,
+    "payableWithin1": 1,
+    "decisionsCorrect": 1,
+    "decisionAccuracy": 1
+  },
+  "fraudFalseAlarms": {
+    "claims": 0,
+    "flagged": []
+  },
+  "misses": [
+    {
+      "claim": "HINDI-1",
+      "what": "patient_name",
+      "expected": "Lalitha Bhatt",
+      "got": "Lalita Bhatt"
+    }
+  ],
+  "latencyMs": {
+    "claims": 1,
+    "p50": 23196,
+    "p95": 23196
+  },
+  "cost": {
+    "claims": 1,
+    "totalInr": 1.5855489999999999,
+    "meanInr": 1.5855489999999999,
+    "maxInr": 1.5855489999999999
+  },
+  "steps": [
+    {
+      "step": "llm: page_extract",
+      "count": 4,
+      "p50Ms": 1829,
+      "p95Ms": 2830
+    },
+    {
+      "step": "llm: page_escalate",
+      "count": 4,
+      "p50Ms": 2981,
+      "p95Ms": 5205
+    },
+    {
+      "step": "llm: clause_explanation",
+      "count": 2,
+      "p50Ms": 555,
+      "p95Ms": 12002
+    },
+    {
+      "step": "claim.extracted",
+      "count": 1,
+      "p50Ms": 8185,
+      "p95Ms": 8185
+    },
+    {
+      "step": "policy.fetched",
+      "count": 1,
+      "p50Ms": 8813,
+      "p95Ms": 8813
+    },
+    {
+      "step": "claim.ready",
+      "count": 1,
+      "p50Ms": 22342,
+      "p95Ms": 22342
+    }
+  ],
+  "beforeAfter": [],
+  "claims": [
+    {
+      "id": "HINDI-1",
+      "group": "hindi",
+      "claimId": "evmy5q7riu-HINDI-1",
+      "latencyMs": 23196,
+      "result": {
+        "decision": "approve",
+        "payable_amount": 30900,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Lalita Bhatt",
+          "admission_date": "2026-11-10",
+          "discharge_date": "2026-11-13",
+          "diagnosis": "Typhoid fever",
+          "total_billed": 31200
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    }
+  ]
+}
