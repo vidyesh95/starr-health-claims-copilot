@@ -1,0 +1,39 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.local-state/
+*.pem
+*.key
+
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+.turbo/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Local databases & logs
+*.sqlite
+*.sqlite3
+*.db
+*.log
+pnpm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Hackathon dataset archive & extracted claims pack (download URL in README.md)
+/assets/
+/data/starr_claims_v1/
+
+# Local AI agent tooling
+/.claude/
+/.agent/
+/.gemini/
