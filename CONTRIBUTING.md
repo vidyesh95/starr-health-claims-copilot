@@ -28,9 +28,9 @@ By participating in this project, you agree to abide by our [Code of Conduct](./
 
     Example:
 
-- feat: Add user authentication
-- fix: Resolve login bug
-- docs: Update README
+- feat: add user authentication
+- fix: resolve login bug
+- docs: update README
 
 ### Pull Requests
 
@@ -45,7 +45,7 @@ By participating in this project, you agree to abide by our [Code of Conduct](./
 
 To maintain a consistent codebase, we use `oxfmt` for formatting. **You must format your code before submitting a Pull Request.**
 
-We have provided a script to make this easy:
+Once the monorepo scaffold is in place, run:
 
 ```bash
 pnpm run format

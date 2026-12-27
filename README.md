@@ -30,10 +30,11 @@ Multi-file Upload / Eval Hook
 ├── deploy/                    # Deployment configuration (planned)
 ├── infra/                     # Infrastructure configuration (planned)
 ├── scripts/                   # Utility & dataset scripts (planned)
+│                              # (empty planned dirs are tracked once populated)
 ├── CONTRIBUTING.md            # Contribution & commit conventions
 ├── CODE_OF_CONDUCT.md         # Contributor Covenant 2.1
 ├── CHANGELOG.md               # Release & M7 change request log (planned)
-├── SECURITY.md                # Security policy (planned)
+├── SECURITY.md                # Vulnerability reporting policy
 └── LICENSE.md                 # MIT License
 ```
 
@@ -41,13 +42,13 @@ Multi-file Upload / Eval Hook
 
 The synthetic claims dataset (`starr_claims_v1`, ~98 MB including the archive and extracted files) is intentionally excluded from Git via `.gitignore` so the repository stays lightweight and avoids redistributing the source archive.
 
-To download and extract it locally into `assets/`:
+To download and extract it locally into `assets/dataset/`:
 
 ```bash
-mkdir -p assets
-curl -L -o assets/1797832538736-starr_claims_v1.zip \
+mkdir -p assets/dataset
+curl -L -o assets/dataset/1797832538736-starr_claims_v1.zip \
   "https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797832538736-starr_claims_v1.zip"
-unzip -q assets/1797832538736-starr_claims_v1.zip -d assets/1797832538736-starr_claims_v1
+unzip -q assets/dataset/1797832538736-starr_claims_v1.zip -d assets/dataset/1797832538736-starr_claims_v1
 ```
 
 ## Documentation & Roadmap

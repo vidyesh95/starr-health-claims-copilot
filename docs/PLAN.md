@@ -1,6 +1,6 @@
 You are a Staff Forward Deployed Engineer building the **Starr Health Claims Copilot**—an end-to-end, production-grade AI health insurance claims processing system in a **TypeScript 7.0** monorepo.
 
-Before writing code, inspect `./data/starr_claims_v1` (the 3 policy wording PDFs, the 20-claim gold set, and sample synthetic claim files) and probe the SOAP sandbox WSDL/operations at `https://d1zpa9eaxy19y4.cloudfront.net` (credentials: `sandbox` / `starr-sandbox`) so every rule, policy clause, and SOAP envelope matches real ground truth—never guess policy clauses or SOAP XML schemas.
+Before writing code, inspect `./assets/dataset/1797832538736-starr_claims_v1` (the 3 policy wording PDFs, the 20-claim gold set, and sample synthetic claim files) and probe the SOAP sandbox WSDL/operations at `https://d1zpa9eaxy19y4.cloudfront.net` (credentials: `sandbox` / `starr-sandbox`) so every rule, policy clause, and SOAP envelope matches real ground truth—never guess policy clauses or SOAP XML schemas.
 
 ## 1. Non-Negotiable Architecture & Stack
 - **Monorepo**: `pnpm` workspaces with **TypeScript 7.0** (`typescript@^7.0`).
@@ -25,7 +25,7 @@ Before writing code, inspect `./data/starr_claims_v1` (the 3 policy wording PDFs
 - Track granular job progress (`queued` -> `processing` -> `ready` | `failed`) with automatic retries on transient errors.
 
 ### M3 & M7: Date-Versioned Deterministic Rules Engine + LLM Clause Citations
-- Parse the 3 real Starr Health policy wording PDFs in `./data/starr_claims_v1` and encode every numeric rule (sum insured, room-rent caps, proportionate deduction categories, Clause 5.1 non-payables list, waiting periods, cataract and other sub-limits, Smart/Senior age co-pay rules) deterministically in `packages/rules-engine`.
+- Parse the 3 real Starr Health policy wording PDFs in `./assets/dataset/1797832538736-starr_claims_v1` and encode every numeric rule (sum insured, room-rent caps, proportionate deduction categories, Clause 5.1 non-payables list, waiting periods, cataract and other sub-limits, Smart/Senior age co-pay rules) deterministically in `packages/rules-engine`.
 - **M7 Date Versioning**:
   - `admission_date < "2027-01-01"` -> `ruleVersion = "v1_pre_2027"` (legacy rules).
   - `admission_date >= "2027-01-01"` -> `ruleVersion = "v2_post_2027"`:
@@ -96,7 +96,7 @@ Gate behind `ENABLE_EVAL_HOOK=true`:
 
 ## 3. Execution Plan (Work Phase-by-Phase and Verify Each Gate)
 Execute strictly in this order—do not move to the next phase until tests/typecheck pass for the current phase:
-1. **Phase 1 — Discovery & Scaffold**: Inspect `./data/starr_claims_v1` policies & gold set + probe the SOAP sandbox. Scaffold the TS 7.0 pnpm monorepo, Drizzle schema, and Docker Compose. Verify `pnpm typecheck`.
+1. **Phase 1 — Discovery & Scaffold**: Inspect `./assets/dataset/1797832538736-starr_claims_v1` policies & gold set + probe the SOAP sandbox. Scaffold the TS 7.0 pnpm monorepo, Drizzle schema, and Docker Compose. Verify `pnpm typecheck`.
 2. **Phase 2 — Rules Engine & Unit Tests (M3, M4, M7)**: Build `packages/rules-engine` from the exact policy wording rules + fraud detectors + M7 date versioning. Verify 100% passing Vitest suite including edge cases.
 3. **Phase 3 — Backend, Worker, Vision Pipeline & SOAP Adapter (M2, M6, G2)**: Implement Hono API, exact `/api/eval/claims` hook, `pg-boss` worker, multimodal Vision extractor (with Hindi support), LLM clause citation layer, and SOAP adapter. Run an end-to-end smoke test against sample claims and the live SOAP sandbox.
 4. **Phase 4 — Officer Workbench UI (M5 + Grounded Chat Bonus)**: Build the React + shadcn/ui split-pane workbench with source-page deep linking, payable waterfall, override drawer, grounded claim chat, and audit timeline.
