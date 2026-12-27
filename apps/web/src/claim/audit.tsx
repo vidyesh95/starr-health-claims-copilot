@@ -77,7 +77,7 @@ export function Audit({ detail }: { detail: ClaimDetail }) {
                 {s.error && <p className="text-bad">{s.error}</p>}
                 {(s.requestXml || s.responseXml) && (
                   <details>
-                    <summary className="w-fit rounded py-1 text-sm font-medium text-accent-strong">Technical details</summary>
+                    <summary className="w-fit rounded py-3 text-sm font-medium text-accent-strong">Technical details</summary>
                     {[["Request", s.requestXml], ["Response", s.responseXml]].map(([label, xml]) => (
                       <div key={label}>
                         <p className="mt-1 text-xs font-semibold">{label}</p>
@@ -107,7 +107,7 @@ export function Audit({ detail }: { detail: ClaimDetail }) {
                 </div>
                 {Object.values(event.detail).some((v) => v !== null) && (
                   <details open={event.actor === "officer"}>
-                    <summary className="w-fit rounded py-1 text-sm font-medium text-accent-strong">Details</summary>
+                    <summary className="w-fit rounded py-3 text-sm font-medium text-accent-strong">Details</summary>
                     {Object.entries(event.detail).filter(([, v]) => v !== null).map(([k, v]) => (
                       <p key={k} className="text-sm break-words text-muted">{humanise(k)}: {value(v)}</p>
                     ))}

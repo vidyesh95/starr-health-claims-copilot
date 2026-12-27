@@ -81,7 +81,7 @@ export function Fraud({ detail, active, onOpen }: { detail: ClaimDetail; active?
                 return (
                   <Evidence key={key} source={source} pageId={page?.id} label={mine ? `This claim${index ? `, page ${index}` : ""}` : `Claim ${related?.externalId ?? "other"}`}>
                     {mine ? (
-                      <button type="button" aria-pressed={active === key} onClick={() => onOpen(key, source)} className={cn("rounded font-medium text-accent-strong underline underline-offset-4", active === key && "font-semibold")}>
+                      <button type="button" aria-pressed={active === key} onClick={() => onOpen(key, source)} className={cn("min-h-11 rounded font-medium text-accent-strong underline underline-offset-4", active === key && "font-semibold")}>
                         Show on page
                       </button>
                     ) : related && (

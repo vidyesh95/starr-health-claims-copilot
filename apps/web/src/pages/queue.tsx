@@ -7,6 +7,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown, Check, ChevronRight, FilePlus2, Search
 import { useMemo, useState } from "react";
 import { Badge, Button, cn, DecisionBadge, decisions, inputClass, Loading, Mark, Notice, StatusBadge } from "../components/ui.tsx";
 import { claimsQuery, type ClaimSummary, metricsQuery } from "../lib/api.ts";
+import { usePageHeading } from "../lib/heading.ts";
 import { claimTypeLabel, duration, inr, inrExact, versionLabel, when } from "../lib/format.ts";
 import { type QueueSearch, queueFilters, type View, views } from "../lib/search.ts";
 import { UploadDialog } from "./upload.tsx";
@@ -150,13 +151,14 @@ export function QueuePage() {
   const set = (patch: Partial<QueueSearch>) => void navigate({ search: (prev) => ({ ...prev, ...patch }), replace: true });
   const filtered = Boolean(view || filters.q || used);
   const pending = metrics?.pending;
+  const heading = usePageHeading("Claims");
 
   return (
-    <div className="h-full overflow-auto">
+    <div id="queue" data-scroll-restoration-id="queue" className="h-full overflow-auto">
       <div className="mx-auto max-w-6xl px-4 pt-6 pb-10 max-sm:pt-2 max-sm:pb-28 sm:px-6">
         <div className="flex flex-wrap items-center gap-4">
           <div className="mr-auto">
-            <h1 className="text-3xl font-semibold tracking-tight text-balance max-sm:text-2xl">
+            <h1 ref={heading} tabIndex={-1} className="text-3xl font-semibold tracking-tight text-balance max-sm:text-2xl">
               {pending === undefined ? "Claims" : pending === 0 ? "You're all caught up" : `${pending} ${pending === 1 ? "claim needs" : "claims need"} your decision`}
             </h1>
             <p className="mt-1 text-muted">Open a claim to see what we suggest and why.</p>
@@ -178,7 +180,7 @@ export function QueuePage() {
         </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <div className="relative min-w-0 flex-1">
+          <div className="relative min-w-0 flex-1 basis-40">
             <Search aria-hidden className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" />
             <input
               type="search"

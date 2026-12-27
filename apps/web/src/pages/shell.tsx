@@ -27,8 +27,9 @@ export function Shell() {
 
   return (
     <div className="flex min-h-dvh flex-col pane:h-dvh">
-      <header className="flex h-16 shrink-0 items-center gap-3 px-4 sm:px-6">
-        <Link to="/" className="flex items-center gap-3 rounded-full text-xl font-semibold">
+      <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-40 focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-semibold focus:text-accent-strong">Skip to the claims</a>
+      <header className="flex min-h-16 shrink-0 items-center gap-3 px-4 sm:px-6">
+        <Link to="/" className="flex min-h-11 items-center gap-3 rounded-full text-xl font-semibold">
           <Mark /> Starr Claims
         </Link>
         <span className="text-sm text-muted max-sm:hidden">Demo data only</span>
@@ -37,7 +38,7 @@ export function Shell() {
           <LogOut aria-hidden className="size-5" /> <span className="max-sm:sr-only">Sign out</span>
         </Button>
       </header>
-      <main className="min-h-0 flex-1">
+      <main id="content" tabIndex={-1} className="min-h-0 flex-1">
         <Outlet />
       </main>
     </div>
@@ -102,7 +103,7 @@ function Login({ demoLogin }: { demoLogin: boolean }) {
             </Button>
             <p className="text-center text-sm text-muted">No password needed. All patients here are made up.</p>
             <details className="mt-2">
-              <summary className="rounded-lg text-center font-medium text-accent-strong">Sign in with a username instead</summary>
+              <summary className="rounded-lg py-2.5 text-center font-medium text-accent-strong">Sign in with a username instead</summary>
               <div className="pt-5">{form}</div>
             </details>
           </>

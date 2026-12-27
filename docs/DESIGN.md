@@ -77,4 +77,8 @@ On touch devices, papers can be photographed one page at a time and each photo i
 - Loading, empty, failed and in-progress states each say what is happening and what to do next.
 - Native dialogs, radio buttons, file input and disclosure elements keep keyboard and screen reader behaviour.
 - Keyboard focus has a 3px blue outline. Tabs move with the arrow keys. Reduced-motion settings are respected.
-- No formal accessibility audit or user testing has been done.
+- Moving to a page puts focus on its heading and names the browser tab after it. Closing the papers returns focus to the detail that opened them.
+- Closing "Add a claim" with unsent papers asks first, including for Escape and a phone's back gesture.
+- Text follows the user's browser and phone font size. The claim list and claim pages were checked at 200%.
+- Checked on 27 December 2026 with axe-core (WCAG 2.2 A and AA rules): no violations on 13 screens in Chromium and WebKit, at desktop, tablet, phone and 320px widths. Keyboard and focus flows were tested in the same browsers.
+- Not done: testing with a real screen reader, a formal audit, or testing with disabled users.

@@ -1,7 +1,7 @@
 import type { Decision, ClaimStatus } from "@starr/contracts";
 import { clsx } from "clsx";
 import { AlertTriangle, Check, CircleHelp, Clock, IndianRupee, Info, Loader2, X } from "lucide-react";
-import { type ButtonHTMLAttributes, type ReactNode, useEffect, useRef } from "react";
+import { type ButtonHTMLAttributes, type ReactNode, useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 export const cn = (...classes: Parameters<typeof clsx>) => twMerge(clsx(...classes));
@@ -164,19 +164,42 @@ export function Choices<T extends string>({
 }
 
 /** A native dialog, which traps focus and closes on Escape by itself. */
-export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+export function Dialog({ title, unsaved, onClose, children }: {
+  title: string;
+  /** What would be lost by closing now. Asks first, also for Escape and a phone's back gesture. */
+  unsaved?: string;
+  onClose: () => void;
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
+  const [asking, setAsking] = useState(false);
   useEffect(() => {
     ref.current?.showModal();
   }, []);
   return (
-    <dialog ref={ref} onClose={onClose} aria-label={title} className="m-auto w-[min(36rem,95vw)] rounded-3xl bg-white p-0 text-ink shadow-2xl max-sm:mb-0 max-sm:w-full max-sm:max-w-full max-sm:rounded-b-none max-sm:sheet-in">
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      onCancel={(event) => {
+        // File pickers inside the dialog fire this event too.
+        if (event.target !== ref.current || !unsaved || asking) return;
+        event.preventDefault();
+        setAsking(true);
+      }}
+      aria-label={title} className="m-auto w-[min(36rem,95vw)] rounded-3xl bg-white p-0 text-ink shadow-2xl max-sm:mb-0 max-sm:w-full max-sm:max-w-full max-sm:rounded-b-none max-sm:sheet-in">
       <div className="flex items-center justify-between gap-4 pt-5 pr-4 pl-7 max-sm:pt-3 max-sm:pl-5">
         <h2 className="text-xl font-semibold">{title}</h2>
-        <Button variant="ghost" className={iconButton} aria-label="Close" onClick={onClose}>
+        <Button variant="ghost" className={iconButton} aria-label="Close" onClick={() => (unsaved ? setAsking(true) : onClose())}>
           <X aria-hidden className="size-5" />
         </Button>
       </div>
+      {asking && unsaved && (
+        <div role="alert" className="mx-5 mt-2 flex flex-wrap items-center gap-2 rounded-2xl bg-warn-soft p-4">
+          <p className="mr-auto font-medium">{unsaved}</p>
+          <Button autoFocus onClick={() => setAsking(false)}>Keep going</Button>
+          <Button variant="ghost" className="text-bad" onClick={onClose}>Discard</Button>
+        </div>
+      )}
       <div className="max-h-[78dvh] overflow-auto overscroll-contain px-7 pt-3 pb-7 max-sm:px-5 max-sm:pb-5">{children}</div>
     </dialog>
   );

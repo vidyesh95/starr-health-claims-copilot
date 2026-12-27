@@ -28,7 +28,7 @@ export function UploadDialog({ onClose }: { onClose: () => void }) {
   });
 
   return (
-    <Dialog title={upload.data ? "Reading the papers" : "Add a claim"} onClose={onClose}>
+    <Dialog title={upload.data ? "Reading the papers" : "Add a claim"} unsaved={files.length > 0 && !upload.data ? "These papers have not been sent yet." : undefined} onClose={onClose}>
       {upload.data ? (
         <UploadProgress claimId={upload.data.claimId} onClose={onClose} />
       ) : (

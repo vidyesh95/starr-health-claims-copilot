@@ -7,6 +7,7 @@ Dates are the day the change was running on https://claims.qatoto.com.
 - Redesigned for people who are not software specialists: plain words, larger text and buttons, a white background, and four colours that each keep one meaning.
 - The claim list went from eleven columns to five, with filters behind one button. A claim opens on the suggested amount and the reasons, with the papers beside it.
 - Phones and tablets have their own layouts: papers open full screen on a phone and stay beside the result on a tablet. Pages can be photographed one at a time, and choosing more files now adds to the list instead of replacing it.
+- Accessibility pass: page titles, focus after navigation, larger targets, text that follows the user's font size, and a question before unsent papers are discarded.
 - Decisions are offered one step at a time: decide, then send to the core system. The rules, API and test hook did not change.
 
 ## 2026-12-27: M7 change request (rules `v2_post_2027`)

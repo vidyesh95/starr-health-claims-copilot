@@ -37,10 +37,13 @@ body {
   color: var(--color-ink);
   background: var(--color-white);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
+
+/* Headings take focus after navigation so they are read out, but they are not controls. */
+[tabindex="-1"]:focus { outline: none; }
 
 :focus-visible {
   outline: 3px solid var(--color-accent);
@@ -70,6 +73,9 @@ a, button, summary, label, input, select { touch-action: manipulation; -webkit-t
 @keyframes sheet-in { from { transform: translateY(3rem); opacity: 0; } }
 @utility sheet-in { animation: sheet-in 200ms cubic-bezier(0.22, 1, 0.36, 1); }
 
+/* Scrolling inside or beside a dialog must not move the page behind it. */
+dialog:modal { overscroll-behavior: contain; }
+dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 dialog::backdrop { background: oklch(0.27 0.02 265 / 0.45); }
 
 @media (prefers-reduced-motion: reduce) {

@@ -67,7 +67,7 @@ export function Chat({ detail, history, onAnswer, onPage }: Props) {
       {clause && (
         <Notice>
           <strong>Clause {clause}: </strong>{detail.clauses[clause]}{" "}
-          <button type="button" className="underline" onClick={() => setClause(undefined)}>Close</button>
+          <button type="button" className="rounded px-2 py-1 font-semibold underline" onClick={() => setClause(undefined)}>Close</button>
         </Notice>
       )}
       {ask.isPending && <p role="status" className="flex items-center gap-2 text-muted"><Spinner /> Reading the claim</p>}

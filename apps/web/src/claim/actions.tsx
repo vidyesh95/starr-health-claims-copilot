@@ -1,7 +1,7 @@
 import type { Decision } from "@starr/contracts";
 import { useMutation } from "@tanstack/react-query";
 import { Check, CircleCheck, Send } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button, Choices, cn, decisions, Dialog, inputClass, Notice } from "../components/ui.tsx";
 import { api, type ClaimDetail, queryClient } from "../lib/api.ts";
 import { inr } from "../lib/format.ts";
@@ -11,9 +11,12 @@ import { useCoreAction } from "./audit.tsx";
 export function ActionBar({ detail, onPushed }: { detail: ClaimDetail; onPushed: () => void }) {
   const { claim, adjudication, coreBusy } = detail;
   const [dialog, setDialog] = useState<"override" | "query">();
+  const status = useRef<HTMLDivElement>(null);
   const decide = useMutation({
     mutationFn: (body: object) => api<ClaimDetail>(`/claims/${claim.id}/decision`, body),
     onSuccess: (data) => {
+      // The button just pressed goes away, so move focus to the outcome.
+      status.current?.focus({ preventScroll: true });
       queryClient.setQueryData(["claim", claim.id], data);
       void queryClient.invalidateQueries({ queryKey: ["claims"] });
       void queryClient.invalidateQueries({ queryKey: ["metrics"] });
@@ -39,7 +42,7 @@ export function ActionBar({ detail, onPushed }: { detail: ClaimDetail; onPushed:
         <div className="mb-3"><Notice tone="bad">{decide.error?.message ?? push.error?.message}</Notice></div>
       )}
       <div className="flex flex-wrap items-center gap-2">
-        <div className={cn("mr-auto pr-4", !claim.officerDecision && "max-lg:sr-only")} role="status">
+        <div ref={status} tabIndex={-1} className={cn("mr-auto pr-4", !claim.officerDecision && "max-lg:sr-only")} role="status">
           {claim.officerDecision ? (
             <>
               <p className="flex items-center gap-2 text-lg font-semibold">
@@ -157,7 +160,7 @@ function DecisionForm({
         <span className="text-sm font-normal text-muted">Saved in the claim's history with your name.</span>
       </label>
       {error && <Notice tone="bad">{error}</Notice>}
-      <Button type="submit" variant="primary" className="h-12" busy={busy} disabled={reason.trim().length < 5}>
+      <Button type="submit" variant="primary" className="h-12" busy={busy}>
         {kind === "query" ? "Save request" : "Save decision"}
       </Button>
     </form>

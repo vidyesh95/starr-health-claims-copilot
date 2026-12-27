@@ -25,7 +25,12 @@ const claimRoute = createRoute({
   component: ClaimPage,
 });
 
-const router = createRouter({ routeTree: rootRoute.addChildren([queueRoute, claimRoute]) });
+const router = createRouter({
+  routeTree: rootRoute.addChildren([queueRoute, claimRoute]),
+  // Going back to a long list returns to the same place in it.
+  scrollRestoration: true,
+  scrollToTopSelectors: ["#queue"],
+});
 declare module "@tanstack/react-router" {
   interface Register {
     router: typeof router;

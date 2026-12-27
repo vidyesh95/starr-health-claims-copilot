@@ -103,7 +103,7 @@ export function Adjudication({ detail, active, onOpen, onWarnings }: { detail: C
   return (
     <div className="space-y-9 px-4 py-6 sm:px-6">
       <section aria-labelledby="result">
-        <div className={cn("flex gap-4 rounded-3xl p-5 sm:p-6", toneClass(tone))}>
+        <div className={cn("flex gap-4 rounded-3xl @max-xs:flex-col p-5 sm:p-6", toneClass(tone))}>
           <Disc tone={tone}>{icon}</Disc>
           <div className="min-w-0 text-ink">
             <p className="font-medium">We suggest</p>
@@ -117,7 +117,7 @@ export function Adjudication({ detail, active, onOpen, onWarnings }: { detail: C
                   ? `The bill is ${inr(totalBilled)}. None of it is covered.`
                   : notPaid > 0 ? `The bill is ${inr(totalBilled)}. ${inr(notPaid)} of it is not covered.` : "The whole bill is covered."}
             </p>
-            {warnings > 0 && <Button className="mt-4" onClick={onWarnings}>See {warnings === 1 ? "the warning" : `${warnings} warnings`}</Button>}
+            {warnings > 0 && <Button className="mt-4 h-auto min-h-11 py-2 whitespace-normal" onClick={onWarnings}>See {warnings === 1 ? "the warning" : `${warnings} warnings`}</Button>}
           </div>
         </div>
         <h3 className="mt-6 text-lg font-semibold">Why</h3>
@@ -144,7 +144,8 @@ export function Adjudication({ detail, active, onOpen, onWarnings }: { detail: C
       {adjudication.waterfall.length > 0 && (
         <section aria-labelledby="waterfall">
           <h2 id="waterfall" className="text-lg font-semibold">From the bill to the amount</h2>
-          <table className="mt-2 w-full">
+          <div className="mt-2 overflow-x-auto">
+          <table className="w-full">
             <thead className="sr-only">
               <tr><th>Step</th><th>Taken off</th><th>Left to pay</th></tr>
             </thead>
@@ -167,6 +168,7 @@ export function Adjudication({ detail, active, onOpen, onWarnings }: { detail: C
               </tr>
             </tbody>
           </table>
+          </div>
         </section>
       )}
 
@@ -177,7 +179,7 @@ export function Adjudication({ detail, active, onOpen, onWarnings }: { detail: C
           {(Object.keys(FIELDS) as (keyof typeof FIELDS)[]).map((name) => field(name, FIELDS[name]))}
         </div>
         <details className="mt-2" open={Object.keys(MORE_FIELDS).some((name) => active === `field:${name}`) || undefined}>
-          <summary className="w-fit rounded-lg py-2 font-medium text-accent-strong">More details</summary>
+          <summary className="w-fit rounded-lg py-2.5 font-medium text-accent-strong">More details</summary>
           <div className="-mx-3 grid grid-cols-1 gap-1 @md:grid-cols-2">
             {(Object.keys(MORE_FIELDS) as (keyof typeof MORE_FIELDS)[]).map((name) => field(name, MORE_FIELDS[name]))}
           </div>

@@ -11,6 +11,7 @@ import { resolveSource } from "../claim/sources.ts";
 import { Viewer } from "../claim/viewer.tsx";
 import { Button, cn, Loading, Notice, Progress } from "../components/ui.tsx";
 import { claimQuery } from "../lib/api.ts";
+import { usePageHeading } from "../lib/heading.ts";
 import { claimTypeLabel, humanise, networkLabel, stepLabel, versionLabel } from "../lib/format.ts";
 import { useIsPhone } from "../lib/layout.ts";
 import { type ClaimSearch, type Tab, tabs } from "../lib/search.ts";
@@ -33,8 +34,13 @@ function ClaimView({ claimId }: { claimId: string }) {
   const papersOpen = phone && search.papers === true;
   const openedHere = useRef(false);
   const back = useRef<HTMLButtonElement>(null);
+  // Safari does not focus a button when it is pressed, so remember the last one here.
+  const opener = useRef<HTMLElement>(null);
+  const section = useRef<HTMLElement>(null);
+  const heading = usePageHeading(detail && (detail.claim.patientName ?? "New claim"));
   useEffect(() => {
     if (papersOpen) back.current?.focus({ preventScroll: true });
+    else opener.current?.focus({ preventScroll: true });
   }, [papersOpen]);
 
   if (isPending) return <Loading label="Loading claim" />;
@@ -64,6 +70,11 @@ function ClaimView({ claimId }: { claimId: string }) {
     openedHere.current = false;
   };
   const openSource: OpenSource = (key, source) => showPapers({ hl: key, file: source.fileId, page: source.pageNumber });
+  const openTab = (name: Tab) => {
+    set({ tab: name });
+    // Start the new section at its top, not where the last one was scrolled to.
+    if (section.current && section.current.getBoundingClientRect().top < 0) section.current.scrollIntoView({ block: "start" });
+  };
   const flags = adjudication?.fraudSignals.length ?? 0;
 
   const onTabKey = (event: KeyboardEvent) => {
@@ -71,7 +82,7 @@ function ClaimView({ claimId }: { claimId: string }) {
     if (!step) return;
     event.preventDefault();
     const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length]!;
-    set({ tab: next });
+    openTab(next);
     document.getElementById(`tab-${next}`)?.focus();
   };
 
@@ -82,13 +93,17 @@ function ClaimView({ claimId }: { claimId: string }) {
   ].filter(Boolean).join("  ·  ");
 
   return (
-    <div className="flex flex-col pane:h-full phone:min-h-[calc(100dvh-4rem)]">
-      <div inert={papersOpen} className="flex items-center gap-4 px-4 pt-1 pb-4 max-sm:gap-3 max-sm:pb-2 sm:px-6">
+    <div
+      onClickCapture={(event) => {
+        if (!papersOpen) opener.current = (event.target as Element).closest("button");
+      }}
+      className="flex flex-col pane:h-full phone:min-h-[calc(100dvh-4rem)]">
+      <div inert={papersOpen} className="flex items-center gap-4 px-4 pt-1 pb-4 max-sm:flex-wrap max-sm:gap-3 max-sm:pb-2 sm:px-6">
         <Link to="/" aria-label="Back to all claims" className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-line pr-5 pl-4 max-sm:size-11 max-sm:justify-center max-sm:p-0 font-semibold text-accent-strong transition-colors duration-150 hover:border-accent hover:bg-accent-soft">
           <ArrowLeft aria-hidden className="size-5" /> <span className="max-sm:hidden">All claims</span>
         </Link>
-        <div className="min-w-0 flex-1">
-          <h1 className="truncate text-2xl max-sm:text-xl font-semibold tracking-tight">{claim.patientName ?? "New claim"}</h1>
+        <div className="min-w-0 flex-1 max-sm:basis-36">
+          <h1 ref={heading} tabIndex={-1} className="text-2xl break-words max-sm:text-xl font-semibold tracking-tight">{claim.patientName ?? "New claim"}</h1>
           <p className="text-sm text-muted">
             {[
               claim.hospitalName,
@@ -118,7 +133,7 @@ function ClaimView({ claimId }: { claimId: string }) {
       )}
 
       <div className="flex flex-1 flex-col pane:min-h-0 pane:flex-row">
-        <section aria-label="Claim" inert={papersOpen} className="@container flex min-h-0 min-w-0 flex-col pane:w-1/2">
+        <section ref={section} aria-label="Claim" inert={papersOpen} className="@container flex min-h-0 min-w-0 flex-col pane:w-1/2">
           <div role="tablist" aria-label="Claim sections" onKeyDown={onTabKey} className="no-scrollbar flex shrink-0 gap-1 overflow-x-auto border-b border-line bg-white px-2 pt-1 @max-lg:gap-0 @lg:px-4 phone:sticky phone:top-0 phone:z-10">
             {tabs.map((name) => (
               <button
@@ -129,7 +144,7 @@ function ClaimView({ claimId }: { claimId: string }) {
                 aria-selected={tab === name}
                 aria-controls="tabpanel"
                 tabIndex={tab === name ? 0 : -1}
-                onClick={() => set({ tab: name })}
+                onClick={() => openTab(name)}
                 className={cn("inline-flex min-h-12 items-center gap-2 border-b-3 px-3 @max-lg:flex-1 @max-lg:justify-center @max-lg:gap-1.5 @max-lg:px-2 font-semibold whitespace-nowrap transition-colors duration-150", tab === name ? "border-accent text-accent-strong" : "border-transparent text-muted hover:text-ink")}
               >
                 {name === "bill" ? <span>Bill<span className="@max-lg:sr-only"> items</span></span> : tabLabels[name]}
@@ -137,8 +152,8 @@ function ClaimView({ claimId }: { claimId: string }) {
               </button>
             ))}
           </div>
-          <div id="tabpanel" role="tabpanel" aria-labelledby={`tab-${tab}`} tabIndex={0} className="min-h-0 flex-1 pane:overflow-auto">
-            {tab === "adjudication" && <Adjudication detail={detail} active={search.hl} onOpen={openSource} onWarnings={() => set({ tab: "fraud" })} />}
+          <div key={tab} id="tabpanel" role="tabpanel" aria-labelledby={`tab-${tab}`} tabIndex={0} className="min-h-0 flex-1 pane:overflow-auto">
+            {tab === "adjudication" && <Adjudication detail={detail} active={search.hl} onOpen={openSource} onWarnings={() => openTab("fraud")} />}
             {tab === "adjudication" && <p className="px-4 pb-6 text-sm text-muted pane:hidden">{facts}</p>}
             {tab === "bill" && <Bill detail={detail} active={search.hl} onOpen={openSource} />}
             {tab === "fraud" && <Fraud detail={detail} active={search.hl} onOpen={openSource} />}
