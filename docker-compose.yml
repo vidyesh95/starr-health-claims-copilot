@@ -1,0 +1,101 @@
+name: starr-claims
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+
+x-app: &app
+  build: { context: ., target: app }
+  image: starr-claims-app
+  init: true
+  logging: *logging
+
+x-database-url: &database-url postgres://starr:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/starr_claims
+
+# Memory limits add up to about 3.2 GB, leaving headroom on a 4 GB VM.
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: starr
+      POSTGRES_DB: starr_claims
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      # TCP, so the temporary server used during first-time init does not count.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "starr", "-d", "starr_claims"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    mem_limit: 768m
+    logging: *logging
+
+  migrate:
+    <<: *app
+    command: ["tsx", "packages/db/src/migrate.ts"]
+    restart: "no"
+    environment:
+      DATABASE_URL: *database-url
+    depends_on:
+      postgres: { condition: service_healthy }
+    mem_limit: 512m
+
+  api:
+    <<: *app
+    command: ["tsx", "apps/api/src/index.ts"]
+    restart: unless-stopped
+    env_file: &env-file
+      - { path: .env, required: false }
+    environment:
+      DATABASE_URL: *database-url
+      PORT: "8080"
+      ENABLE_EVAL_HOOK: ${ENABLE_EVAL_HOOK:-false}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+      STORAGE_DIR: /data/storage
+    volumes: [storage:/data/storage]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    mem_limit: 512m
+
+  worker:
+    <<: *app
+    command: ["tsx", "apps/worker/src/index.ts"]
+    restart: unless-stopped
+    env_file: *env-file
+    environment:
+      DATABASE_URL: *database-url
+      STORAGE_DIR: /data/storage
+    volumes: [storage:/data/storage]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    stop_grace_period: 60s
+    mem_limit: 1792m
+
+  caddy:
+    build: { context: ., target: web }
+    image: starr-claims-web
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    volumes: [caddy_data:/data, caddy_config:/config]
+    depends_on:
+      api: { condition: service_healthy }
+    mem_limit: 128m
+    logging: *logging
+
+volumes:
+  pgdata:
+  storage:
+  caddy_data:
+  caddy_config:
