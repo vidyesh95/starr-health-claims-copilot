@@ -1,0 +1,548 @@
+[
+ {
+  "id": "M7-A",
+  "label": "Senior, haemodialysis, network, same day",
+  "policyNumber": "STH2400962",
+  "network": true,
+  "member": {
+   "name": "Geeta Saxena",
+   "sex": "F",
+   "age": 72
+  },
+  "hospital": "Sanjeevani Kidney Centre",
+  "city": "Pune",
+  "billNumber": "SKC/2027/00418",
+  "admissionDate": "2027-01-12",
+  "dischargeDate": "2027-01-12",
+  "diagnosis": "Chronic kidney disease",
+  "procedure": "Haemodialysis",
+  "dayCareMentioned": false,
+  "roomHeader": "Single room @ Rs 8,000/day x 1",
+  "course": [
+   "Maintenance haemodialysis session completed without complications.",
+   "Discharged in stable condition the same day."
+  ],
+  "totalBilled": 22500,
+  "items": [
+   {
+    "description": "Room rent",
+    "category": "room",
+    "quantity": 1,
+    "rate": 8000,
+    "amount": 8000
+   },
+   {
+    "description": "Nursing charges",
+    "category": "nursing",
+    "quantity": 1,
+    "rate": 2000,
+    "amount": 2000
+   },
+   {
+    "description": "Doctor visit charges",
+    "category": "doctor_visit",
+    "quantity": 1,
+    "rate": 3000,
+    "amount": 3000
+   },
+   {
+    "description": "Dialysis consumables",
+    "category": "consumable",
+    "quantity": 1,
+    "rate": 5000,
+    "amount": 5000
+   },
+   {
+    "description": "Pharmacy",
+    "category": "pharmacy",
+    "quantity": 1,
+    "rate": 4000,
+    "amount": 4000
+   },
+   {
+    "description": "Admission kit",
+    "category": "non_payable",
+    "quantity": 1,
+    "rate": 500,
+    "amount": 500
+   }
+  ],
+  "expected": {
+   "claim_type": "daycare",
+   "payable_amount": 17600,
+   "decision": "partial"
+  },
+  "before": {
+   "payable_amount": 13700
+  }
+ },
+ {
+  "id": "M7-B",
+  "label": "Smart, chemotherapy, \"day care admission\", network",
+  "policyNumber": "STH2402072",
+  "network": true,
+  "member": {
+   "name": "Arvind Rao",
+   "sex": "M",
+   "age": 35
+  },
+  "hospital": "Nirmaya Cancer Institute",
+  "city": "Bengaluru",
+  "billNumber": "NCI/2027/02231",
+  "admissionDate": "2027-01-08",
+  "dischargeDate": "2027-01-09",
+  "diagnosis": "Carcinoma of colon",
+  "procedure": "Chemotherapy",
+  "dayCareMentioned": true,
+  "roomHeader": "Single room @ Rs 7,000/day x 1",
+  "course": [
+   "Day care admission for a scheduled cycle of chemotherapy.",
+   "Cycle tolerated well. Discharged in stable condition."
+  ],
+  "totalBilled": 55000,
+  "items": [
+   {
+    "description": "Room rent",
+    "category": "room",
+    "quantity": 1,
+    "rate": 7000,
+    "amount": 7000
+   },
+   {
+    "description": "Nursing charges",
+    "category": "nursing",
+    "quantity": 1,
+    "rate": 3500,
+    "amount": 3500
+   },
+   {
+    "description": "Doctor visit charges",
+    "category": "doctor_visit",
+    "quantity": 1,
+    "rate": 4200,
+    "amount": 4200
+   },
+   {
+    "description": "Pharmacy",
+    "category": "pharmacy",
+    "quantity": 1,
+    "rate": 40000,
+    "amount": 40000
+   },
+   {
+    "description": "Gloves",
+    "category": "non_payable",
+    "quantity": 1,
+    "rate": 300,
+    "amount": 300
+   }
+  ],
+  "expected": {
+   "claim_type": "daycare",
+   "payable_amount": 54700,
+   "decision": "approve"
+  },
+  "before": {
+   "payable_amount": 50500,
+   "decision": "partial"
+  }
+ },
+ {
+  "id": "M7-C",
+  "label": "Family, cataract, network, same day",
+  "policyNumber": "STH2401443",
+  "network": true,
+  "member": {
+   "name": "Naveen Das",
+   "sex": "M",
+   "age": 60
+  },
+  "hospital": "Drishti Eye Hospital",
+  "city": "Jaipur",
+  "billNumber": "DEH/2027/00873",
+  "admissionDate": "2027-01-15",
+  "dischargeDate": "2027-01-15",
+  "diagnosis": "Cataract, right eye",
+  "procedure": "Phacoemulsification with IOL, right eye",
+  "dayCareMentioned": false,
+  "roomHeader": "No room charge",
+  "course": [
+   "Surgery performed under topical anaesthesia, uneventful.",
+   "Discharged the same day with eye drops."
+  ],
+  "totalBilled": 73000,
+  "items": [
+   {
+    "description": "Surgeon fee",
+    "category": "surgeon",
+    "quantity": 1,
+    "rate": 40000,
+    "amount": 40000
+   },
+   {
+    "description": "IOL implant",
+    "category": "implant",
+    "quantity": 1,
+    "rate": 20000,
+    "amount": 20000
+   },
+   {
+    "description": "OT charges",
+    "category": "ot",
+    "quantity": 1,
+    "rate": 10000,
+    "amount": 10000
+   },
+   {
+    "description": "Pharmacy",
+    "category": "pharmacy",
+    "quantity": 1,
+    "rate": 3000,
+    "amount": 3000
+   }
+  ],
+  "expected": {
+   "claim_type": "daycare",
+   "payable_amount": 35000,
+   "decision": "partial"
+  },
+  "before": {
+   "payable_amount": 35000
+  }
+ },
+ {
+  "id": "M7-D",
+  "label": "Smart, dengue, non-network",
+  "policyNumber": "STH2400074",
+  "network": false,
+  "member": {
+   "name": "Geeta Menon",
+   "sex": "F",
+   "age": 52
+  },
+  "hospital": "Greenfield Multispeciality Hospital",
+  "city": "Chennai",
+  "billNumber": "GMH/2027/05512",
+  "admissionDate": "2027-01-04",
+  "dischargeDate": "2027-01-07",
+  "diagnosis": "Dengue fever",
+  "procedure": "Medical management",
+  "dayCareMentioned": false,
+  "roomHeader": "Single room @ Rs 4,000/day x 3",
+  "course": [
+   "Admitted with fever and low platelet count.",
+   "Managed with IV fluids and monitoring. Discharged stable."
+  ],
+  "totalBilled": 50000,
+  "items": [
+   {
+    "description": "Room rent",
+    "category": "room",
+    "quantity": 3,
+    "rate": 4000,
+    "amount": 12000
+   },
+   {
+    "description": "Nursing charges",
+    "category": "nursing",
+    "quantity": 3,
+    "rate": 1000,
+    "amount": 3000
+   },
+   {
+    "description": "Doctor visit charges",
+    "category": "doctor_visit",
+    "quantity": 3,
+    "rate": 1500,
+    "amount": 4500
+   },
+   {
+    "description": "Pharmacy",
+    "category": "pharmacy",
+    "quantity": 1,
+    "rate": 20000,
+    "amount": 20000
+   },
+   {
+    "description": "Diagnostics",
+    "category": "diagnostic",
+    "quantity": 1,
+    "rate": 10500,
+    "amount": 10500
+   }
+  ],
+  "expected": {
+   "claim_type": "inpatient",
+   "payable_amount": 42500,
+   "decision": "partial"
+  },
+  "before": {
+   "payable_amount": 50000,
+   "decision": "approve"
+  }
+ },
+ {
+  "id": "M7-E",
+  "label": "Senior, pneumonia, non-network (co-pay cap)",
+  "policyNumber": "STH2400814",
+  "network": false,
+  "member": {
+   "name": "Lalitha Joshi",
+   "sex": "F",
+   "age": 68
+  },
+  "hospital": "Lakeview General Hospital",
+  "city": "Hyderabad",
+  "billNumber": "LGH/2027/01094",
+  "admissionDate": "2027-01-10",
+  "dischargeDate": "2027-01-14",
+  "diagnosis": "Pneumonia",
+  "procedure": "Medical management",
+  "dayCareMentioned": false,
+  "roomHeader": "Single room @ Rs 4,000/day x 4",
+  "course": [
+   "Admitted with cough, fever and breathlessness.",
+   "Treated with IV antibiotics. Discharged in stable condition."
+  ],
+  "totalBilled": 50000,
+  "items": [
+   {
+    "description": "Room rent",
+    "category": "room",
+    "quantity": 4,
+    "rate": 4000,
+    "amount": 16000
+   },
+   {
+    "description": "Nursing charges",
+    "category": "nursing",
+    "quantity": 4,
+    "rate": 1000,
+    "amount": 4000
+   },
+   {
+    "description": "Doctor visit charges",
+    "category": "doctor_visit",
+    "quantity": 4,
+    "rate": 2000,
+    "amount": 8000
+   },
+   {
+    "description": "Pharmacy",
+    "category": "pharmacy",
+    "quantity": 1,
+    "rate": 15000,
+    "amount": 15000
+   },
+   {
+    "description": "Diagnostics",
+    "category": "diagnostic",
+    "quantity": 1,
+    "rate": 7000,
+    "amount": 7000
+   }
+  ],
+  "expected": {
+   "claim_type": "inpatient",
+   "payable_amount": 35000,
+   "decision": "partial"
+  },
+  "before": {
+   "payable_amount": 40000
+  }
+ },
+ {
+  "id": "M7-F",
+  "label": "Family, lithotripsy, non-network, same day",
+  "policyNumber": "STH2402479",
+  "network": false,
+  "member": {
+   "name": "Mohan Joshi",
+   "sex": "M",
+   "age": 36
+  },
+  "hospital": "Riverside Urology Hospital",
+  "city": "Kochi",
+  "billNumber": "RUH/2027/00366",
+  "admissionDate": "2027-01-20",
+  "dischargeDate": "2027-01-20",
+  "diagnosis": "Kidney stones",
+  "procedure": "Lithotripsy",
+  "dayCareMentioned": false,
+  "roomHeader": "Single room @ Rs 9,000/day x 1",
+  "course": [
+   "Lithotripsy performed, fragments cleared.",
+   "Discharged the same day."
+  ],
+  "totalBilled": 54400,
+  "items": [
+   {
+    "description": "Room rent",
+    "category": "room",
+    "quantity": 1,
+    "rate": 9000,
+    "amount": 9000
+   },
+   {
+    "description": "OT charges",
+    "category": "ot",
+    "quantity": 1,
+    "rate": 12000,
+    "amount": 12000
+   },
+   {
+    "description": "Surgeon fee",
+    "category": "surgeon",
+    "quantity": 1,
+    "rate": 24000,
+    "amount": 24000
+   },
+   {
+    "description": "Nursing charges",
+    "category": "nursing",
+    "quantity": 1,
+    "rate": 3000,
+    "amount": 3000
+   },
+   {
+    "description": "Pharmacy",
+    "category": "pharmacy",
+    "quantity": 1,
+    "rate": 6000,
+    "amount": 6000
+   },
+   {
+    "description": "Toiletries",
+    "category": "non_payable",
+    "quantity": 1,
+    "rate": 400,
+    "amount": 400
+   }
+  ],
+  "expected": {
+   "claim_type": "daycare",
+   "payable_amount": 45900,
+   "decision": "partial"
+  },
+  "before": {
+   "payable_amount": 38000
+  }
+ },
+ {
+  "id": "M7-G",
+  "label": "Cut-off: endoscopy admitted 31 Dec 2026",
+  "policyNumber": "STH2402775",
+  "network": false,
+  "member": {
+   "name": "Prakash Saxena",
+   "sex": "M",
+   "age": 58
+  },
+  "hospital": "Harmony Gastro Hospital",
+  "city": "Lucknow",
+  "billNumber": "HGH/2026/09981",
+  "admissionDate": "2026-12-31",
+  "dischargeDate": "2026-12-31",
+  "diagnosis": "Gastritis",
+  "procedure": "Upper GI endoscopy",
+  "dayCareMentioned": true,
+  "roomHeader": "Single room @ Rs 6,000/day x 1",
+  "course": [
+   "Admitted for a day-care procedure: upper GI endoscopy.",
+   "Procedure uneventful. Discharged the same day."
+  ],
+  "totalBilled": 20000,
+  "items": [
+   {
+    "description": "Room rent",
+    "category": "room",
+    "quantity": 1,
+    "rate": 6000,
+    "amount": 6000
+   },
+   {
+    "description": "Doctor visit charges",
+    "category": "doctor_visit",
+    "quantity": 1,
+    "rate": 6000,
+    "amount": 6000
+   },
+   {
+    "description": "Pharmacy",
+    "category": "pharmacy",
+    "quantity": 1,
+    "rate": 8000,
+    "amount": 8000
+   }
+  ],
+  "expected": {
+   "claim_type": "inpatient",
+   "payable_amount": 18000,
+   "decision": "partial"
+  },
+  "before": {
+   "claim_type": "inpatient",
+   "payable_amount": 18000,
+   "decision": "partial"
+  }
+ },
+ {
+  "id": "M7-H",
+  "label": "Family, cataract within 24 months",
+  "policyNumber": "STH2402960",
+  "network": true,
+  "member": {
+   "name": "Anita Das",
+   "sex": "F",
+   "age": 39
+  },
+  "hospital": "Clearsight Eye Clinic",
+  "city": "Nagpur",
+  "billNumber": "CEC/2027/00142",
+  "admissionDate": "2027-01-06",
+  "dischargeDate": "2027-01-06",
+  "diagnosis": "Cataract",
+  "procedure": "Cataract surgery",
+  "dayCareMentioned": false,
+  "roomHeader": "No room charge",
+  "course": [
+   "Cataract surgery completed uneventfully.",
+   "Discharged the same day."
+  ],
+  "totalBilled": 45000,
+  "items": [
+   {
+    "description": "Surgeon fee",
+    "category": "surgeon",
+    "quantity": 1,
+    "rate": 25000,
+    "amount": 25000
+   },
+   {
+    "description": "IOL implant",
+    "category": "implant",
+    "quantity": 1,
+    "rate": 12000,
+    "amount": 12000
+   },
+   {
+    "description": "OT charges",
+    "category": "ot",
+    "quantity": 1,
+    "rate": 8000,
+    "amount": 8000
+   }
+  ],
+  "expected": {
+   "claim_type": "daycare",
+   "payable_amount": 0,
+   "decision": "reject",
+   "clauses": [
+    "3.2"
+   ]
+  },
+  "before": {
+   "payable_amount": 0
+  }
+ }
+]

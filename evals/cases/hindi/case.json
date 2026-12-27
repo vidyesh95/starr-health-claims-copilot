@@ -1,0 +1,86 @@
+[
+ {
+  "id": "HINDI-1",
+  "label": "Hindi handwriting-style prescription and discharge note, typed bill",
+  "policyNumber": "STH2400222",
+  "network": true,
+  "member": {
+   "name": "Lalitha Bhatt",
+   "sex": "F",
+   "age": 38
+  },
+  "hospital": "Aarogya Seva Hospital",
+  "city": "Bhopal",
+  "billNumber": "ASH/2026/07731",
+  "admissionDate": "2026-11-10",
+  "dischargeDate": "2026-11-13",
+  "diagnosis": "Typhoid fever",
+  "procedure": "Medical management",
+  "dayCareMentioned": false,
+  "roomHeader": "Single room @ Rs 4,000/day x 3",
+  "course": [],
+  "totalBilled": 31200,
+  "items": [
+   {
+    "description": "Room rent",
+    "category": "room",
+    "quantity": 3,
+    "rate": 4000,
+    "amount": 12000
+   },
+   {
+    "description": "Nursing charges",
+    "category": "nursing",
+    "quantity": 3,
+    "rate": 1000,
+    "amount": 3000
+   },
+   {
+    "description": "Doctor visit charges",
+    "category": "doctor_visit",
+    "quantity": 3,
+    "rate": 1200,
+    "amount": 3600
+   },
+   {
+    "description": "Pharmacy",
+    "category": "pharmacy",
+    "quantity": 1,
+    "rate": 8200,
+    "amount": 8200
+   },
+   {
+    "description": "Diagnostics",
+    "category": "diagnostic",
+    "quantity": 1,
+    "rate": 4100,
+    "amount": 4100
+   },
+   {
+    "description": "Toiletries",
+    "category": "non_payable",
+    "quantity": 1,
+    "rate": 300,
+    "amount": 300
+   }
+  ],
+  "aliases": {
+   "patient_name": [
+    "ललिता भट्ट"
+   ],
+   "diagnosis": [
+    "टाइफाइड बुखार",
+    "टाइफ़ाइड बुख़ार",
+    "typhoid"
+   ]
+  },
+  "expected": {
+   "claim_type": "inpatient",
+   "payable_amount": 30900,
+   "decision": "approve"
+  },
+  "before": {
+   "payable_amount": 30900
+  }
+ }
+]
