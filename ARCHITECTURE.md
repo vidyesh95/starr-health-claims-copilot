@@ -25,7 +25,7 @@ flowchart LR
   O[Claims officer browser] --> C
   subgraph VM["Single VM, AWS ap-south-1, Docker Compose"]
     C[Caddy: TLS, static web app] --> A[API: Hono]
-    A --> P[(Postgres 16: claims, audit, pg-boss queue)]
+    A --> P[(Postgres 18: claims, audit, pg-boss queue)]
     A --> F[(Local volume: files and page images)]
     W[Worker] --> P
     W --> F

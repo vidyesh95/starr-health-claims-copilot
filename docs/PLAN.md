@@ -60,7 +60,7 @@ Before writing code, inspect `./assets/dataset/1797832538736-starr_claims_v1` (t
 - **Packages**:
   1. `packages/contracts`: Shared Zod schemas for documents, extracted fields with provenance (`fileId`, `pageNumber`, `verbatimQuote`, `bbox`), adjudication line items, fraud flags, audit events, and exact eval test hook contracts.
   2. `packages/rules-engine`: Pure, zero-dependency, deterministic TypeScript adjudication & fraud engine + comprehensive Vitest unit tests. **NO LLM CALLS ALLOWED IN THIS PACKAGE.**
-  3. `apps/api`: **Hono** on **Node.js 22**, **Drizzle ORM** + **PostgreSQL 16**, **pg-boss** job producer, SOAP Core Adapter, and eval hook endpoints.
+  3. `apps/api`: **Hono** on **Node.js 22**, **Drizzle ORM** + **PostgreSQL 18**, **pg-boss** job producer, SOAP Core Adapter, and eval hook endpoints.
   4. `apps/worker`: **pg-boss** async worker running PDF/image rasterization, hashing, multimodal Vision extraction, deterministic adjudication, LLM policy clause citation generation, and fraud checks with retries, backoff, latency tracking, and ₹ cost telemetry.
   5. `apps/web`: **React 19 + Vite 6 + Tailwind CSS + shadcn/ui + TanStack Query + TanStack Table + pdfjs-dist** Officer Workbench.
   6. `evals/`: Reproducible CLI benchmark runner (`pnpm eval`) evaluating the 20-claim gold set + 5+ custom M7 synthetic claims and printing Markdown summary tables.

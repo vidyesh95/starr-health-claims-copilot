@@ -15,13 +15,13 @@ x-database-url: &database-url postgres://starr:${POSTGRES_PASSWORD:?set POSTGRES
 # Memory limits add up to about 3.2 GB, leaving headroom on a 4 GB VM.
 services:
   postgres:
-    image: postgres:16
+    image: postgres:18
     restart: unless-stopped
     environment:
       POSTGRES_USER: starr
       POSTGRES_DB: starr_claims
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-    volumes: [pgdata:/var/lib/postgresql/data]
+    volumes: [pgdata18:/var/lib/postgresql]
     healthcheck:
       # TCP, so the temporary server used during first-time init does not count.
       test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "starr", "-d", "starr_claims"]
@@ -95,7 +95,7 @@ services:
     logging: *logging
 
 volumes:
-  pgdata:
+  pgdata18:
   storage:
   caddy_data:
   caddy_config:
