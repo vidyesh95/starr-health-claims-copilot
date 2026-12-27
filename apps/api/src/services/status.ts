@@ -19,7 +19,8 @@ export async function getEvalStatus(db: Db, externalId: string): Promise<EvalSta
       fields: {
         patient_name: extracted.patientName.value ?? "",
         admission_date: extracted.admissionDate.value ?? "",
-        discharge_date: extracted.dischargeDate.value ?? "",
+        // Falls back to billed room days when the printed date is impossible.
+        discharge_date: adjudication.effectiveDischargeDate ?? extracted.dischargeDate.value ?? "",
         diagnosis: extracted.diagnosis.value ?? "",
         total_billed: adjudication.totalBilled,
       },

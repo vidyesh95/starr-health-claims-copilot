@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #1f4fbf;
+  --color-accent-strong: #173c93;
+  --color-accent-soft: #eaf0fc;
+  --color-ok: #14603a;
+  --color-ok-soft: #e7f4ec;
+  --color-warn: #8a4b08;
+  --color-warn-soft: #fdf1df;
+  --color-bad: #a81c1c;
+  --color-bad-soft: #fcebeb;
+  --color-ink: #18181b;
+  --color-muted: #55555e;
+  --color-line: #dcdce0;
+  --color-surface: #f6f6f7;
+}
+
+body {
+  color: var(--color-ink);
+  background: white;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+button:not(:disabled), summary, select { cursor: pointer; }
+
+dialog::backdrop { background: rgb(0 0 0 / 0.4); }

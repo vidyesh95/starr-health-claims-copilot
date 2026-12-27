@@ -59,7 +59,7 @@ export async function submitEvalClaim(db: Db, enqueue: EnqueueClaim, input: Eval
 
     if (outcome !== "created") {
       // Results are cleared in the same transaction that requeues, so no stale read.
-      // ruleVersion stays: it is written once per claim.
+      // A retry keeps its rule version. New documents are a new case, dated by their own admission.
       await tx
         .update(claims)
         .set({
@@ -68,6 +68,7 @@ export async function submitEvalClaim(db: Db, enqueue: EnqueueClaim, input: Eval
           policy: null, extracted: null, adjudication: null, citations: null, billKey: null,
           officerDecision: null, officerPayable: null, officerReason: null, decidedAt: null,
           readyAt: null, updatedAt: new Date(),
+          ...(outcome === "replaced" ? { ruleVersion: null } : {}),
         })
         .where(eq(claims.id, claimId));
       await tx.delete(claimFiles).where(eq(claimFiles.claimId, claimId));

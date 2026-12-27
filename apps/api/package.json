@@ -3,7 +3,26 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
-  "scripts": { "typecheck": "tsc -p tsconfig.json", "start": "tsx src/index.ts", "dev": "tsx watch src/index.ts", "test": "vitest run --passWithNoTests" },
-  "dependencies": { "drizzle-orm": "^0.45.4", "@starr/contracts": "workspace:*", "@starr/db": "workspace:*", "@starr/rules-engine": "workspace:*", "@starr/soap-core": "workspace:*", "@starr/llm": "workspace:*", "zod": "^4.6.7", "hono": "^5.0.6", "@hono/node-server": "^2.2.0", "pg-boss": "^12.43.0" }
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "start": "tsx src/index.ts",
+    "dev": "tsx watch src/index.ts",
+    "test": "vitest run --passWithNoTests --no-file-parallelism"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.2.0",
+    "@starr/contracts": "workspace:*",
+    "@starr/db": "workspace:*",
+    "@starr/llm": "workspace:*",
+    "@starr/rules-engine": "workspace:*",
+    "@starr/soap-core": "workspace:*",
+    "@starr/storage": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^5.0.6",
+    "pg-boss": "^12.43.0",
+    "zod": "^4.6.7"
+  }
 }
