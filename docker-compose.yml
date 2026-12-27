@@ -12,7 +12,7 @@ x-app: &app
 
 x-database-url: &database-url postgres://starr:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/starr_claims
 
-# Memory limits add up to about 3.2 GB, leaving headroom on a 4 GB VM.
+# Limits are ceilings, not usual use: the server used about 1.3 GB at most during a 20-claim test, on a 2 GB ARM VM with 4 GB swap.
 services:
   postgres:
     image: postgres:18
