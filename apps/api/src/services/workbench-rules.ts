@@ -25,12 +25,15 @@ export function readjudicate({ claim, policy, network, ruleVersion, previous }: 
   });
   // Restore the stored wording and links, which may differ from what was regenerated.
   const regenerated = next.fraudSignals.filter((s) => s.flag === "duplicate_bill");
+  // Set by the worker when a page could not be read; new numbers do not make it readable.
+  const unread = previous.reasons.filter((r) => r.startsWith("Pages that could not be read:"));
   return {
     ...next,
+    decision: unread.length ? "query" : next.decision,
     fraudSignals: [...next.fraudSignals.filter((s) => s.flag !== "duplicate_bill"), ...duplicates],
-    reasons: next.reasons.map((reason) => {
+    reasons: [...next.reasons.map((reason) => {
       const index = regenerated.findIndex((s) => reason === `${s.message} (clause 7.4)`);
       return index < 0 ? reason : `${duplicates[index]!.message} (clause 7.4)`;
-    }),
+    }), ...unread],
   };
 }

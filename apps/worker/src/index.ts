@@ -1,5 +1,7 @@
 import { PROCESS_CLAIM_QUEUE, processClaimJobSchema } from "@starr/contracts";
 import { createDb } from "@starr/db";
+import { GeminiAdapter } from "@starr/llm";
+import { SoapCoreClient } from "@starr/soap-core";
 import { createLocalStorage } from "@starr/storage";
 import { PgBoss } from "pg-boss";
 import { z } from "zod";
@@ -11,7 +13,7 @@ const jobSchema = processClaimJobSchema.extend({ generation: z.string().optional
 
 const { db, pool } = createDb();
 pool.on("error", (error) => console.error("database pool", error));
-const ctx: PipelineContext = { db, storage: createLocalStorage() };
+const ctx: PipelineContext = { db, storage: createLocalStorage(), llm: new GeminiAdapter(), core: new SoapCoreClient() };
 const concurrency = Math.max(1, Math.floor(Number(process.env.WORKER_CONCURRENCY)) || 2);
 
 const boss = new PgBoss({ connectionString: process.env.DATABASE_URL!, schedule: false });
