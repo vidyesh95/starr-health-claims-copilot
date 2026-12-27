@@ -5,12 +5,12 @@
 **Time:** I estimate about 3 hours of building and test runs. The rest of the day is for fixes and your walkthrough prep.
 
 ## Needed from you
-- **AWS:** run `! aws login` (your session expired). One Mumbai VM runs everything from Docker Compose, so the live site also earns the on-prem bonus.
-- **Model:** Claude on Bedrock's India-only profile ([AWS post](https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-expands-claude-model-availability-to-india-cross-region-inference/)). I couldn't confirm which models your account gets, so step 1 checks. The fallback is a paid Gemini key in `.env`, which has no stated India guarantee.
-- **Approving this plan also approves:** pushes to your public `main` after each gate; one VM, bucket and IAM role in `ap-south-1`, billed to you until 31 Jan; Homebrew Postgres on this Mac, which has no Docker.
+- **AWS:** run `! aws login` (your session expired). One Mumbai (`ap-south-1`) VM runs everything from Docker Compose, so the live site also earns the on-prem bonus. Check the EC2 size against your AWS free-tier/credit balance — avoid 1 GB OOM with Postgres + Node + Tesseract (use swap or a small 2–4 GB box) and stop/delete it after grading.
+- **Model (Plan A):** your paid Gemini API key (₹500 recharged) in `.env`, behind the pluggable `LlmAdapter`. Pin **`gemini-3.5-flash-lite`** as the default ($0.30/$2.50 per 1M tokens), escalate to **`gemini-3.8-flash`** ($0.75/$3.75 introductory through 31 Dec, doubling 1 Jan) on mismatched/hard/handwritten pages, and keep **`gemini-helium`** ($1.50/$7.50 per 1M tokens; use low/minimal thinking) as the final backup if 3.8 still fails or mismatches. Keep **Bedrock Claude (India-only profile)** ([AWS post](https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-expands-claude-model-availability-to-india-cross-region-inference/)) or **Vertex AI `asia-south1`** documented as the production India-resident swap (optional 10-second check in step 1 if your AWS credits cover Bedrock).
+- **Approving this plan also approves:** pushes to your public `main` after each gate; one VM and optional bucket/IAM role in `ap-south-1` (local volume/MinIO inside Docker Compose works if skipping S3), billed to you until stopped/deleted after grading (plan assumes by 31 Jan); Homebrew Postgres on this Mac, which has no Docker.
 
 ## Corrections to the build spec below (tested on the claims pack and SOAP sandbox)
-- **Dead default model:** Gemini 2.5 Flash shut down on 1 Dec ([Gemini API](https://aistudio.google.com/docs/deprecations)) and retired on 20 Oct ([Vertex](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions)).
+- **Deprecated default model:** `gemini-2.5-flash` is deprecated/retired ([Gemini API](https://aistudio.google.com/docs/deprecations), [Vertex](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions)) and reroutes to `gemini-3.5-flash-lite` on the Developer API. Pin `gemini-3.5-flash-lite` explicitly (`gemini-3.8-flash` escalation, `gemini-helium` final backup) instead of relying on auto-rerouting.
 - **Policy facts:** plan, age, sum insured and first policy date come from SOAP `GetPolicy`. The PDFs contain no sum insured.
 - **Rounding:** round each line to the rupee, then add. This fits all 20 gold payables: 15 exactly from rough OCR, 5 off only by amounts the OCR dropped or misread.
 - **`approve`:** gold approves deductions up to 1.5% and calls 9.1% `partial`. I'll cut at 5%, which is an inference.
@@ -30,10 +30,10 @@
 5. `[mechanic: haiku]` Dataset download script (the pack is git-ignored), 8 synthetic M7 claims and one handwritten Hindi claim.
 6. `[builder: sonnet]` Extraction: one model call per page, with Tesseract as second reader for amounts and highlight boxes. Re-read any mismatch before it becomes a fraud flag.
 7. `[builder: sonnet]` Real hook, fraud checks, clause citations and audit log. File downloads block private and cloud-metadata addresses. **Gate:** all 60 claims finish on the live URL.
-8. `[main: opus]` Evals: pick the model by gold results, hand-check the other 40, record before and after M7. **Gate:** 20/20 decisions, 19+ payables within ₹1, no false flags on clean gold claims.
+8. `[main: opus]` Evals: benchmark `gemini-3.5-flash-lite` on the 20 gold claims first (keep the ₹500 budget intact — only run `gemini-3.8-flash`, then `gemini-helium` as last-resort backup, on weak/mismatched pages), hand-check the other 40, record before and after M7. **Gate:** 20/20 decisions, 19+ payables within ₹1, no false flags on clean gold claims.
 9. `[builder: sonnet]` Workbench: queue, source highlights, network toggle, override with reason, turnaround, SOAP push, claim chat with page links. **Gate:** the full officer flow works in incognito.
 10. `[mechanic: haiku]` README, CHANGELOG, `.env.example` and AI usage log, using only measured numbers.
-11. `[main: opus]` ARCHITECTURE: diagram, data model, trade-offs, India residency, 5-officer shadow-mode pilot with metrics and risks.
+11. `[main: opus]` ARCHITECTURE: diagram, data model, trade-offs, India residency (explicitly noting: app/DB/files stay in `ap-south-1` Mumbai, while hackathon LLM inference uses direct Gemini API with no stated India guarantee; production swap is Bedrock India or Vertex AI `asia-south1`), 5-officer shadow-mode pilot with metrics and risks.
 12. `[main: opus]` Final checks: secrets scan of git history, re-sent and simultaneous claims, clean Compose install. Feature freeze at 21:00.
 13. `[main: opus]` Walkthrough prep with you: code tour, then a mock interview on what stays out of the LLM, why an officer can trust a number, and the M7 rollout.
 
