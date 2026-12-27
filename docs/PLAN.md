@@ -1,3 +1,55 @@
+# Win plan: Starr Health Claims Copilot, submit tonight (27 Dec)
+
+**Goal:** a live copilot hosted in India, submitted by 22:30 IST. The portal closes at 23:59, takes nothing late, and locks your links on submit.
+**Where the points are:** extraction, adjudication, fraud and M7 are 60 of 100 and lean on the test hook, so the hook goes live first. The walkthrough is half the final score.
+**Time:** I estimate about 3 hours of building and test runs. The rest of the day is for fixes and your walkthrough prep.
+
+## Needed from you
+- **AWS:** run `! aws login` (your session expired). One Mumbai VM runs everything from Docker Compose, so the live site also earns the on-prem bonus.
+- **Model:** Claude on Bedrock's India-only profile ([AWS post](https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-expands-claude-model-availability-to-india-cross-region-inference/)). I couldn't confirm which models your account gets, so step 1 checks. The fallback is a paid Gemini key in `.env`, which has no stated India guarantee.
+- **Approving this plan also approves:** pushes to your public `main` after each gate; one VM, bucket and IAM role in `ap-south-1`, billed to you until 31 Jan; Homebrew Postgres on this Mac, which has no Docker.
+
+## Corrections to the build spec below (tested on the claims pack and SOAP sandbox)
+- **Dead default model:** Gemini 2.5 Flash shut down on 1 Dec ([Gemini API](https://aistudio.google.com/docs/deprecations)) and retired on 20 Oct ([Vertex](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions)).
+- **Policy facts:** plan, age, sum insured and first policy date come from SOAP `GetPolicy`. The PDFs contain no sum insured.
+- **Rounding:** round each line to the rupee, then add. This fits all 20 gold payables: 15 exactly from rough OCR, 5 off only by amounts the OCR dropped or misread.
+- **`approve`:** gold approves deductions up to 1.5% and calls 9.1% `partial`. I'll cut at 5%, which is an inference.
+- **Tampered claims:** `query` still returns a payable, `total_billed` is the sum of lines (CLM008), and a bad discharge date becomes admission plus billed room days (CLM016).
+- **Day-care:** only when the summary says so or the dates match, as the brief states. The spec's procedure list would skip the room cap on overnight cataract stays.
+- **Future dates:** drop that fraud check. It would flag the 2027 admissions that M7 is about.
+- **Repeated pages:** at least 12 of 60 claims contain the same bill page twice. Count it once or the bill doubles.
+- **Duplicate claims:** match hospital, bill number and amount. Both repeated bills are different scans, so file hashes miss them. Flag only the later claim, never a re-sent one.
+- **Names:** compare word by word. Planted fraud keeps the first name and swaps the surname, while scans misread letters ("Lyer" for "Iyer").
+- **Rejects:** gold has none, but 11 of the other 40 claims look like waiting-period rejects, so we write those tests ourselves.
+
+## Steps
+1. `[main: opus]` Apply the corrections above to the build spec below, prove model access on one real page, and lock the shared schemas.
+2. `[builder: sonnet]` Live skeleton on the VM: API, worker, Postgres, web, HTTPS, stub hook. **Gate:** the hook answers at a public URL.
+3. `[builder: sonnet]` Rules engine with v1 and v2 chosen by admission date and saved per claim, so queued claims keep v1. **Gate:** 20/20 gold payables, decisions and clauses from typed-in bills, plus cut-off, day-care and 30% cap tests.
+4. `[builder: sonnet]` SOAP adapter, alongside step 3: shared session renewed before 25 calls or 5 minutes, `SYSTEM_BUSY` backoff, fixed `RequestId`, status reconcile. **Gate:** a forced expiry and a double push give one reference number.
+5. `[mechanic: haiku]` Dataset download script (the pack is git-ignored), 8 synthetic M7 claims and one handwritten Hindi claim.
+6. `[builder: sonnet]` Extraction: one model call per page, with Tesseract as second reader for amounts and highlight boxes. Re-read any mismatch before it becomes a fraud flag.
+7. `[builder: sonnet]` Real hook, fraud checks, clause citations and audit log. File downloads block private and cloud-metadata addresses. **Gate:** all 60 claims finish on the live URL.
+8. `[main: opus]` Evals: pick the model by gold results, hand-check the other 40, record before and after M7. **Gate:** 20/20 decisions, 19+ payables within ₹1, no false flags on clean gold claims.
+9. `[builder: sonnet]` Workbench: queue, source highlights, network toggle, override with reason, turnaround, SOAP push, claim chat with page links. **Gate:** the full officer flow works in incognito.
+10. `[mechanic: haiku]` README, CHANGELOG, `.env.example` and AI usage log, using only measured numbers.
+11. `[main: opus]` ARCHITECTURE: diagram, data model, trade-offs, India residency, 5-officer shadow-mode pilot with metrics and risks.
+12. `[main: opus]` Final checks: secrets scan of git history, re-sent and simultaneous claims, clean Compose install. Feature freeze at 21:00.
+13. `[main: opus]` Walkthrough prep with you: code tour, then a mock interview on what stays out of the LLM, why an officer can trust a number, and the M7 rollout.
+
+## If time runs short
+- Cut in this order: charts and viewer extras, the Hindi claim, claim chat. Never cut the hook, rules, fraud checks, SOAP or docs.
+
+## Submission (yours to do)
+- I draft the 3-line summary. You check the live link in incognito, tick the "built this myself" declaration and submit.
+- The public rules page still says 26 Dec, but your portal's countdown and FAQ say 27 Dec, so I'm following the portal.
+
+---
+
+# Build spec
+
+The original spec, unchanged. Where it differs from the corrections above, the corrections win.
+
 You are a Staff Forward Deployed Engineer building the **Starr Health Claims Copilot**—an end-to-end, production-grade AI health insurance claims processing system in a **TypeScript 7.0** monorepo.
 
 Before writing code, inspect `./assets/dataset/1797832538736-starr_claims_v1` (the 3 policy wording PDFs, the 20-claim gold set, and sample synthetic claim files) and probe the SOAP sandbox WSDL/operations at `https://d1zpa9eaxy19y4.cloudfront.net` (credentials: `sandbox` / `starr-sandbox`) so every rule, policy clause, and SOAP envelope matches real ground truth—never guess policy clauses or SOAP XML schemas.
