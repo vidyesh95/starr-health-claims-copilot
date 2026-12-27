@@ -1,0 +1,9 @@
+{
+  "name": "@starr/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json", "start": "tsx src/index.ts", "dev": "tsx watch src/index.ts", "test": "vitest run --passWithNoTests" },
+  "dependencies": { "@starr/contracts": "workspace:*", "@starr/db": "workspace:*", "@starr/rules-engine": "workspace:*", "@starr/soap-core": "workspace:*", "@starr/llm": "workspace:*", "zod": "^4.6.7", "hono": "^5.0.6", "@hono/node-server": "^2.2.0", "pg-boss": "^12.43.0" }
+}

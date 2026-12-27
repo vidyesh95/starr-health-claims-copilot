@@ -1,0 +1,9 @@
+{
+  "name": "@starr/soap-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json", "test": "vitest run" },
+  "dependencies": { "@starr/contracts": "workspace:*", "@starr/db": "workspace:*", "fast-xml-parser": "^5.12.2", "undici": "^8.14.1" }
+}

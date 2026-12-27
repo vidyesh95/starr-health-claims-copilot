@@ -37,3 +37,6 @@ Thumbs.db
 /.claude/
 /.agent/
 /.gemini/
+
+# Cloudflare CLI local cache
+/.cloudflare/

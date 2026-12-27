@@ -1,0 +1,9 @@
+{
+  "name": "@starr/llm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json", "test": "vitest run" },
+  "dependencies": { "@starr/contracts": "workspace:*", "zod": "^4.6.7", "undici": "^8.14.1" }
+}

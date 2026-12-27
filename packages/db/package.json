@@ -1,0 +1,9 @@
+{
+  "name": "@starr/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json", "generate": "drizzle-kit generate", "migrate": "tsx src/migrate.ts" },
+  "dependencies": { "@starr/contracts": "workspace:*", "drizzle-orm": "^0.45.4", "pg": "^8.23.1", "@types/pg": "^8", "drizzle-kit": "^0.31.11" }
+}
