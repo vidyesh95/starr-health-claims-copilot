@@ -26,7 +26,7 @@ export function Shell() {
   if (!me.data.officer) return <Login demoLogin={me.data.demoLogin} />;
 
   return (
-    <div className="flex min-h-dvh flex-col lg:h-dvh">
+    <div className="flex min-h-dvh flex-col pane:h-dvh">
       <header className="flex h-16 shrink-0 items-center gap-3 px-4 sm:px-6">
         <Link to="/" className="flex items-center gap-3 rounded-full text-xl font-semibold">
           <Mark /> Starr Claims
@@ -75,11 +75,14 @@ function Login({ demoLogin }: { demoLogin: boolean }) {
     </form>
   );
   return (
-    <main className="mx-auto grid min-h-dvh max-w-5xl content-center items-center gap-x-20 gap-y-12 px-6 py-12 lg:grid-cols-[1fr_22rem]">
-      <div>
-        <Mark className="size-12" />
-        <h1 className="mt-6 text-4xl font-semibold tracking-tight text-balance">Health claims, made simple</h1>
-        <ol className="mt-10 space-y-7">
+    <main className="mx-auto grid min-h-dvh max-w-5xl content-center items-center gap-x-20 gap-y-9 px-6 py-12 max-lg:max-w-lg max-sm:py-8 lg:grid-cols-[1fr_22rem]">
+      {/* Small screens: the sign-in button comes before the explanation. */}
+      <div className="max-lg:contents">
+        <div className="max-lg:order-1">
+          <Mark className="size-12" />
+          <h1 className="mt-6 text-4xl font-semibold tracking-tight text-balance max-sm:mt-4 max-sm:text-3xl">Health claims, made simple</h1>
+        </div>
+        <ol className="mt-10 space-y-7 max-lg:order-3 max-lg:mt-0">
           {steps.map(([tone, title, text], i) => (
             <li key={title} className="flex gap-5">
               <Disc tone={tone} className="text-xl">{i + 1}</Disc>
@@ -91,7 +94,7 @@ function Login({ demoLogin }: { demoLogin: boolean }) {
           ))}
         </ol>
       </div>
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 max-lg:order-2">
         {demoLogin ? (
           <>
             <Button variant="primary" className="h-14 text-lg" busy={login.isPending} onClick={() => login.mutate({ path: "/auth/demo", body: {} })}>

@@ -48,6 +48,8 @@ export interface ClaimSearch {
   /** What to highlight: field:<name>, line:<id>, identity:<i> or fraud:<signal>:<evidence>. */
   hl?: string;
   tab?: Tab;
+  /** Phones only: the papers are open over the claim. */
+  papers?: true;
 }
 
 export const claimSearch = (search: Record<string, unknown>): ClaimSearch => {
@@ -57,5 +59,6 @@ export const claimSearch = (search: Record<string, unknown>): ClaimSearch => {
     page: Number.isInteger(page) && page > 0 ? page : undefined,
     hl: text(search.hl),
     tab: oneOf(search.tab, tabs),
+    papers: search.papers === true || search.papers === "true" ? true : undefined,
   };
 };

@@ -72,7 +72,7 @@ export function Fraud({ detail, active, onOpen }: { detail: ClaimDetail; active?
               </p>
             )}
             {!related && signal.relatedClaimId && <p className="text-muted">Related claim {signal.relatedClaimId} is no longer available.</p>}
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="flex flex-col gap-3 @md:flex-row">
               {signal.evidence.map((source, e) => {
                 const key = `fraud:${s}:${e}`;
                 const mine = own.includes(source.fileId);
@@ -85,7 +85,7 @@ export function Fraud({ detail, active, onOpen }: { detail: ClaimDetail; active?
                         Show on page
                       </button>
                     ) : related && (
-                      <Link to="/claims/$claimId" params={{ claimId: related.id }} search={{ file: source.fileId, page: source.pageNumber }} className="rounded font-medium text-accent-strong underline underline-offset-4">
+                      <Link to="/claims/$claimId" params={{ claimId: related.id }} search={{ file: source.fileId, page: source.pageNumber, papers: true }} className="rounded font-medium text-accent-strong underline underline-offset-4">
                         Open that page
                       </Link>
                     )}
@@ -94,7 +94,7 @@ export function Fraud({ detail, active, onOpen }: { detail: ClaimDetail; active?
               })}
               {related && theirs && signal.evidence.every((e) => own.includes(e.fileId)) && (
                 <Evidence source={theirs} pageId={pageIn(related.pages, theirs)?.id} label={`Claim ${related.externalId}`}>
-                  <Link to="/claims/$claimId" params={{ claimId: related.id }} search={{ file: theirs.fileId, page: theirs.pageNumber }} className="rounded font-medium text-accent-strong underline underline-offset-4">
+                  <Link to="/claims/$claimId" params={{ claimId: related.id }} search={{ file: theirs.fileId, page: theirs.pageNumber, papers: true }} className="rounded font-medium text-accent-strong underline underline-offset-4">
                     Open that page
                   </Link>
                 </Evidence>

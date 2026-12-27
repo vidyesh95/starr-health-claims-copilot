@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+/*
+  Two claim layouts. `pane`: result and papers side by side (desktops, and tablets either way up).
+  `phone`: one thing at a time, also used for phones held sideways. Keep in step with lib/layout.ts.
+*/
+@custom-variant pane {
+  @media (width >= 64rem), (width >= 48rem) and (height >= 37.5rem) { @slot; }
+}
+@custom-variant phone {
+  @media (width < 48rem), (width < 64rem) and (height < 37.5rem) { @slot; }
+}
+
 /* Four colours, four meanings: blue = press here, green = good to pay, yellow = needs attention, red = problem. */
 @theme {
   --color-white: oklch(0.998 0.001 255);
@@ -48,8 +59,20 @@ select {
   background-size: 1.125rem;
 }
 
+/* Quick feedback on touch screens, without the browser's grey flash or double-tap delay. */
+a, button, summary, label, input, select { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@keyframes sheet-in { from { transform: translateY(3rem); opacity: 0; } }
+@utility sheet-in { animation: sheet-in 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+
 dialog::backdrop { background: oklch(0.27 0.02 265 / 0.45); }
 
 @media (prefers-reduced-motion: reduce) {
+  .sheet-in, .max-sm\:sheet-in, .phone\:sheet-in { animation: none !important; }
   *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 1s !important; }
 }

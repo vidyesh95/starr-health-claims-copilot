@@ -34,12 +34,12 @@ export function ActionBar({ detail, onPushed }: { detail: ClaimDetail; onPushed:
   };
 
   return (
-    <div className="border-t border-line bg-white px-4 py-3 max-lg:sticky max-lg:bottom-0 sm:px-6">
+    <div className="border-t border-line bg-white px-4 py-3 phone:sticky phone:bottom-0 phone:z-20 sm:px-6">
       {!dialog && (decide.isError || push.isError) && (
         <div className="mb-3"><Notice tone="bad">{decide.error?.message ?? push.error?.message}</Notice></div>
       )}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="mr-auto pr-4" role="status">
+        <div className={cn("mr-auto pr-4", !claim.officerDecision && "max-lg:sr-only")} role="status">
           {claim.officerDecision ? (
             <>
               <p className="flex items-center gap-2 text-lg font-semibold">
@@ -54,11 +54,13 @@ export function ActionBar({ detail, onPushed }: { detail: ClaimDetail; onPushed:
           ) : (
             <>
               <p className="text-lg font-semibold">What would you like to do?</p>
-              <p className="text-sm text-muted max-sm:hidden">{suggested === "query" ? "Look at the reasons, then choose." : claim.network === null ? "Answer the hospital network question first, if you can." : "You can change this later."}</p>
+              <p className="text-sm text-muted">{suggested === "query" ? "Look at the reasons, then choose." : claim.network === null ? "Answer the hospital network question first, if you can." : "You can change this later."}</p>
             </>
           )}
         </div>
 
+        {/* On a phone the buttons share the width, with the main one on top. */}
+        <div className="flex flex-wrap items-center gap-2 max-lg:w-full max-lg:justify-end phone:*:flex-1 phone:*:px-3">
         {claim.officerDecision ? (
           <>
             <Button variant="ghost" disabled={locked} onClick={() => open("override")}>Change decision</Button>
@@ -70,12 +72,12 @@ export function ActionBar({ detail, onPushed }: { detail: ClaimDetail; onPushed:
           </>
         ) : (
           <>
-            <Button disabled={locked} className="h-12" variant={suggested === "query" ? "primary" : "outline"} onClick={() => open("query")}>Ask for more information</Button>
+            <Button disabled={locked} className="h-12" variant={suggested === "query" ? "primary" : "outline"} onClick={() => open("query")}><span>Ask for more<span className="phone:sr-only"> information</span></span></Button>
             <Button disabled={locked} className="h-12" onClick={() => open("override")}>{suggested === "query" ? "Decide anyway" : "Change it"}</Button>
             {suggested !== "query" && (
               <Button
                 variant="primary"
-                className="h-12 px-6"
+                className="h-12 px-6 phone:order-first phone:text-lg max-md:basis-full!"
                 busy={decide.isPending && !dialog}
                 disabled={locked}
                 onClick={() => decide.mutate({ action: "approve", expectedPayable: adjudication.payableAmount })}
@@ -85,6 +87,7 @@ export function ActionBar({ detail, onPushed }: { detail: ClaimDetail; onPushed:
             )}
           </>
         )}
+        </div>
       </div>
 
       {dialog && (

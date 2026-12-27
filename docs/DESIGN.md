@@ -38,7 +38,7 @@ Tokens are in `apps/web/src/styles.css`, in OKLCH. Each of green, yellow and red
 
 **Add a claim.** One area to choose or drop papers, the policy number, and the network question. Progress is described in words.
 
-**Claim.** The result is on the left and the papers are on the right. On small screens the papers move below. Tabs:
+**Claim.** The result is on the left and the papers are on the right. Phones show one at a time (see below). Tabs:
 
 - **Result:** suggestion, reasons, the network question, the steps from bill to amount, and what the papers say.
 - **Bill items:** every item with its billed amount, covered amount, reason and clause.
@@ -49,6 +49,17 @@ Tokens are in `apps/web/src/styles.css`, in OKLCH. Each of green, yellow and red
 Pressing a detail or a bill item opens its page and marks the text in yellow.
 
 **Decision bar.** Always at the bottom, one step at a time. First: approve, change it, or ask for more information. After a decision, those are replaced by Send to Starr. When the system suggests checking first, there is no one-press approval.
+
+## Phones and tablets
+
+| | Phone (also held sideways) | Tablet, either way up | Desktop |
+|---|---|---|---|
+| Claim and papers | One at a time. Papers open full screen; "Back to the claim" or the phone's back gesture returns to the same spot | Side by side, with page pictures in a strip on narrow columns | Side by side |
+| Claim list | Each claim is stacked, and the whole block can be pressed. Sorting is in Filters | Table, including warnings | Table with dates |
+| Main button | Across the bottom, in thumb reach | Bottom right on a claim | Bottom right on a claim |
+| Forms | Slide up from the bottom | Centred window | Centred window |
+
+On touch devices, papers can be photographed one page at a time and each photo is added to the list. The breakpoints are the `phone` and `pane` variants in `apps/web/src/styles.css`. Panels adapt to their own width, not the screen's.
 
 ## Names on screen and in the system
 

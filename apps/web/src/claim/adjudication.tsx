@@ -173,12 +173,12 @@ export function Adjudication({ detail, active, onOpen, onWarnings }: { detail: C
       <section aria-labelledby="fields">
         <h2 id="fields" className="text-lg font-semibold">What the papers say</h2>
         <p className="text-muted">Press any detail to see it on the page.</p>
-        <div className="-mx-3 mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2">
+        <div className="-mx-3 mt-2 grid grid-cols-1 gap-1 @md:grid-cols-2">
           {(Object.keys(FIELDS) as (keyof typeof FIELDS)[]).map((name) => field(name, FIELDS[name]))}
         </div>
         <details className="mt-2" open={Object.keys(MORE_FIELDS).some((name) => active === `field:${name}`) || undefined}>
           <summary className="w-fit rounded-lg py-2 font-medium text-accent-strong">More details</summary>
-          <div className="-mx-3 grid grid-cols-1 gap-1 sm:grid-cols-2">
+          <div className="-mx-3 grid grid-cols-1 gap-1 @md:grid-cols-2">
             {(Object.keys(MORE_FIELDS) as (keyof typeof MORE_FIELDS)[]).map((name) => field(name, MORE_FIELDS[name]))}
           </div>
         </details>

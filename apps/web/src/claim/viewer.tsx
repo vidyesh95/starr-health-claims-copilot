@@ -45,7 +45,7 @@ export function Viewer({ pages, current, source, onSelect }: Props) {
   const pageName = (page: PageInfo) => (page.pageType === "id_card" ? "ID card" : page.pageType ? humanise(page.pageType) : "Other page");
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div className="@container flex h-full min-h-0 flex-col">
       <div className="flex items-center gap-1 px-2 py-1.5">
         <Button variant="ghost" className={iconButton} aria-label="Previous page" disabled={index <= 0} onClick={() => onSelect(pages[index - 1]!)}>
           <ChevronLeft aria-hidden className="size-5" />
@@ -54,12 +54,12 @@ export function Viewer({ pages, current, source, onSelect }: Props) {
         <Button variant="ghost" className={iconButton} aria-label="Next page" disabled={index >= pages.length - 1} onClick={() => onSelect(pages[index + 1]!)}>
           <ChevronRight aria-hidden className="size-5" />
         </Button>
-        <span className="min-w-0 truncate pl-2 text-muted max-sm:hidden" title={current.fileName}>{pageName(current)}</span>
+        <span className="min-w-0 truncate pl-2 text-muted @max-xl:hidden" title={current.fileName}>{pageName(current)}</span>
         <div className="ml-auto flex items-center">
           <Button variant="ghost" className={iconButton} aria-label="Zoom out" disabled={zoom <= 0.5} onClick={() => setZoom(zoom - 0.25)}>
             <ZoomOut aria-hidden className="size-5" />
           </Button>
-          <button type="button" className="h-11 w-14 rounded-full text-sm hover:bg-accent-soft" title="Fit to width" onClick={() => setZoom(1)}>{Math.round(zoom * 100)}%</button>
+          <button type="button" className="h-11 w-14 rounded-full text-sm hover:bg-accent-soft @max-md:hidden" title="Fit to width" onClick={() => setZoom(1)}>{Math.round(zoom * 100)}%</button>
           <Button variant="ghost" className={iconButton} aria-label="Zoom in" disabled={zoom >= 3} onClick={() => setZoom(zoom + 0.25)}>
             <ZoomIn aria-hidden className="size-5" />
           </Button>
@@ -79,10 +79,11 @@ export function Viewer({ pages, current, source, onSelect }: Props) {
         </div>
       )}
 
-      <div className="flex min-h-0 flex-1">
-        <ul className="w-28 shrink-0 space-y-2 overflow-auto p-2">
+      <div className="flex min-h-0 flex-1 flex-col @xl:flex-row">
+        {/* Narrow: a strip along the top, so the page gets the full width. */}
+        <ul className="flex shrink-0 gap-2 overflow-auto overscroll-contain p-2 @xl:block @xl:w-28 @xl:space-y-2">
           {pages.map((page, i) => (
-            <li key={page.id}>
+            <li key={page.id} className="w-22 shrink-0 @xl:w-auto">
               <button
                 type="button"
                 onClick={() => onSelect(page)}
@@ -90,14 +91,14 @@ export function Viewer({ pages, current, source, onSelect }: Props) {
                 aria-label={`Page ${i + 1}, ${pageName(page)}`}
                 className={cn("w-full rounded-xl border p-1 text-center transition-colors duration-150", page.id === current.id ? "border-accent bg-accent-soft ring-1 ring-accent" : "border-line hover:border-accent")}
               >
-                <img src={pageImage(page.id)} alt="" loading="lazy" className="h-20 w-full object-contain" />
+                <img src={pageImage(page.id)} alt="" loading="lazy" className="h-12 w-full object-contain @xl:h-20" />
                 <span className="block pt-1 text-xs leading-tight font-medium">{pageName(page)}</span>
                 {page.duplicate && <Badge tone="warn">Repeat</Badge>}
               </button>
             </li>
           ))}
         </ul>
-        <div className="min-w-0 flex-1 overflow-auto rounded-tl-2xl bg-surface p-3 [scrollbar-gutter:stable]" tabIndex={0} role="region" aria-label="Page image">
+        <div className="min-w-0 flex-1 min-h-0 overflow-auto overscroll-contain bg-surface p-3 @max-xl:p-2 @xl:rounded-tl-2xl [scrollbar-gutter:stable]" tabIndex={0} role="region" aria-label="Page image">
           <div ref={frame}>
             {failed === current.id ? (
               <p role="alert" className="p-4 text-bad">This page image could not be loaded.</p>

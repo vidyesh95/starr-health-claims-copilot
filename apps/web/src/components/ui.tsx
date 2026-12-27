@@ -170,14 +170,14 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
     ref.current?.showModal();
   }, []);
   return (
-    <dialog ref={ref} onClose={onClose} aria-label={title} className="m-auto w-[min(36rem,95vw)] rounded-3xl bg-white p-0 text-ink shadow-2xl">
-      <div className="flex items-center justify-between gap-4 pt-5 pr-4 pl-7">
+    <dialog ref={ref} onClose={onClose} aria-label={title} className="m-auto w-[min(36rem,95vw)] rounded-3xl bg-white p-0 text-ink shadow-2xl max-sm:mb-0 max-sm:w-full max-sm:max-w-full max-sm:rounded-b-none max-sm:sheet-in">
+      <div className="flex items-center justify-between gap-4 pt-5 pr-4 pl-7 max-sm:pt-3 max-sm:pl-5">
         <h2 className="text-xl font-semibold">{title}</h2>
         <Button variant="ghost" className={iconButton} aria-label="Close" onClick={onClose}>
           <X aria-hidden className="size-5" />
         </Button>
       </div>
-      <div className="max-h-[78vh] overflow-auto px-7 pt-3 pb-7">{children}</div>
+      <div className="max-h-[78dvh] overflow-auto overscroll-contain px-7 pt-3 pb-7 max-sm:px-5 max-sm:pb-5">{children}</div>
     </dialog>
   );
 }
