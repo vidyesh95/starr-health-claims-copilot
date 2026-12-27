@@ -9,6 +9,7 @@ import { eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { explainClauses } from "../src/citations.ts";
+import type { ExtractedPage } from "../src/extraction/types.ts";
 import { processClaim, type PipelineContext } from "../src/pipeline.ts";
 import { extracted, fakeCore, fakeLlm, policy } from "./fakes.ts";
 
@@ -34,7 +35,13 @@ describe.skipIf(!url)("processClaim", () => {
   });
 
   const unique = () => Math.random().toString(36).slice(2);
-  const reading = (claim: ReturnType<typeof extracted>): PipelineContext["extract"] => async () => ({ claim, pages: [], warnings: [] });
+  const reading = (claim: ReturnType<typeof extracted>): PipelineContext["extract"] => async ({ files }) => ({
+    claim, warnings: [], pages: files.map((f) => page(f.fileId, { pageType: "bill" } as never)),
+  });
+  const page = (fileId: string, read: ExtractedPage["reading"]): ExtractedPage => ({
+    fileId, fileName: "a", pageNumber: 1, image: { jpeg: new Uint8Array([1]), width: 1, height: 1, perceptualHash: "0" },
+    pageType: "other", duplicateOf: null, reading: read, readBy: null, ocr: [],
+  });
 
   async function seed(over: Partial<typeof claims.$inferInsert> = {}) {
     const [claim] = await db.insert(claims).values({ externalId: `W-${Math.random()}`, policyNumber: "P", source: "eval", ...over }).returning();
@@ -74,14 +81,31 @@ describe.skipIf(!url)("processClaim", () => {
   it("sends a claim with an unread page to an officer", async () => {
     const id = await seed();
     const [file] = await db.select().from(claimFiles).where(eq(claimFiles.claimId, id));
-    const image = { jpeg: new Uint8Array([1]), width: 1, height: 1, perceptualHash: "0" };
-    const page = {
-      fileId: file!.id, fileName: "a", pageNumber: 1, image, pageType: "other" as const,
-      duplicateOf: null, reading: null, readBy: null, ocr: [],
-    };
     const claim = extracted({ bill: unique() });
-    await processClaim({ ...ctx, extract: async () => ({ claim, pages: [page], warnings: [] }) }, id);
+    await processClaim({ ...ctx, extract: async () => ({ claim, pages: [page(file!.id, null)], warnings: [] }) }, id);
     expect((await row(id)).adjudication).toMatchObject({ decision: "query", payableAmount: 10000 });
+  });
+
+  it("sends a claim to an officer when one file gave no pages at all", async () => {
+    const id = await seed();
+    await db.insert(claimFiles).values({ claimId: id, position: 1, sourceUrl: "https://example.com/b", fileName: "b" });
+    const claim = extracted({ bill: unique() });
+    await processClaim({ ...ctx, extract: async ({ files }) => ({ claim, warnings: [], pages: [page(files[0]!.fileId, { pageType: "bill" } as never)] }) }, id);
+    expect((await row(id)).adjudication).toMatchObject({ decision: "query", reasons: expect.arrayContaining(["Pages that could not be read: 1"]) });
+  });
+
+  it("takes an unknown network status from the hospital's other claims unless they disagree", async () => {
+    const hospital = `Hospital ${unique()}`;
+    const run = async (network: boolean | null) => {
+      const id = await seed({ network });
+      await processClaim({ ...ctx, extract: reading(extracted({ bill: unique(), hospital, admission: "2027-02-01" })) }, id);
+      return row(id);
+    };
+    expect((await run(null)).network).toBeNull();
+    await run(false);
+    expect(await run(null)).toMatchObject({ network: false, adjudication: { network: false, copayPercent: 15 } });
+    await run(true);
+    expect((await run(null)).network).toBeNull();
   });
 
   it("sends a claim with an unknown policy to an officer", async () => {

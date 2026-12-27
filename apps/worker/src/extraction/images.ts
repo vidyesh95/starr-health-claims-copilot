@@ -8,7 +8,7 @@ import type { ExtractionFile, PageImage } from "./types.ts";
 
 const run = promisify(execFile);
 const MAX_SIDE = 1800;
-const MAX_PDF_PAGES = 30;
+const MAX_PDF_PAGES = 80;
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
 
 export type FileKind = "pdf" | "jpeg" | "png";
@@ -48,10 +48,12 @@ async function pdfPages(bytes: Uint8Array): Promise<PageImage[]> {
     await writeFile(input, bytes);
     await run(
       "pdftoppm",
-      ["-png", "-scale-to", String(MAX_SIDE), "-f", "1", "-l", String(MAX_PDF_PAGES), input, join(dir, "page")],
-      { timeout: 60_000 },
+      ["-png", "-scale-to", String(MAX_SIDE), "-f", "1", "-l", String(MAX_PDF_PAGES + 1), input, join(dir, "page")],
+      { timeout: 120_000 },
     );
     const names = (await readdir(dir)).filter((name) => name.endsWith(".png")).sort();
+    // Refuse rather than drop pages silently: an unreadable file sends the claim to an officer.
+    if (names.length > MAX_PDF_PAGES) throw new Error(`PDF has more than ${MAX_PDF_PAGES} pages`);
     const pages: PageImage[] = [];
     for (const name of names) pages.push(await normalise(await readFile(join(dir, name))));
     return pages;

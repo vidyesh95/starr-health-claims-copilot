@@ -33,6 +33,22 @@ const matchFor = (other: Pick<ClaimRow, "externalId">, claim: ExtractedClaim): D
   evidence: [claim.billNumber.source, claim.statedTotal.source].filter((s) => s !== null),
 });
 
+/**
+ * Network status of the same hospital on other claims. Null, so an officer sets it, when the
+ * hospital is new or its claims disagree.
+ */
+async function networkFromHospital(tx: Pick<Db, "selectDistinct">, claimId: string, key: string): Promise<boolean | null> {
+  const hospital = key.split("|")[0];
+  if (!hospital) return null;
+  const known = await tx
+    .selectDistinct({ network: claims.network })
+    .from(claims)
+    .where(and(
+      ne(claims.id, claimId), isNotNull(claims.network), sql`split_part(${claims.billKey}, '|', 1) = ${hospital}`,
+    ));
+  return known.length === 1 ? known[0]!.network : null;
+}
+
 /** When the core has no such policy there is nothing to adjudicate against, so an officer decides. */
 export function withoutPolicy(claim: ExtractedClaim, network: boolean | null, ruleVersion: RuleVersion): Adjudication {
   const total = claim.lineItems.reduce((sum, l) => sum + Math.round(l.billedAmount), 0);
@@ -57,7 +73,8 @@ export async function adjudicateAndStore(
   const key = claimBillKey(extracted);
   return db.transaction(async (tx) => {
     await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended('duplicate-bills', 0))`);
-    const [current] = await tx.select().from(claims).where(eq(claims.id, claim.id));
+    // Row locks keep an officer's decision or network change from interleaving with these writes.
+    const [current] = await tx.select().from(claims).where(eq(claims.id, claim.id)).for("update");
     if (!current) return null;
     // Saved once and reused, so a claim keeps its rules on every re-run.
     const ruleVersion = current.ruleVersion ?? ruleVersionFor(extracted.admissionDate.value);
@@ -74,23 +91,26 @@ export async function adjudicateAndStore(
           eq(claims.source, current.source),
           isNotNull(claims.billKey),
           like(claims.billKey, `%|${number}|${amount}`),
-        ));
+        ))
+        .for("update");
       others = sameBill.filter((o) => similarity(hospital, o.billKey!.split("|")[0]!) >= 0.6);
     }
     const isEarlier = (o: ClaimRow) =>
       o.createdAt < current.createdAt || (+o.createdAt === +current.createdAt && o.id < current.id);
 
+    const network = current.network ?? (key ? await networkFromHospital(tx, claim.id, key) : null);
+
     const computed = policy
       ? adjudicate({
-          claim: extracted, policy, network: current.network, ruleVersion,
+          claim: extracted, policy, network, ruleVersion,
           duplicateMatches: others.filter(isEarlier).map((o) => matchFor(o, extracted)),
         })
-      : withoutPolicy(extracted, current.network, ruleVersion);
-    // An unread page may hold amounts, so the total cannot be trusted without an officer.
+      : withoutPolicy(extracted, network, ruleVersion);
+    // An unread page, or a file with no usable page, may hold amounts, so the total cannot be trusted without an officer.
     const [unread] = await tx
       .select({ pages: count() })
-      .from(claimPages)
-      .innerJoin(claimFiles, eq(claimFiles.id, claimPages.fileId))
+      .from(claimFiles)
+      .leftJoin(claimPages, eq(claimPages.fileId, claimFiles.id))
       .where(and(eq(claimFiles.claimId, claim.id), isNull(claimPages.raw)));
     const adjudication: Adjudication = unread?.pages
       ? { ...computed, decision: "query", reasons: [...computed.reasons, `${UNREAD_REASON} ${unread.pages}`] }
@@ -98,11 +118,12 @@ export async function adjudicateAndStore(
 
     const stored = await updateIfCurrent(
       tx, claim.id, generation,
-      { policy, adjudication, ruleVersion, billKey: key, progressStep: "explaining", progressPercent: 90 },
+      { policy, adjudication, network, ruleVersion, billKey: key, progressStep: "explaining", progressPercent: 90 },
       {
         action: "claim.adjudicated",
         detail: {
-          ruleVersion, claimType: adjudication.claimType, decision: adjudication.decision,
+          ruleVersion, network, networkFrom: current.network === null && network !== null ? "hospital" : "claim",
+          claimType: adjudication.claimType, decision: adjudication.decision,
           payableAmount: adjudication.payableAmount, fraudFlags: adjudication.fraudSignals.map((s) => s.flag),
         },
       },

@@ -64,6 +64,8 @@ export class LlmError extends Error {
   calls: LlmCall[] = [];
   /** Wait the provider asked for. */
   retryAfterMs: number | undefined;
+  /** A daily allowance is spent, so waiting a minute cannot help. */
+  quotaExhausted = false;
 
   constructor(kind: LlmErrorKind, message: string, status?: number) {
     super(message);
@@ -73,6 +75,7 @@ export class LlmError extends Error {
   }
 
   get retryable(): boolean {
+    if (this.quotaExhausted) return false;
     if (this.kind === "http") return this.status === 429 || (this.status ?? 0) >= 500;
     return this.kind !== "config";
   }

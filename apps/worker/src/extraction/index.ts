@@ -108,6 +108,7 @@ export async function extractClaim(input: ExtractClaimInput): Promise<Extraction
   };
 
   let done = 0;
+  let quotaSpent = false;
   let ocrFailed = false;
   await pool(pages, concurrency, async (page) => {
     const [words] = await Promise.all([
@@ -122,6 +123,7 @@ export async function extractClaim(input: ExtractClaimInput): Promise<Extraction
         })
         .catch(async (error: unknown) => {
           if (!(error instanceof LlmError) || error.kind === "config") throw error;
+          quotaSpent ||= error.quotaExhausted;
           const fallback = await escalate(page, FIRST_PROMPT);
           page.reading = fallback?.reading ?? null;
           page.readBy = fallback?.model ?? null;
@@ -140,7 +142,9 @@ export async function extractClaim(input: ExtractClaimInput): Promise<Extraction
     await onProgress?.({ step: "read", percent: 10 + Math.round((++done / pages.length) * 60) });
   });
   if (ocrFailed) warnings.push({ code: "ocr_unavailable", message: "tesseract failed; amounts have one reader" });
-  if (pages.every((p) => !p.reading)) throw new Error("no page could be read by any model");
+  if (pages.every((p) => !p.reading)) {
+    throw new Error(quotaSpent ? "the model provider's daily quota is spent" : "no page could be read by any model");
+  }
 
   const markRepeats = () => {
     for (const page of pages) page.duplicateOf = null;

@@ -54,11 +54,14 @@ async function rateLimit(response: Response): Promise<LlmError> {
   const quota = violation?.quotaId ? ` ${violation.quotaId}=${violation.quotaValue ?? "?"}` : "";
   const error = new LlmError("http", `HTTP 429${quota}`, 429);
   if (Number.isFinite(delay)) error.retryAfterMs = delay * 1000;
+  error.quotaExhausted = details.some((d) => d.violations?.some((v) => v.quotaId?.includes("PerDay")));
   return error;
 }
 
 const DEFAULT_TIMEOUT_MS = 45_000;
 const DEFAULT_ATTEMPTS = 4;
+/** How long a model with a spent daily quota is skipped before it is tried again. */
+const EXHAUSTED_MS = 60_000;
 
 export class GeminiAdapter implements LlmAdapter {
   readonly #apiKey: string;
@@ -68,6 +71,7 @@ export class GeminiAdapter implements LlmAdapter {
   readonly #sleep: (ms: number) => Promise<void>;
   /** A rate-limited model is left alone by every caller until this time. */
   readonly #pausedUntil = new Map<string, number>();
+  readonly #exhaustedUntil = new Map<string, number>();
   readonly #waiting: (() => void)[] = [];
   #free: number;
 
@@ -151,6 +155,11 @@ export class GeminiAdapter implements LlmAdapter {
 
     let failure = new LlmError("timeout", "deadline passed before the first attempt");
     for (let attempt = 1; attempt <= attempts; attempt++) {
+      if ((this.#exhaustedUntil.get(request.model) ?? 0) > Date.now()) {
+        failure = new LlmError("http", "HTTP 429 (daily quota spent)", 429);
+        failure.quotaExhausted = true;
+        break;
+      }
       const pause = (this.#pausedUntil.get(request.model) ?? 0) - Date.now();
       if (pause > 0) {
         if (Date.now() + pause >= deadline) {
@@ -213,7 +222,8 @@ export class GeminiAdapter implements LlmAdapter {
         request.onCall?.(call);
         const exponential = 1000 * 2 ** (attempt - 1) * (0.75 + Math.random() / 2);
         const backoff = Math.min(failure.retryAfterMs ?? exponential, 60_000) + (failure.status === 429 ? Math.random() * 2000 : 0);
-        if (failure.status === 429) this.#pausedUntil.set(request.model, Date.now() + backoff);
+        if (failure.quotaExhausted) this.#exhaustedUntil.set(request.model, Date.now() + EXHAUSTED_MS);
+        else if (failure.status === 429) this.#pausedUntil.set(request.model, Date.now() + backoff);
         if (!failure.retryable || attempt === attempts) break;
         if (Date.now() + backoff >= deadline) break;
         await this.#sleep(backoff);

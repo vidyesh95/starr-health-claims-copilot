@@ -1,68 +1,100 @@
 # Starr Health Claims Copilot
 
-Submission for **AccioJob India AI Open — Round 2 (Forward Deployed Engineer — Scale)**.
+Reads a health claim's documents, works out the payable amount with a reason on every line, raises fraud signals, and hands the claim to an officer who decides. Built for the **AccioJob India AI Open, Round 2 (Forward Deployed Engineer, Scale)**.
 
-An end-to-end AI health insurance claims processing system designed to ingest multi-page claim documents (bills, discharge summaries, prescriptions, lab reports, and member IDs), apply date-versioned deterministic policy rules, attach cited LLM policy explanations, flag potential fraud, support officer review with source-page provenance, and synchronize decisions with a legacy SOAP core system.
+**Live:** https://claims.qatoto.com. Choose the demo officer login. Synthetic data only.
 
-> **Status:** Initial repository setup complete. Implementation of M1–M7 is in progress.
-
-## Planned Architecture
+## How it works
 
 ```text
-Multi-file Upload / Eval Hook
-  -> Async Ingestion & OCR / Vision Extraction
-  -> Deterministic Rules Engine (v1 pre-2027 / v2 post-2027) + LLM Clause Citations
-  -> Fraud & Quality Signals
-  -> Officer Workbench (Source Provenance, Overrides, Grounded Claim Chat)
-  -> Legacy SOAP Core Adapter (Sessions, Retries, Idempotency)
-  -> Append-only Audit Log & Reproducible Evals
+Upload or test hook
+  -> queue -> read each page (Gemini + Tesseract OCR)
+  -> rules engine: every number, decision and fraud flag (plain TypeScript)
+  -> model words the explanation beside the quoted policy clause
+  -> officer workbench: check sources, approve, override or query
+  -> SOAP core: push once, reconcile
+  -> append-only audit trail throughout
 ```
 
-## Repository Structure
+The model reads and explains. It never calculates an amount or chooses a decision.
 
-```text
-.
-├── docs/
-│   ├── PROBLEM_STATEMENT.md   # Hackathon brief, M1–M7 scope, eval test hook contract
-│   ├── PLAN.md                # Phased implementation blueprint
-│   ├── PRODUCT.md             # Product notes (in progress)
-│   └── DESIGN.md              # Design notes (in progress)
-├── deploy/                    # Deployment configuration (planned)
-├── infra/                     # Infrastructure configuration (planned)
-├── scripts/                   # Utility & dataset scripts (planned)
-│                              # (empty planned dirs are tracked once populated)
-├── CONTRIBUTING.md            # Contribution & commit conventions
-├── CODE_OF_CONDUCT.md         # Contributor Covenant 2.1
-├── CHANGELOG.md               # Release & M7 change request log (planned)
-├── SECURITY.md                # Vulnerability reporting policy
-└── LICENSE.md                 # MIT License
-```
+- [Architecture, 5-officer pilot, risks and data residency](docs/ARCHITECTURE.md)
+- [Product](docs/PRODUCT.md), [design](docs/DESIGN.md), [AI usage](docs/AI_USAGE.md), [changelog](CHANGELOG.md), [brief](docs/PROBLEM_STATEMENT.md)
 
-## Dataset Setup
+**Data residency:** the server, database and files are in AWS Mumbai. Page images are sent to the Gemini Developer API, which does not guarantee processing in India, so this deployment is for synthetic data only. The path to an India-only setup is in the [architecture document](docs/ARCHITECTURE.md#13-data-residency).
 
-The synthetic claims dataset (`starr_claims_v1`, ~98 MB including the archive and extracted files) is intentionally excluded from Git via `.gitignore` so the repository stays lightweight and avoids redistributing the source archive.
-
-To download and extract it locally into `assets/dataset/`:
+## Run it with Docker Compose
 
 ```bash
-mkdir -p assets/dataset
-curl -L -o assets/dataset/1797832538736-starr_claims_v1.zip \
-  "https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797832538736-starr_claims_v1.zip"
-unzip -q assets/dataset/1797832538736-starr_claims_v1.zip -d assets/dataset/1797832538736-starr_claims_v1
+cp .env.example .env    # set POSTGRES_PASSWORD, GEMINI_API_KEY and SESSION_SECRET
+                        # DEMO_LOGIN=true for the demo login, ENABLE_EVAL_HOOK=true for the hook
+docker compose up -d --build
 ```
 
-## Documentation & Roadmap
+Open http://localhost. Set `SITE_ADDRESS` to a domain to get automatic HTTPS.
 
-- [Problem Statement](docs/PROBLEM_STATEMENT.md) — full M1–M7 requirements, M7 change request (`2027-01-01` rule cut-off for day-care claims and non-network co-pay cap), and exact `/api/eval/claims` hook specification.
-- [Execution Plan](docs/PLAN.md) — planned TypeScript 7.0 monorepo architecture and phase-by-phase build checklist.
+## Test hook
 
-## Coming Soon
+Enabled by `ENABLE_EVAL_HOOK=true`.
 
-- Local setup & `.env.example` configuration (including India data residency settings)
-- Live deployment URL & demo officer login
-- Reproducible eval benchmark (`pnpm eval`) and before/after M7 metrics
-- AI usage disclosure log
+```bash
+curl -X POST https://claims.qatoto.com/api/eval/claims -H 'content-type: application/json' \
+  -d '{"claim_id":"C1","policy_number":"STH2400001","files":["https://example.com/bill.pdf"],"network":true}'
+```
+
+It returns `{"status_url"}`. A GET on that URL returns the status and, when ready, the result, including `claim_type`. Sending the same claim again changes nothing.
+
+## Change request M7: before and after
+
+"Before" applies the old rules to the same extracted claims. "After" is what the test hook returned. All eight cases are our own synthetic documents, sent through the full pipeline.
+
+| Case | Before | After |
+|---|---|---|
+| Senior, haemodialysis, same day | inpatient, ₹13,700 | day-care, ₹17,600 |
+| Smart, chemotherapy, "day care admission" | inpatient, ₹50,500, partial | day-care, ₹54,700, approve |
+| Family, cataract, same day | inpatient, ₹35,000 | day-care, ₹35,000 (sub-limit still applies) |
+| Smart, dengue, non-network | ₹50,000, approve | ₹42,500, partial |
+| Senior, pneumonia, non-network | ₹40,000 | ₹35,000 (35% co-pay capped at 30%) |
+| Family, lithotripsy, same day, non-network | inpatient, ₹38,000 | day-care, ₹45,900 |
+| Endoscopy admitted 31 Dec 2026 | ₹18,000 | ₹18,000 (old rules still apply) |
+| Family, cataract inside the waiting period | reject | day-care, reject |
+
+After the change, 8 of 8 match the expected claim type, decision and amount. Under the old rules, 1 of 8 does. Model cost was ₹0.50 per claim. Full report: [evals/results/m7.md](evals/results/m7.md).
+
+## Gold set
+
+A run on 27 December 2026 finished 16 of the 20 gold claims before the API key's free daily quota ran out. The other four were not processed, so this is a partial result.
+
+| Metric | 16 finished claims |
+|---|---|
+| Decision correct | 16 |
+| Payable within ₹1 | 16 (all exact) |
+| False fraud flags on clean claims | 0 of 14 |
+| Model cost | ₹0.76 per claim |
+| Time per claim, limited by the free tier's rate | median 54 s, p95 64 s |
+
+The prompts were tuned on these claims, so accuracy on unseen claims may be lower.
+
+## Reproduce
+
+```bash
+pnpm install
+pnpm test
+scripts/fetch-dataset.sh              # claims pack, not stored in Git
+pnpm eval --set m7                    # or gold, hindi, all60
+```
+
+`pnpm eval` needs a running API and worker with `ENABLE_EVAL_HOOK=true` and `ALLOW_PRIVATE_DOWNLOADS=true`, and a fresh database each time, because bills seen earlier are flagged as duplicates. Reading pages needs `pdftoppm` (poppler) and Tesseract, which the Docker image includes. Tests that need Postgres run only when `TEST_DATABASE_URL` is set.
+
+A Gemini free-tier key allows 15 requests a minute and 500 a day, roughly five requests a claim. Use a billed key for the larger sets.
+
+## Known limits
+
+- One server, with no replica and no tested restore.
+- `approve` allows deductions of up to 5% of the bill. That threshold is our inference from the gold set.
+- Fraud checks compare facts across documents. There is no image forensics.
+- Officer uploads and test hook claims never flag each other as duplicates.
 
 ## License
 
-Licensed under the [MIT License](LICENSE.md).
+[MIT](LICENSE.md)

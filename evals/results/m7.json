@@ -1,0 +1,468 @@
+{
+  "set": "m7",
+  "runId": "evmy5o7dn1",
+  "baseUrl": "http://localhost:8091",
+  "startedAt": "2026-12-27T09:53:15.471Z",
+  "notes": [],
+  "staleDatabase": [],
+  "gates": [
+    {
+      "name": "m7 cases",
+      "passed": true,
+      "detail": "8/8 (need all)"
+    }
+  ],
+  "fields": {
+    "patient_name": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "admission_date": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "discharge_date": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "diagnosis": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "total_billed": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    }
+  },
+  "amounts": {
+    "total": 8,
+    "answered": 8,
+    "payableMae": 0,
+    "payableWithin1": 8,
+    "decisionsCorrect": 8,
+    "decisionAccuracy": 1
+  },
+  "fraudFalseAlarms": {
+    "claims": 0,
+    "flagged": []
+  },
+  "misses": [],
+  "latencyMs": {
+    "claims": 8,
+    "p50": 11086,
+    "p95": 55431
+  },
+  "cost": {
+    "claims": 8,
+    "totalInr": 3.9978900000000004,
+    "meanInr": 0.49973625000000005,
+    "maxInr": 0.5518529999999999
+  },
+  "steps": [
+    {
+      "step": "llm: page_extract",
+      "count": 31,
+      "p50Ms": 2982,
+      "p95Ms": 6683
+    },
+    {
+      "step": "llm: clause_explanation",
+      "count": 8,
+      "p50Ms": 978,
+      "p95Ms": 3018
+    },
+    {
+      "step": "policy.fetched",
+      "count": 8,
+      "p50Ms": 4498,
+      "p95Ms": 13604
+    },
+    {
+      "step": "claim.extracted",
+      "count": 8,
+      "p50Ms": 8114,
+      "p95Ms": 53144
+    },
+    {
+      "step": "claim.ready",
+      "count": 8,
+      "p50Ms": 10455,
+      "p95Ms": 54117
+    }
+  ],
+  "beforeAfter": [
+    {
+      "claim": "M7-A",
+      "label": "Senior, haemodialysis, network, same day",
+      "source": "database extraction",
+      "before": {
+        "decision": "partial",
+        "payable_amount": 13700,
+        "claim_type": "inpatient"
+      },
+      "expectedBefore": {
+        "payable_amount": 13700
+      },
+      "after": {
+        "decision": "partial",
+        "payable_amount": 17600,
+        "claim_type": "daycare"
+      },
+      "expectedAfter": {
+        "claim_type": "daycare",
+        "payable_amount": 17600,
+        "decision": "partial"
+      }
+    },
+    {
+      "claim": "M7-B",
+      "label": "Smart, chemotherapy, \"day care admission\", network",
+      "source": "database extraction",
+      "before": {
+        "decision": "partial",
+        "payable_amount": 50500,
+        "claim_type": "inpatient"
+      },
+      "expectedBefore": {
+        "payable_amount": 50500,
+        "decision": "partial"
+      },
+      "after": {
+        "decision": "approve",
+        "payable_amount": 54700,
+        "claim_type": "daycare"
+      },
+      "expectedAfter": {
+        "claim_type": "daycare",
+        "payable_amount": 54700,
+        "decision": "approve"
+      }
+    },
+    {
+      "claim": "M7-C",
+      "label": "Family, cataract, network, same day",
+      "source": "database extraction",
+      "before": {
+        "decision": "partial",
+        "payable_amount": 35000,
+        "claim_type": "inpatient"
+      },
+      "expectedBefore": {
+        "payable_amount": 35000
+      },
+      "after": {
+        "decision": "partial",
+        "payable_amount": 35000,
+        "claim_type": "daycare"
+      },
+      "expectedAfter": {
+        "claim_type": "daycare",
+        "payable_amount": 35000,
+        "decision": "partial"
+      }
+    },
+    {
+      "claim": "M7-D",
+      "label": "Smart, dengue, non-network",
+      "source": "database extraction",
+      "before": {
+        "decision": "approve",
+        "payable_amount": 50000,
+        "claim_type": "inpatient"
+      },
+      "expectedBefore": {
+        "payable_amount": 50000,
+        "decision": "approve"
+      },
+      "after": {
+        "decision": "partial",
+        "payable_amount": 42500,
+        "claim_type": "inpatient"
+      },
+      "expectedAfter": {
+        "claim_type": "inpatient",
+        "payable_amount": 42500,
+        "decision": "partial"
+      }
+    },
+    {
+      "claim": "M7-E",
+      "label": "Senior, pneumonia, non-network (co-pay cap)",
+      "source": "database extraction",
+      "before": {
+        "decision": "partial",
+        "payable_amount": 40000,
+        "claim_type": "inpatient"
+      },
+      "expectedBefore": {
+        "payable_amount": 40000
+      },
+      "after": {
+        "decision": "partial",
+        "payable_amount": 35000,
+        "claim_type": "inpatient"
+      },
+      "expectedAfter": {
+        "claim_type": "inpatient",
+        "payable_amount": 35000,
+        "decision": "partial"
+      }
+    },
+    {
+      "claim": "M7-F",
+      "label": "Family, lithotripsy, non-network, same day",
+      "source": "database extraction",
+      "before": {
+        "decision": "partial",
+        "payable_amount": 38000,
+        "claim_type": "inpatient"
+      },
+      "expectedBefore": {
+        "payable_amount": 38000
+      },
+      "after": {
+        "decision": "partial",
+        "payable_amount": 45900,
+        "claim_type": "daycare"
+      },
+      "expectedAfter": {
+        "claim_type": "daycare",
+        "payable_amount": 45900,
+        "decision": "partial"
+      }
+    },
+    {
+      "claim": "M7-G",
+      "label": "Cut-off: endoscopy admitted 31 Dec 2026",
+      "source": "database extraction",
+      "before": {
+        "decision": "partial",
+        "payable_amount": 18000,
+        "claim_type": "inpatient"
+      },
+      "expectedBefore": {
+        "claim_type": "inpatient",
+        "payable_amount": 18000,
+        "decision": "partial"
+      },
+      "after": {
+        "decision": "partial",
+        "payable_amount": 18000,
+        "claim_type": "inpatient"
+      },
+      "expectedAfter": {
+        "claim_type": "inpatient",
+        "payable_amount": 18000,
+        "decision": "partial"
+      }
+    },
+    {
+      "claim": "M7-H",
+      "label": "Family, cataract within 24 months",
+      "source": "database extraction",
+      "before": {
+        "decision": "reject",
+        "payable_amount": 0,
+        "claim_type": "inpatient"
+      },
+      "expectedBefore": {
+        "payable_amount": 0
+      },
+      "after": {
+        "decision": "reject",
+        "payable_amount": 0,
+        "claim_type": "daycare"
+      },
+      "expectedAfter": {
+        "claim_type": "daycare",
+        "payable_amount": 0,
+        "decision": "reject",
+        "clauses": [
+          "3.2"
+        ]
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "M7-A",
+      "group": "m7",
+      "claimId": "evmy5o7dn1-M7-A",
+      "latencyMs": 53485,
+      "result": {
+        "decision": "partial",
+        "payable_amount": 17600,
+        "claim_type": "daycare",
+        "fields": {
+          "patient_name": "Geeta Saxena",
+          "admission_date": "2027-01-12",
+          "discharge_date": "2027-01-12",
+          "diagnosis": "Chronic kidney disease",
+          "total_billed": 22500
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "M7-B",
+      "group": "m7",
+      "claimId": "evmy5o7dn1-M7-B",
+      "latencyMs": 52441,
+      "result": {
+        "decision": "approve",
+        "payable_amount": 54700,
+        "claim_type": "daycare",
+        "fields": {
+          "patient_name": "Arvind Rao",
+          "admission_date": "2027-01-08",
+          "discharge_date": "2027-01-09",
+          "diagnosis": "Carcinoma of colon",
+          "total_billed": 55000
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "M7-C",
+      "group": "m7",
+      "claimId": "evmy5o7dn1-M7-C",
+      "latencyMs": 6043,
+      "result": {
+        "decision": "partial",
+        "payable_amount": 35000,
+        "claim_type": "daycare",
+        "fields": {
+          "patient_name": "Naveen Das",
+          "admission_date": "2027-01-15",
+          "discharge_date": "2027-01-15",
+          "diagnosis": "Cataract, right eye",
+          "total_billed": 73000
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "M7-D",
+      "group": "m7",
+      "claimId": "evmy5o7dn1-M7-D",
+      "latencyMs": 5040,
+      "result": {
+        "decision": "partial",
+        "payable_amount": 42500,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Geeta Menon",
+          "admission_date": "2027-01-04",
+          "discharge_date": "2027-01-07",
+          "diagnosis": "Dengue fever",
+          "total_billed": 50000
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "M7-E",
+      "group": "m7",
+      "claimId": "evmy5o7dn1-M7-E",
+      "latencyMs": 55431,
+      "result": {
+        "decision": "partial",
+        "payable_amount": 35000,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Lalitha Joshi",
+          "admission_date": "2027-01-10",
+          "discharge_date": "2027-01-14",
+          "diagnosis": "Pneumonia",
+          "total_billed": 50000
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "M7-F",
+      "group": "m7",
+      "claimId": "evmy5o7dn1-M7-F",
+      "latencyMs": 52397,
+      "result": {
+        "decision": "partial",
+        "payable_amount": 45900,
+        "claim_type": "daycare",
+        "fields": {
+          "patient_name": "Mohan Joshi",
+          "admission_date": "2027-01-20",
+          "discharge_date": "2027-01-20",
+          "diagnosis": "Kidney stones",
+          "total_billed": 54400
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "M7-G",
+      "group": "m7",
+      "claimId": "evmy5o7dn1-M7-G",
+      "latencyMs": 11086,
+      "result": {
+        "decision": "partial",
+        "payable_amount": 18000,
+        "claim_type": "inpatient",
+        "fields": {
+          "patient_name": "Prakash Saxena",
+          "admission_date": "2026-12-31",
+          "discharge_date": "2026-12-31",
+          "diagnosis": "Gastritis",
+          "total_billed": 20000
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    },
+    {
+      "id": "M7-H",
+      "group": "m7",
+      "claimId": "evmy5o7dn1-M7-H",
+      "latencyMs": 8068,
+      "result": {
+        "decision": "reject",
+        "payable_amount": 0,
+        "claim_type": "daycare",
+        "fields": {
+          "patient_name": "Anita Das",
+          "admission_date": "2027-01-06",
+          "discharge_date": "2027-01-06",
+          "diagnosis": "Cataract",
+          "total_billed": 45000
+        },
+        "fraud_flags": []
+      },
+      "error": null
+    }
+  ]
+}

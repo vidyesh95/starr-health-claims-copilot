@@ -31,6 +31,18 @@ describe("GeminiAdapter", () => {
     expect(result.costInr).toBeCloseTo((0.3 + 2.5) * 180);
   });
 
+  it("fails at once when the daily quota is spent, and skips the model for the next caller", async () => {
+    const spent = () => new Response(JSON.stringify({ error: { details: [
+      { violations: [{ quotaId: "GenerateRequestsPerDayPerProjectPerModel-FreeTier", quotaValue: "500" }] },
+      { retryDelay: "77802s" },
+    ] } }), { status: 429 });
+    const gemini = adapter([spent(), reply('{"a":1}')]);
+    const first = await gemini.generateJson(request).catch((e: unknown) => e as LlmError);
+    expect(first).toMatchObject({ quotaExhausted: true, calls: { length: 1 } });
+    const second = await gemini.generateJson(request).catch((e: unknown) => e as LlmError);
+    expect(second).toMatchObject({ quotaExhausted: true, calls: { length: 0 } });
+  });
+
   it("does not retry a client error", async () => {
     const error = await adapter([new Response("", { status: 400 })]).generateJson(request).catch((e: unknown) => e);
     expect(error).toBeInstanceOf(LlmError);
