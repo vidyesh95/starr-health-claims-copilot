@@ -128,7 +128,9 @@ A Gemini free-tier key allows 15 requests a minute and 500 a day, roughly five r
 | Building | Claude Code | Most of the code, tests and documents, from a plan the author approved | Unit tests, gold set, live runs |
 | Test data | Claude Code | Synthetic M7 and Hindi documents | Marked as synthetic on every page |
 | In the product | Gemini | Reading pages, wording explanations, answering questions | Tesseract cross-check, schema checks, number checks, officer review |
-| Never AI | None | Amounts, decisions and fraud flags | Plain TypeScript with unit tests |
+| Deliberately rule-based | Tested TypeScript rules | Suggested amounts, decisions and fraud flags, worked out from what Gemini read | Unit tests and the gold set |
+
+**Why this split:** AI reads the messy papers, tested rules calculate the money, and an officer makes the final decision. The same facts always give the same amount, and every deduction can be traced to a policy clause.
 
 More detail is in [docs/AI_USAGE.md](docs/AI_USAGE.md).
 
