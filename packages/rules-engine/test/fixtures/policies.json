@@ -1,0 +1,202 @@
+{
+ "CLM001": {
+  "policyNumber": "STH2400074",
+  "plan": "smart",
+  "memberName": "Geeta Menon",
+  "age": 52,
+  "gender": "F",
+  "dateOfBirth": "1974-03-09",
+  "sumInsured": 500000,
+  "firstPolicyStartDate": "2024-01-20"
+ },
+ "CLM002": {
+  "policyNumber": "STH2401147",
+  "plan": "smart",
+  "memberName": "Dinesh Naidu",
+  "age": 41,
+  "gender": "M",
+  "dateOfBirth": "1985-12-10",
+  "sumInsured": 300000,
+  "firstPolicyStartDate": "2022-06-07"
+ },
+ "CLM003": {
+  "policyNumber": "STH2402405",
+  "plan": "smart",
+  "memberName": "Venkat Pillai",
+  "age": 50,
+  "gender": "M",
+  "dateOfBirth": "1976-04-23",
+  "sumInsured": 1000000,
+  "firstPolicyStartDate": "2022-12-23"
+ },
+ "CLM004": {
+  "policyNumber": "STH2400222",
+  "plan": "family",
+  "memberName": "Lalitha Bhatt",
+  "age": 38,
+  "gender": "F",
+  "dateOfBirth": "1988-01-10",
+  "sumInsured": 1000000,
+  "firstPolicyStartDate": "2023-11-15"
+ },
+ "CLM005": {
+  "policyNumber": "STH2402479",
+  "plan": "family",
+  "memberName": "Mohan Joshi",
+  "age": 36,
+  "gender": "M",
+  "dateOfBirth": "1990-01-26",
+  "sumInsured": 500000,
+  "firstPolicyStartDate": "2023-11-08"
+ },
+ "CLM006": {
+  "policyNumber": "STH2402516",
+  "plan": "family",
+  "memberName": "Anita Iyer",
+  "age": 60,
+  "gender": "F",
+  "dateOfBirth": "1966-08-02",
+  "sumInsured": 300000,
+  "firstPolicyStartDate": "2022-08-21"
+ },
+ "CLM007": {
+  "policyNumber": "STH2401221",
+  "plan": "family",
+  "memberName": "Naveen Iyer",
+  "age": 56,
+  "gender": "M",
+  "dateOfBirth": "1970-06-13",
+  "sumInsured": 300000,
+  "firstPolicyStartDate": "2024-05-31"
+ },
+ "CLM008": {
+  "policyNumber": "STH2402072",
+  "plan": "smart",
+  "memberName": "Arvind Rao",
+  "age": 35,
+  "gender": "M",
+  "dateOfBirth": "1991-05-16",
+  "sumInsured": 500000,
+  "firstPolicyStartDate": "2023-07-15"
+ },
+ "CLM009": {
+  "policyNumber": "STH2400555",
+  "plan": "senior",
+  "memberName": "Arvind Chauhan",
+  "age": 63,
+  "gender": "M",
+  "dateOfBirth": "1963-01-08",
+  "sumInsured": 500000,
+  "firstPolicyStartDate": "2026-02-16"
+ },
+ "CLM010": {
+  "policyNumber": "STH2402960",
+  "plan": "family",
+  "memberName": "Anita Das",
+  "age": 39,
+  "gender": "F",
+  "dateOfBirth": "1987-01-14",
+  "sumInsured": 300000,
+  "firstPolicyStartDate": "2026-08-02"
+ },
+ "CLM011": {
+  "policyNumber": "STH2401776",
+  "plan": "smart",
+  "memberName": "Shobha Kulkarni",
+  "age": 58,
+  "gender": "F",
+  "dateOfBirth": "1968-04-12",
+  "sumInsured": 1000000,
+  "firstPolicyStartDate": "2022-11-27"
+ },
+ "CLM012": {
+  "policyNumber": "STH2401961",
+  "plan": "smart",
+  "memberName": "Prakash Bhatt",
+  "age": 46,
+  "gender": "M",
+  "dateOfBirth": "1980-02-03",
+  "sumInsured": 300000,
+  "firstPolicyStartDate": "2022-02-14"
+ },
+ "CLM013": {
+  "policyNumber": "STH2401702",
+  "plan": "senior",
+  "memberName": "Naveen Joshi",
+  "age": 75,
+  "gender": "M",
+  "dateOfBirth": "1951-02-22",
+  "sumInsured": 300000,
+  "firstPolicyStartDate": "2024-05-18"
+ },
+ "CLM014": {
+  "policyNumber": "STH2400962",
+  "plan": "senior",
+  "memberName": "Geeta Saxena",
+  "age": 71,
+  "gender": "F",
+  "dateOfBirth": "1955-01-08",
+  "sumInsured": 1000000,
+  "firstPolicyStartDate": "2023-12-05"
+ },
+ "CLM015": {
+  "policyNumber": "STH2400518",
+  "plan": "smart",
+  "memberName": "Kavita Saxena",
+  "age": 41,
+  "gender": "F",
+  "dateOfBirth": "1985-05-25",
+  "sumInsured": 1000000,
+  "firstPolicyStartDate": "2023-01-24"
+ },
+ "CLM016": {
+  "policyNumber": "STH2402368",
+  "plan": "smart",
+  "memberName": "Anita Bhatt",
+  "age": 59,
+  "gender": "F",
+  "dateOfBirth": "1967-10-08",
+  "sumInsured": 1000000,
+  "firstPolicyStartDate": "2024-10-16"
+ },
+ "CLM017": {
+  "policyNumber": "STH2402775",
+  "plan": "smart",
+  "memberName": "Prakash Saxena",
+  "age": 58,
+  "gender": "M",
+  "dateOfBirth": "1968-08-22",
+  "sumInsured": 500000,
+  "firstPolicyStartDate": "2024-05-17"
+ },
+ "CLM018": {
+  "policyNumber": "STH2400814",
+  "plan": "senior",
+  "memberName": "Lalitha Joshi",
+  "age": 68,
+  "gender": "F",
+  "dateOfBirth": "1958-05-13",
+  "sumInsured": 1000000,
+  "firstPolicyStartDate": "2023-04-29"
+ },
+ "CLM019": {
+  "policyNumber": "STH2401591",
+  "plan": "family",
+  "memberName": "Anita Joshi",
+  "age": 50,
+  "gender": "F",
+  "dateOfBirth": "1976-11-08",
+  "sumInsured": 1000000,
+  "firstPolicyStartDate": "2022-05-15"
+ },
+ "CLM020": {
+  "policyNumber": "STH2401443",
+  "plan": "family",
+  "memberName": "Naveen Das",
+  "age": 60,
+  "gender": "M",
+  "dateOfBirth": "1966-05-17",
+  "sumInsured": 300000,
+  "firstPolicyStartDate": "2023-07-07"
+ }
+}

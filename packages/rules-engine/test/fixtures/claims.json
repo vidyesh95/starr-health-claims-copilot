@@ -1,0 +1,2462 @@
+{
+ "CLM001": {
+  "hospitalName": "Apollo Lite Clinic",
+  "billNumber": "APO/2026/17113",
+  "admissionDate": "2026-11-21",
+  "dischargeDate": "2026-11-27",
+  "diagnosis": "Dengue fever (A90)",
+  "procedureName": "Medical management",
+  "dayCareMentioned": false,
+  "statedTotal": 51950.0,
+  "lines": [
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 6,
+    "rate": 5000,
+    "amount": 30000.0,
+    "category": "room"
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 4800.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 7200.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 5300.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 2800.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 1200.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Diet charges for attendant",
+    "quantity": null,
+    "rate": null,
+    "amount": 400.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Gloves",
+    "quantity": null,
+    "rate": null,
+    "amount": 250.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_4265.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Geeta Menon",
+    "age": null
+   },
+   {
+    "file": "IMG_5569.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Geeta Menon",
+    "age": null
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Geeta Menon",
+    "age": 52
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Geeta Menon",
+    "age": 52
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "pageType": "lab_report",
+    "name": "Geeta Menon",
+    "age": null
+   }
+  ],
+  "roomHeader": "Single room @ Rs 5,000/day x 6"
+ },
+ "CLM002": {
+  "hospitalName": "Sunrise Multispeciality Hospital",
+  "billNumber": "SUN/2026/52229",
+  "admissionDate": "2026-10-02",
+  "dischargeDate": "2026-10-04",
+  "diagnosis": "Pneumonia (J18.9)",
+  "procedureName": "Medical management",
+  "dayCareMentioned": false,
+  "statedTotal": 32900.0,
+  "lines": [
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 2,
+    "rate": 5400,
+    "amount": 10800.0,
+    "category": "icu"
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 1600.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 2400.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 4500.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 7000.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 3600.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Toiletries",
+    "quantity": null,
+    "rate": null,
+    "amount": 1200.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Diet charges for attendant",
+    "quantity": null,
+    "rate": null,
+    "amount": 1200.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Attendant charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 600.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_2771.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Dinesh Naidu",
+    "age": null
+   },
+   {
+    "file": "IMG_3993.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Dinesh Naidu",
+    "age": null
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "pageType": "lab_report",
+    "name": "Dinesh Naidu",
+    "age": null
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Dinesh Naidu",
+    "age": 41
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Dinesh Naidu",
+    "age": 41
+   }
+  ],
+  "roomHeader": "ICU @ Rs 5,400/day x 2"
+ },
+ "CLM003": {
+  "hospitalName": "Apollo Lite Clinic",
+  "billNumber": "APO/2026/31199",
+  "admissionDate": "2026-11-21",
+  "dischargeDate": "2026-11-27",
+  "diagnosis": "Dengue fever (A90)",
+  "procedureName": "Medical management",
+  "dayCareMentioned": false,
+  "statedTotal": 139300.0,
+  "lines": [
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 6,
+    "rate": 18000,
+    "amount": 108000.0,
+    "category": "room"
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 4800.0
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 7200.0
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 11100.0
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 4800.0
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 1200.0
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "description": "Admission kit",
+    "quantity": null,
+    "rate": null,
+    "amount": 1200.0
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "description": "Cosmetic charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 400.0
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "description": "Attendant charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 600.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_2242.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Venkat Pillai",
+    "age": null
+   },
+   {
+    "file": "IMG_6233.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Venkat Pillai",
+    "age": null
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Venkat Pillai",
+    "age": 50
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Venkat Pillai",
+    "age": 50
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "pageType": "lab_report",
+    "name": "Venkat Pillai",
+    "age": null
+   }
+  ],
+  "roomHeader": "Single room @ Rs 18,000/day x 6"
+ },
+ "CLM004": {
+  "hospitalName": "Sunrise Multispeciality Hospital",
+  "billNumber": "SUN/2026/91722",
+  "admissionDate": "2026-10-04",
+  "dischargeDate": "2026-10-07",
+  "diagnosis": "Typhoid fever (A01.0)",
+  "procedureName": "Medical management",
+  "dayCareMentioned": false,
+  "statedTotal": 35950.0,
+  "lines": [
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 3,
+    "rate": 4200,
+    "amount": 12600.0,
+    "category": "room"
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 2400.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 3600.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 8700.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 3700.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 4700.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Documentation charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 250.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_1800.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Lalitha Bhatt",
+    "age": null
+   },
+   {
+    "file": "IMG_6169.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Lalitha Bhatt",
+    "age": null
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Lalitha Bhatt",
+    "age": 38
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Lalitha Bhatt",
+    "age": 38
+   }
+  ],
+  "roomHeader": "Single room @ Rs 4,200/day x 3"
+ },
+ "CLM005": {
+  "hospitalName": "Sunrise Multispeciality Hospital",
+  "billNumber": "SUN/2026/42934",
+  "admissionDate": "2026-10-04",
+  "dischargeDate": "2026-10-07",
+  "diagnosis": "Pneumonia (J18.9)",
+  "procedureName": "Medical management",
+  "dayCareMentioned": false,
+  "statedTotal": 53200.0,
+  "lines": [
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 3,
+    "rate": 10800,
+    "amount": 32400.0,
+    "category": "room"
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 2400.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 3600.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 7700.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 2900.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 1800.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Admission kit",
+    "quantity": null,
+    "rate": null,
+    "amount": 1200.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Attendant charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 1200.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_4207.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Mohan Joshi",
+    "age": null
+   },
+   {
+    "file": "IMG_8235.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Mohan Joshi",
+    "age": null
+   },
+   {
+    "file": "IMG_8625.jpg",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Mohan Joshi",
+    "age": 36
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Mohan Joshi",
+    "age": 36
+   }
+  ],
+  "roomHeader": "Single room @ Rs 10,800/day x 3"
+ },
+ "CLM006": {
+  "hospitalName": "Sunrise Multispeciality Hospital",
+  "billNumber": "SUN/2026/84995",
+  "admissionDate": "2026-11-05",
+  "dischargeDate": "2026-11-07",
+  "diagnosis": "Acute appendicitis (K35.8)",
+  "procedureName": "Laparoscopic appendectomy",
+  "dayCareMentioned": false,
+  "statedTotal": 85600.0,
+  "lines": [
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 2,
+    "rate": 6000,
+    "amount": 12000.0,
+    "category": "room"
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 1600.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 2400.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Surgeon fees",
+    "quantity": null,
+    "rate": null,
+    "amount": 35000.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Anaesthetist fees",
+    "quantity": null,
+    "rate": null,
+    "amount": 6000.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "OT charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 12000.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 10300.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 2700.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 2400.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Attendant charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 1200.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_5535.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Anita Iyer",
+    "age": null
+   },
+   {
+    "file": "IMG_8362.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Anita Iyer",
+    "age": null
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Anita Iyer",
+    "age": 60
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Anita Iyer",
+    "age": 60
+   }
+  ],
+  "roomHeader": "Single room @ Rs 6,000/day x 2"
+ },
+ "CLM007": {
+  "hospitalName": "Apollo Lite Clinic",
+  "billNumber": "APO/2026/65010",
+  "admissionDate": "2026-10-14",
+  "dischargeDate": "2026-10-20",
+  "diagnosis": "Pneumonia (J18.9)",
+  "procedureName": "Medical management",
+  "dayCareMentioned": false,
+  "statedTotal": 84900.0,
+  "lines": [
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 6,
+    "rate": 8400,
+    "amount": 50400.0,
+    "category": "icu"
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 4800.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 7200.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 11100.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 6400.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 4000.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Toiletries",
+    "quantity": null,
+    "rate": null,
+    "amount": 400.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Diet charges for attendant",
+    "quantity": null,
+    "rate": null,
+    "amount": 600.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_7425.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Naveen Iyer",
+    "age": null
+   },
+   {
+    "file": "IMG_9146.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Naveen Iyer",
+    "age": null
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Naveen Iyer",
+    "age": 56
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Naveen Iyer",
+    "age": 56
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Naveen Iyer",
+    "age": 56
+   }
+  ],
+  "roomHeader": "ICU @ Rs 8,400/day x 6"
+ },
+ "CLM008": {
+  "hospitalName": "Apollo Lite Clinic",
+  "billNumber": "APO/2026/61571",
+  "admissionDate": "2026-11-17",
+  "dischargeDate": "2026-11-22",
+  "diagnosis": "Dengue fever (A90)",
+  "procedureName": "Medical management",
+  "dayCareMentioned": false,
+  "statedTotal": 97250.0,
+  "lines": [
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 5,
+    "rate": 7000,
+    "amount": 35000.0,
+    "category": "room"
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 4000.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 6000.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 3100.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 4400.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 4100.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Cosmetic charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 250.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Telephone charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 400.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_6120.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Arvind Rao",
+    "age": null
+   },
+   {
+    "file": "IMG_9360.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Arvind Rao",
+    "age": null
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Arvind Rao",
+    "age": 35
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Arvind Rao",
+    "age": 35
+   }
+  ],
+  "roomHeader": "Single room @ Rs 7,000/day x 5"
+ },
+ "CLM009": {
+  "hospitalName": "Shree Sai Nursing Home",
+  "billNumber": "SHR/2026/73141",
+  "admissionDate": "2026-10-22",
+  "dischargeDate": "2026-10-28",
+  "diagnosis": "Fracture of radius (S52.5)",
+  "procedureName": "Open reduction internal fixation",
+  "dayCareMentioned": false,
+  "statedTotal": 125700.0,
+  "lines": [
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 6,
+    "rate": 3500,
+    "amount": 21000.0,
+    "category": "room"
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 4800.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 7200.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Surgeon fees",
+    "quantity": null,
+    "rate": null,
+    "amount": 25000.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Anaesthetist fees",
+    "quantity": null,
+    "rate": null,
+    "amount": 9000.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "OT charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 18000.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Implants",
+    "quantity": null,
+    "rate": null,
+    "amount": 28000.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 6600.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 4100.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 1400.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Attendant charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 600.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_2913.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Arvind Chauhan",
+    "age": null
+   },
+   {
+    "file": "IMG_8265.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Arvind Chauhan",
+    "age": null
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "pageType": "lab_report",
+    "name": "Arvind Chauhan",
+    "age": null
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Arvind Chauhan",
+    "age": 63
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Arvind Chauhan",
+    "age": 63
+   }
+  ],
+  "roomHeader": "Single room @ Rs 3,500/day x 6"
+ },
+ "CLM010": {
+  "hospitalName": "Shree Sai Nursing Home",
+  "billNumber": "SHR/2026/11443",
+  "admissionDate": "2026-10-14",
+  "dischargeDate": "2026-10-18",
+  "diagnosis": "Typhoid fever (A01.0)",
+  "procedureName": "Medical management",
+  "dayCareMentioned": false,
+  "statedTotal": 68100.0,
+  "lines": [
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 4,
+    "rate": 10800,
+    "amount": 43200.0,
+    "category": "room"
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 3200.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 4800.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 7000.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 4600.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 4100.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Diet charges for attendant",
+    "quantity": null,
+    "rate": null,
+    "amount": 400.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Toiletries",
+    "quantity": null,
+    "rate": null,
+    "amount": 400.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Telephone charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 400.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_3977.jpg",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Anita Das",
+    "age": 39
+   },
+   {
+    "file": "IMG_8420.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Anita Das",
+    "age": null
+   },
+   {
+    "file": "IMG_9203.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Anita Das",
+    "age": null
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Anita Das",
+    "age": 39
+   }
+  ],
+  "roomHeader": "Single room @ Rs 10,800/day x 4"
+ },
+ "CLM011": {
+  "hospitalName": "Sunrise Multispeciality Hospital",
+  "billNumber": "SUN/2026/81511",
+  "admissionDate": "2026-10-25",
+  "dischargeDate": "2026-10-28",
+  "diagnosis": "Acute appendicitis (K35.8)",
+  "procedureName": "Laparoscopic appendectomy",
+  "dayCareMentioned": false,
+  "statedTotal": 114750.0,
+  "lines": [
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 3,
+    "rate": 10000,
+    "amount": 30000.0,
+    "category": "room"
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 2400.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 3600.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Surgeon fees",
+    "quantity": null,
+    "rate": null,
+    "amount": 45000.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Anaesthetist fees",
+    "quantity": null,
+    "rate": null,
+    "amount": 6000.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "OT charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 12000.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 6100.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 6900.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 2500.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Telephone charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 250.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_2051.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Shobha Kulkarni",
+    "age": null
+   },
+   {
+    "file": "IMG_8387.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Shobha Kulkarni",
+    "age": null
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Shobha Kulkarni",
+    "age": 58
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "pageType": "lab_report",
+    "name": "Shobha Kulkarni",
+    "age": null
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Shobha Kulkarni",
+    "age": 58
+   }
+  ],
+  "roomHeader": "Single room @ Rs 10,000/day x 3"
+ },
+ "CLM012": {
+  "hospitalName": "Lotus Eye Centre",
+  "billNumber": "LOT/2026/64402",
+  "admissionDate": "2026-10-08",
+  "dischargeDate": "2026-10-09",
+  "diagnosis": "Cataract (H25.9)",
+  "procedureName": "Phacoemulsification with IOL",
+  "dayCareMentioned": false,
+  "statedTotal": 107800.0,
+  "lines": [
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 1,
+    "rate": 3000,
+    "amount": 3000.0,
+    "category": "room"
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 800.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 1200.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Surgeon fees",
+    "quantity": null,
+    "rate": null,
+    "amount": 35000.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Anaesthetist fees",
+    "quantity": null,
+    "rate": null,
+    "amount": 9000.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "OT charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 12000.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Implants",
+    "quantity": null,
+    "rate": null,
+    "amount": 32000.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 7700.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 1600.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 4300.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Admission kit",
+    "quantity": null,
+    "rate": null,
+    "amount": 1200.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_2842.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Prakash Bhatt",
+    "age": null
+   },
+   {
+    "file": "IMG_4314.jpg",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Prakash Bhatt",
+    "age": 46
+   },
+   {
+    "file": "IMG_9023.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Prakash Bhatt",
+    "age": null
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "pageType": "lab_report",
+    "name": "Prakash Bhatt",
+    "age": null
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Prakash Bhatt",
+    "age": 46
+   }
+  ],
+  "roomHeader": "Single room @ Rs 3,000/day x 1"
+ },
+ "CLM013": {
+  "hospitalName": "Lotus Eye Centre",
+  "billNumber": "LOT/2026/62115",
+  "admissionDate": "2026-11-15",
+  "dischargeDate": "2026-11-16",
+  "diagnosis": "Cataract (H25.9)",
+  "procedureName": "Phacoemulsification with IOL",
+  "dayCareMentioned": false,
+  "statedTotal": 84500.0,
+  "lines": [
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 1,
+    "rate": 4500,
+    "amount": 4500.0,
+    "category": "room"
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 800.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 1200.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Surgeon fees",
+    "quantity": null,
+    "rate": null,
+    "amount": 25000.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Anaesthetist fees",
+    "quantity": null,
+    "rate": null,
+    "amount": 9000.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "OT charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 12000.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Implants",
+    "quantity": null,
+    "rate": null,
+    "amount": 15000.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 5700.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 7700.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 3000.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Diet charges for attendant",
+    "quantity": null,
+    "rate": null,
+    "amount": 600.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_3673.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Naveen Joshi",
+    "age": null
+   },
+   {
+    "file": "IMG_9797.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Naveen Joshi",
+    "age": null
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "pageType": "lab_report",
+    "name": "Naveen Joshi",
+    "age": null
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Naveen Joshi",
+    "age": 75
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Naveen Joshi",
+    "age": 75
+   }
+  ],
+  "roomHeader": "Single room @ Rs 4,500/day x 1"
+ },
+ "CLM014": {
+  "hospitalName": "Sunrise Multispeciality Hospital",
+  "billNumber": "SUN/2026/64153",
+  "admissionDate": "2026-11-21",
+  "dischargeDate": "2026-11-27",
+  "diagnosis": "Pneumonia (J18.9)",
+  "procedureName": "Medical management",
+  "dayCareMentioned": false,
+  "statedTotal": 70500.0,
+  "lines": [
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 6,
+    "rate": 7000,
+    "amount": 42000.0,
+    "category": "icu"
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 4800.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 7200.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 6700.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 6000.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 3400.0
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "description": "Toiletries",
+    "quantity": null,
+    "rate": null,
+    "amount": 400.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_5240.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Geeta Saxena",
+    "age": null
+   },
+   {
+    "file": "IMG_5907.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Geeta Saxena",
+    "age": null
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Geeta Saxena",
+    "age": 71
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Geeta Saxena",
+    "age": 71
+   }
+  ],
+  "roomHeader": "ICU @ Rs 7,000/day x 6"
+ },
+ "CLM015": {
+  "hospitalName": "City Care Hospital",
+  "billNumber": "CIT/2026/31605",
+  "admissionDate": "2026-11-24",
+  "dischargeDate": "2026-11-28",
+  "diagnosis": "Dengue fever (A90)",
+  "procedureName": "Medical management",
+  "dayCareMentioned": false,
+  "statedTotal": 97000.0,
+  "lines": [
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 4,
+    "rate": 18000,
+    "amount": 72000.0,
+    "category": "room"
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 3200.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 4800.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 8900.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 4000.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 2500.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Documentation charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 1200.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Attendant charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 400.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_5074.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Kavita Saxena",
+    "age": null
+   },
+   {
+    "file": "IMG_6663.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Kavita Saxena",
+    "age": null
+   },
+   {
+    "file": "IMG_7050.jpg",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Kavita Saxena",
+    "age": 41
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Kavita Saxena",
+    "age": 41
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "pageType": "lab_report",
+    "name": "Kavita Saxena",
+    "age": null
+   }
+  ],
+  "roomHeader": "Single room @ Rs 18,000/day x 4"
+ },
+ "CLM016": {
+  "hospitalName": "Lotus Eye Centre",
+  "billNumber": "LOT/2026/94934",
+  "admissionDate": "2026-10-16",
+  "dischargeDate": "2026-10-14",
+  "diagnosis": "Cataract (H25.9)",
+  "procedureName": "Phacoemulsification with IOL",
+  "dayCareMentioned": false,
+  "statedTotal": 139250.0,
+  "lines": [
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 1,
+    "rate": 18000,
+    "amount": 18000.0,
+    "category": "room"
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 800.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 1200.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Surgeon fees",
+    "quantity": null,
+    "rate": null,
+    "amount": 45000.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Anaesthetist fees",
+    "quantity": null,
+    "rate": null,
+    "amount": 9000.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "OT charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 12000.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Implants",
+    "quantity": null,
+    "rate": null,
+    "amount": 32000.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 11300.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 5300.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 4400.0
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "description": "Telephone charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 250.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_1269.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Anita Bhatt",
+    "age": null
+   },
+   {
+    "file": "IMG_8833.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Anita Bhatt",
+    "age": null
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Anita Bhatt",
+    "age": 59
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Anita Bhatt",
+    "age": 59
+   }
+  ],
+  "roomHeader": "Single room @ Rs 18,000/day x 1"
+ },
+ "CLM017": {
+  "hospitalName": "Sunrise Multispeciality Hospital",
+  "billNumber": "SUN/2026/50119",
+  "admissionDate": "2026-10-31",
+  "dischargeDate": "2026-11-03",
+  "diagnosis": "Fracture of radius (S52.5)",
+  "procedureName": "Open reduction internal fixation",
+  "dayCareMentioned": false,
+  "statedTotal": 133450.0,
+  "lines": [
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 3,
+    "rate": 3500,
+    "amount": 10500.0,
+    "category": "room"
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 2400.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 3600.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Surgeon fees",
+    "quantity": null,
+    "rate": null,
+    "amount": 45000.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Anaesthetist fees",
+    "quantity": null,
+    "rate": null,
+    "amount": 9000.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "OT charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 18000.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Implants",
+    "quantity": null,
+    "rate": null,
+    "amount": 28000.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 5300.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 7700.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 1900.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Documentation charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 1200.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Admission kit",
+    "quantity": null,
+    "rate": null,
+    "amount": 250.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Cosmetic charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 600.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_3882.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Prakash Saxena",
+    "age": null
+   },
+   {
+    "file": "IMG_5058.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Prakash Saxena",
+    "age": null
+   },
+   {
+    "file": "IMG_6735.jpg",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Prakash Saxena",
+    "age": 58
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Prakash Saxena",
+    "age": 58
+   }
+  ],
+  "roomHeader": "Single room @ Rs 3,500/day x 3"
+ },
+ "CLM018": {
+  "hospitalName": "Lotus Eye Centre",
+  "billNumber": "LOT/2026/21853",
+  "admissionDate": "2026-11-19",
+  "dischargeDate": "2026-11-20",
+  "diagnosis": "Cataract (H25.9)",
+  "procedureName": "Phacoemulsification with IOL",
+  "dayCareMentioned": false,
+  "statedTotal": 110300.0,
+  "lines": [
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 1,
+    "rate": 3500,
+    "amount": 3500.0,
+    "category": "room"
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 800.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 1200.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Surgeon fees",
+    "quantity": null,
+    "rate": null,
+    "amount": 35000.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Anaesthetist fees",
+    "quantity": null,
+    "rate": null,
+    "amount": 6000.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "OT charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 18000.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Implants",
+    "quantity": null,
+    "rate": null,
+    "amount": 32000.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 6400.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 4300.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 2700.0
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "description": "Diet charges for attendant",
+    "quantity": null,
+    "rate": null,
+    "amount": 400.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_1748.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Lalitha Joshi",
+    "age": null
+   },
+   {
+    "file": "IMG_8523.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Lalitha Joshi",
+    "age": null
+   },
+   {
+    "file": "scan_01.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Lalitha Joshi",
+    "age": 68
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Lalitha Joshi",
+    "age": 68
+   }
+  ],
+  "roomHeader": "Single room @ Rs 3,500/day x 1"
+ },
+ "CLM019": {
+  "hospitalName": "Sunrise Multispeciality Hospital",
+  "billNumber": "SUN/2026/96594",
+  "admissionDate": "2026-11-15",
+  "dischargeDate": "2026-11-17",
+  "diagnosis": "Pneumonia (J18.9)",
+  "procedureName": "Medical management",
+  "dayCareMentioned": false,
+  "statedTotal": 45150.0,
+  "lines": [
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 2,
+    "rate": 10800,
+    "amount": 21600.0,
+    "category": "room"
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 1600.0
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 2400.0
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 8400.0
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 6800.0
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 4100.0
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "description": "Documentation charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 250.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_4928.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Anita Joshi",
+    "age": null
+   },
+   {
+    "file": "IMG_5247.jpg",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Anita Joshi",
+    "age": 50
+   },
+   {
+    "file": "IMG_8427.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Anita Joshi",
+    "age": null
+   },
+   {
+    "file": "scan_03.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Anita Joshi",
+    "age": 50
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Anita Joshi",
+    "age": 50
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "pageType": "lab_report",
+    "name": "Anita Joshi",
+    "age": null
+   }
+  ],
+  "roomHeader": "Single room @ Rs 10,800/day x 2"
+ },
+ "CLM020": {
+  "hospitalName": "Apollo Lite Clinic",
+  "billNumber": "APO/2026/15831",
+  "admissionDate": "2026-11-02",
+  "dischargeDate": "2026-11-03",
+  "diagnosis": "Cataract (H25.9)",
+  "procedureName": "Phacoemulsification with IOL",
+  "dayCareMentioned": false,
+  "statedTotal": 97000.0,
+  "lines": [
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Room rent",
+    "quantity": 1,
+    "rate": 6000,
+    "amount": 6000.0,
+    "category": "room"
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Nursing charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 800.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Doctor visit charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 1200.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Surgeon fees",
+    "quantity": null,
+    "rate": null,
+    "amount": 35000.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Anaesthetist fees",
+    "quantity": null,
+    "rate": null,
+    "amount": 6000.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "OT charges",
+    "quantity": null,
+    "rate": null,
+    "amount": 12000.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Implants",
+    "quantity": null,
+    "rate": null,
+    "amount": 25000.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Pharmacy",
+    "quantity": null,
+    "rate": null,
+    "amount": 5900.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Diagnostics",
+    "quantity": null,
+    "rate": null,
+    "amount": 2200.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Consumables",
+    "quantity": null,
+    "rate": null,
+    "amount": 2500.0
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "description": "Toiletries",
+    "quantity": null,
+    "rate": null,
+    "amount": 400.0
+   }
+  ],
+  "identities": [
+   {
+    "file": "IMG_3523.jpg",
+    "page": 1,
+    "pageType": "id_card",
+    "name": "Naveen Das",
+    "age": null
+   },
+   {
+    "file": "IMG_5516.jpg",
+    "page": 1,
+    "pageType": "prescription",
+    "name": "Naveen Das",
+    "age": null
+   },
+   {
+    "file": "scan_02.pdf",
+    "page": 1,
+    "pageType": "lab_report",
+    "name": "Naveen Das",
+    "age": null
+   },
+   {
+    "file": "scan_04.pdf",
+    "page": 1,
+    "pageType": "discharge_summary",
+    "name": "Naveen Das",
+    "age": 60
+   },
+   {
+    "file": "scan_05.pdf",
+    "page": 1,
+    "pageType": "bill",
+    "name": "Naveen Das",
+    "age": 60
+   }
+  ],
+  "roomHeader": "Single room @ Rs 6,000/day x 1"
+ }
+}
